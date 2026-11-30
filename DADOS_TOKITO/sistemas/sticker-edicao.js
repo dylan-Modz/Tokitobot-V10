@@ -49,7 +49,7 @@ async function reversaoCompleta(bytes) {
  preencher(0,0,w,h)
  const frames=[]
  for(let n=0;n<img.frames.length;n++){
-  const f=img.frames[n],data=await img.getFrameData(n)
+  const f=img.frames[n],data=Buffer.from(await img.getFrameData(n))
   // WebP stores x/y offsets divided by two; library returns actual pixels.
   if(data.length!==f.width*f.height*4||f.x+f.width>w||f.y+f.height>h)throw Error('Quadro incompatível.')
   for(let y=0;y<f.height;y++)for(let x=0;x<f.width;x++){
@@ -66,7 +66,7 @@ async function reversaoCompleta(bytes) {
   frames.push(await Image.generateFrame({img:frame,x:0,y:0,delay:Math.max(20,f.delay),blend:false,dispose:false}))
   if(f.dispose)preencher(f.x,f.y,f.width,f.height)
  }
- const out=await img.save(null,{frames:frames.reverse(),width:w,height:h,exif:true,iccp:true,xmp:true,bgColor:bg,loops:img.anim.loops})
+ const out=await img.save(null,{frames:frames.reverse(),width:w,height:h,exif:img.exif||false,iccp:img.iccp||false,xmp:img.xmp||false,bgColor:bg,loops:img.anim.loops})
  if(!Buffer.isBuffer(out)||out.length>MAX)throw Error('A figurinha invertida ultrapassou 1 MB.')
  return out
 }
