@@ -1,98 +1,41 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.65",
+  "version": "10.3.66",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-11-25T04:02:34.703Z",
+  "publishedAt": "2026-11-30T02:30:00.000Z",
   "changelog": [
-    "[FigAudio/Protocolo] Preserva o campo de áudio 26 nas conversões fromObject/toObject e na leitura direta de bytes; utiliza a mensagem normalizada pela Stone com validação da trilha antes do relay e timestamp da figurinha. Sem encaminhamento artificial, sem reduzir a duração.",
-    "[FigAudio] Revertido somente o teste de envio como encaminhamento no iOS. Preservadas a fila independente, validação de áudio, waveform e duração de até 60 segundos.",
-    "[FigAudio] Validação do áudio decodificado, duração real e waveform explícito; rejeita áudio vazio/silencioso e confere a trilha no protobuf antes de enviar. Fila independente e limite de 60 segundos preservados.",
-    "[FigAudio] Processamento separado da fila normal de comandos, com limite de conversões simultâneas.",
-    "[Desempenho] FFmpeg com carga controlada, arquivos temporários e cache assíncronos e limites de tempo.",
-    "[AutoStickerAudio] Fila própria de mídia compartilhada, sem bloquear comandos comuns.",
-    "[Avisos] Cada reparação identificada inicia um novo ciclo de notificações, mantendo o intervalo contra spam.",
-    "[Continuidade] Mantidas as correções de conexão, áudio, figurinhas e organização das versões anteriores.",
-    "[Conexão] Registro de eventos de mídia antecipado para antes do pareamento e inicialização dos serviços.",
-    "[Recepção] Mensagens recebidas e atualizações de mídia passam pelo cache antes dos comandos; falhas do cache não interrompem o restante da recepção.",
-    "[Pareamento] Processamento de eventos e gravação de credenciais registrados antes de solicitar o código.",
-    "[Limitação] A conexão Web continua usando a Stone WPP existente: se o WhatsApp não enviar o conteúdo ou a chave, o bot não pode recriá-los. Nenhuma mudança forçada de transporte.",
-    "[Continuidade] Mantidas todas as limpezas, melhorias nas figurinhas e reparações da V10.3.64.",
-    "[Reparação FigAudio] Fila de mídia independente e limitada, conversões com CPU controlada, arquivos temporários/cache assíncronos e timeouts de conversão/download/upload; mantém aviso inicial, áudio e animação, sem mensagem final de sucesso."
+    "[Grupos] legendasaiu, legendasaiu2 e legendasaiu3 aceitam 0; mídias continuam sem legenda e modo texto não envia mensagens vazias.",
+    "[Mensagens] Mantido o padrão visual original."
   ],
-  "delete": [
-    ".github/workflows/controle-remoto.yml",
-    ".github/workflows/controle.yml",
-    ".github/workflows/tiktoksearch.yml",
-    "tests/adv.test.js",
-    "tests/remote-control.test.js",
-    "tests/reparo-audio-canal.test.js",
-    "tests/reparo-botao-canal.test.js",
-    "tests/reparo-botao-nativo-canal.test.js",
-    "tests/reparo-deteccao.test.js",
-    "tests/reparo-entrega-reparo.test.js",
-    "tests/reparo-mesma-versao.test.js",
-    "tests/reparo-resposta-segura.test.js",
-    "tests/reparo-respostas-canal.test.js",
-    "tests/reparo-setchannel.test.js",
-    "tests/sticker-audio.test.js",
-    "tests/tiktoksearch-rotation.test.js"
-  ],
+  "delete": [],
   "archiveSha256": "",
   "type": "Correção",
-  "title": "Reparação V10.3.65 — Normalização do protocolo de FigAudio",
-  "notice": "Corrigida a preservação dos dados da figurinha sonora durante as conversões de objetos da Stone WPP.",
+  "title": "Legendas de saída configuráveis",
+  "notice": "Desative a legenda de saída com legendasaiu 0.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "package.json",
-      "gitSha": "c01d244ba338ae2f707a7af1a0fff8a5a7656f9c"
+      "path": "DADOS_TOKITO/plugins/admin/legendabv.js",
+      "gitSha": "c8f2233bf6eb7e58bc180e8056c9f05535e98c73"
     },
     {
-      "path": "README.md",
-      "gitSha": "fcc41c93fb389c810fd22a8eb72f84cd82cbe3dc"
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/figurinhas/take.js",
-      "gitSha": "a3a7c726f10b4d8b2d9f4b2c2f517da2b7bb85d5"
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/midia-citada.js",
-      "gitSha": "a3716ed0de3f807119e477b275bcb7ae6e89ff73"
+      "path": "DADOS_TOKITO/plugins/admin/legendabv2.js",
+      "gitSha": "b156bbf3d06cbac8d46d67a6d0d615e9ea681605"
     },
     {
       "path": "DADOS_TOKITO/connect.js",
-      "gitSha": "88c5f5e70f88e93991d5af998027d55c65a4f5fe"
+      "gitSha": "39e1d44ceb6c0fae5b7de45a85da983f86ad49dc"
     },
     {
-      "path": "DADOS_TOKITO/database/validacao/validar-tiktoksearch.js",
-      "gitSha": "cf0adb4b7f5a0fa333c3eb470861a46f86c49f74"
+      "path": "DADOS_TOKITO/mensagens/mensagens.js",
+      "gitSha": "884b321cdecd7d1d8eea0d5175e1d2b618b2e460"
     },
     {
-      "path": "DADOS_TOKITO/sistemas/dados.js",
-      "gitSha": "4ff495db0083885f15ed8d8a7ffc355596bac712"
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/figurinhas/s.js",
-      "gitSha": "8d5646f5200c62cba501008f54433ff58c72b3b7"
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/figurinhas/figaudio.js",
-      "gitSha": "fcf36045b10672fa794e2ff504807e9b3d2e6468"
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
-      "gitSha": "40ae9f27e5fd5a5cb8ecdf43de3b5a9951dc7bd2"
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/figurinhas/exif2.js",
-      "gitSha": "d0a060380b3faf809f1f574a937da6395d911ea3"
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/autostickeraudio.js",
-      "gitSha": "bc82078f72754414c25af4b146eb656c920c3b49"
+      "path": "package.json",
+      "gitSha": "9e37161543fbb0386ccf071f3358c9650e58ee25"
     }
   ],
   "releases": [
@@ -4761,18 +4704,55 @@
       ],
       "required": false,
       "publishedAt": "2026-11-25T04:02:34.703Z"
+    },
+    {
+      "version": "10.3.66",
+      "fromVersion": "10.3.65",
+      "channel": "stable",
+      "type": "Correção",
+      "title": "Legendas de saída configuráveis",
+      "notice": "Desative a legenda de saída com legendasaiu 0.",
+      "changelog": [
+        "[Grupos] legendasaiu, legendasaiu2 e legendasaiu3 aceitam 0; mídias continuam sem legenda e modo texto não envia mensagens vazias.",
+        "[Mensagens] Mantido o padrão visual original."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/plugins/admin/legendabv.js",
+          "gitSha": "c8f2233bf6eb7e58bc180e8056c9f05535e98c73"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/legendabv2.js",
+          "gitSha": "b156bbf3d06cbac8d46d67a6d0d615e9ea681605"
+        },
+        {
+          "path": "DADOS_TOKITO/connect.js",
+          "gitSha": "39e1d44ceb6c0fae5b7de45a85da983f86ad49dc"
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "884b321cdecd7d1d8eea0d5175e1d2b618b2e460"
+        },
+        {
+          "path": "package.json",
+          "gitSha": "9e37161543fbb0386ccf071f3358c9650e58ee25"
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-11-30T02:30:00.000Z"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.64",
+  "fromVersion": "10.3.65",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.65",
-  "repair": true,
-  "repairId": "figaudio-normalizacao-protocolo-10.3.65-r6"
+  "publicVersion": "10.3.66",
+  "repair": false,
+  "repairId": ""
 }
