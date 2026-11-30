@@ -53,9 +53,11 @@ if (!q)
 return reply(mess.tags(prefix, command))
 const indice = command.endsWith('2') ? 1 : 2
 const campo = command.startsWith('legendabv') ? `legendabv${indice + 1}` : `legendasaiu${indice + 1}`
-dataGp[0].wellcome[indice][campo] = String(q).trim()
+const desativada = String(q).trim() === '0'
+dataGp[0].wellcome[indice][campo] = desativada ? '' : String(q).trim()
 setGp(dataGp)
 await reagir(from, '✅')
+if (desativada) return reply(mess.legendaDesativada(campo.startsWith('legendabv') ? 'entrada' : 'saída'))
 return reply(mess.legendaModo(indice + 1, campo.startsWith('legendabv') ? 'entrada' : 'saída'))
 }
 catch (e) {
