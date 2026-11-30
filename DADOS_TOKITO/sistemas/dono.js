@@ -414,7 +414,7 @@ const processarAgendas = async tokito => {
     const grupo=String(item.destino||'').endsWith('@g.us')
     if(grupo){
      const meta=await tokito.groupMetadata(item.destino)
-     const normalizar=x=>String(x||'').replace(/:\d+@/,'@')
+     const normalizar=x=>{const v=String(x||'').replace(/:\d+@/,'@');return /^\d{8,15}$/.test(v)?v+'@s.whatsapp.net':v}
      const autor=normalizar(item.autor)
      const permitido=autor&&meta?.participants?.some(p=>['admin','superadmin'].includes(p.admin)&&[p.id,p.jid,p.phoneNumber,p.lid,p.participantAlt].some(x=>normalizar(x)===autor))
      if(!permitido){
