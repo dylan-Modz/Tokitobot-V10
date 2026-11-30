@@ -164,6 +164,10 @@ exports.menu = ( NomeDoBot, sender, isCargo, isChVip, hora, prefix,  ownerName, 
 ┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}figaudio — áudio, imagem ou vídeo
 ┃࣪ ╎—̳͟͞͞ 🎧 ${prefix}figaudio nome da música
 ┃࣪ ╎—̳͟͞͞ 🔗 ${prefix}figaudio link do YouTube
+┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figreverse
+┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figvelocidade 2
+┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}figvolume 150
+┃࣪ ╎—̳͟͞͞ 🔇 ${prefix}figsemaudio
 ┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}verfigaudio
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figu 5
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figuemoji 5
@@ -248,6 +252,9 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}marcarwa mensagem
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}autoinativo 1/0/3d
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}inativos
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}inatividade 7
+┃࣪ ╎—̳͟͞͞ ⏰ ${prefix}agendar 18:00 | texto
+┃࣪ ╎—̳͟͞͞ ⏰ ${prefix}agenda / delagenda ID
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}simih 1/0
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}totag mensagem
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}cita mensagem
@@ -292,11 +299,11 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🪪 ${prefix}registrar 1/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}bemvindo5
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv texto
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu texto
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu texto/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv2 texto
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu2 texto
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu2 texto/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv3 texto
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu3 texto
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu3 texto/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}stickerbv
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}stickersaiu
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}audiobv
@@ -334,6 +341,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antifoto 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antivisu 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antisticker 1/0
+┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antiflood 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antifloodsticker 1/0
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}limitefig 5 30s
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}anticontato 1/0
