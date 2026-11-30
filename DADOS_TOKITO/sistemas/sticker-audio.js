@@ -439,7 +439,7 @@ const opcoesOpus = segundos => [
 async function alterarVolume(buffer, volume) {
   if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > MAX_AUDIO ||
       !Number.isFinite(volume) || volume < 1 || volume > 300) throw new Error('Informe um volume entre 1 e 300%.')
-  return transcodificar(buffer, 'bin', ['-af', 'volume=' + volume / 100 + ',alimiter=limit=0.95', ...opcoesOpus(MAX_SEGUNDOS)])
+  return transcodificar(buffer, 'bin', ['-af', 'volume=' + volume / 100 + ',alimiter=limit=0.95:level=false', ...opcoesOpus(MAX_SEGUNDOS)])
 }
 
 async function normalizarBufferAudio(buffer, mime = '', duracao = 0, segundos = MAX_SEGUNDOS) {
