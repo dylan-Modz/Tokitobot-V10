@@ -160,6 +160,10 @@ exports.menu = ( NomeDoBot, sender, isCargo, isChVip, hora, prefix,  ownerName, 
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}rename nome|autor
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figperfil
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}packfig tema
+┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figreverse
+┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figvelocidade 2
+┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}figvolume 150
+┃࣪ ╎—̳͟͞͞ 🔇 ${prefix}figsemaudio
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figpack criar Nome do Pack
 ┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}figaudio — áudio, imagem ou vídeo
 ┃࣪ ╎—̳͟͞͞ 🎧 ${prefix}figaudio nome da música
@@ -292,11 +296,11 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🪪 ${prefix}registrar 1/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}bemvindo5
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv texto
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu texto
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu 0/texto
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv2 texto
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu2 texto
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu2 0/texto
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv3 texto
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu3 texto
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu3 0/texto
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}stickerbv
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}stickersaiu
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}audiobv
@@ -335,6 +339,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antivisu 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antisticker 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antifloodsticker 1/0
+┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}antiflood 1/0
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}limitefig 5 30s
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}anticontato 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antilocalizacao 1/0
@@ -373,6 +378,10 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ├─ ⊹ 𖤐  𝐴𝑇𝐼𝑉𝐼𝐷𝐴𝐷𝐸𝑆
 ├╾═╼･ﾟ𖤐ﾟ･｡👥｡･ﾟ𖤐ﾟ･╾═╼┤
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}atividades
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}inatividade 7
+┃࣪ ╎—̳͟͞͞ ⏰ ${prefix}agendar 18:00|texto
+┃࣪ ╎—̳͟͞͞ ⏰ ${prefix}agenda
+┃࣪ ╎—̳͟͞͞ ⏰ ${prefix}delagenda 1
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}me
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}inativos 0
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}inativos 5
@@ -449,7 +458,8 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}anticall 1/0
 ┃࣪ ╎—̳͟͞͞ 📞 ${prefix}callstatus — estado do VoIP
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}botoes 1/0
-┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agendar data | texto
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agenda
+┃࣪ ╎—̳͟͞͞ ⚙️ ${prefix}diagnosticor data | texto
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agenda
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}reiniciar
 ┃ ┗☆∻∹⋰ ★∻∹⋰ ☆∻∹⋰ ★∻∹⋰┛
