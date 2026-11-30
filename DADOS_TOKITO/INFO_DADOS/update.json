@@ -27,7 +27,7 @@
     },
     {
       "path": "DADOS_TOKITO/mensagens/menus.js",
-      "gitSha": "75fad42630019daaebef25fbb3ceb5fd3abd9cc9"
+      "gitSha": "752bf9ad154b11e7f353a01850aed12b14f348ef"
     },
     {
       "path": "DADOS_TOKITO/plugins/admin/antiflood.js",
@@ -47,7 +47,7 @@
     },
     {
       "path": "DADOS_TOKITO/sistemas/agenda-grupo.js",
-      "gitSha": "bf87a5f1f90289ba96a2c368e12138988f01e895"
+      "gitSha": "70a874f89ecdc5d19e174ec3a7f433302ec5ddfd"
     },
     {
       "path": "DADOS_TOKITO/sistemas/filtros/antiflood.js",
@@ -59,7 +59,7 @@
     },
     {
       "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
-      "gitSha": "afc8dc995df9c4d98ed7b6f639c8e5ade443c188"
+      "gitSha": "0478a4c2744b06950c9bd4bc541bf00d08e3a3db"
     },
     {
       "path": "DADOS_TOKITO/sistemas/sticker-edicao.js",
@@ -4804,7 +4804,7 @@
         },
         {
           "path": "DADOS_TOKITO/mensagens/menus.js",
-          "gitSha": "75fad42630019daaebef25fbb3ceb5fd3abd9cc9"
+          "gitSha": "752bf9ad154b11e7f353a01850aed12b14f348ef"
         },
         {
           "path": "DADOS_TOKITO/plugins/admin/antiflood.js",
@@ -4824,7 +4824,7 @@
         },
         {
           "path": "DADOS_TOKITO/sistemas/agenda-grupo.js",
-          "gitSha": "bf87a5f1f90289ba96a2c368e12138988f01e895"
+          "gitSha": "70a874f89ecdc5d19e174ec3a7f433302ec5ddfd"
         },
         {
           "path": "DADOS_TOKITO/sistemas/filtros/antiflood.js",
@@ -4836,7 +4836,7 @@
         },
         {
           "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
-          "gitSha": "afc8dc995df9c4d98ed7b6f639c8e5ade443c188"
+          "gitSha": "0478a4c2744b06950c9bd4bc541bf00d08e3a3db"
         },
         {
           "path": "DADOS_TOKITO/sistemas/sticker-edicao.js",
