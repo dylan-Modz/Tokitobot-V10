@@ -11,23 +11,28 @@
     "[Grupos] Antiflood de mensagens comuns separado dos filtros existentes; inatividade por dias utilizando o histórico de atividades.",
     "[Agenda] Agendamento de mensagens por grupo, com consulta e exclusão isoladas; agenda do dono no privado preservada.",
     "[Legendas] Mantidas as correções da 10.3.66 para legendas de entrada/saída sem texto.",
-    "[Menus] Atualizados os comandos e exemplos com o design original do Tokito. AutoSticker e RPG existentes preservados."
+    "[Menus] Atualizados os comandos e exemplos com o design original do Tokito. AutoSticker e RPG existentes preservados.",
+    "[FigAudio] Cache de retry por socket, expiração de cinco minutos e recuperação do envelope nativo, sem alterar a Stone WPP.",
+    "[Figurinhas] Recomposição de quadros dependentes com preservação dos metadados disponíveis.",
+    "[Legendas] Entrada e saída aceitam 0 nos três modos; novo texto reativa a legenda.",
+    "[Inatividade] Compara identificadores PN/LID, distingue membros sem histórico e não pune automaticamente.",
+    "[Diagnóstico] Comando exclusivo do dono verifica FFmpeg, arquivos locais, memória e alcance da API sem exibir tokens."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Atualização",
   "title": "Tokito Bot V10.3.67 — Figurinhas e administração",
-  "notice": "Novos comandos de edição de figurinhas, adequação de FigAudio e melhorias de administração de grupos.",
+  "notice": "Tokito Bot V10.3.67 — correções de figurinhas sonoras, edição de figurinhas, legendas e administração.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
       "path": "DADOS_TOKITO/connect.js",
-      "gitSha": "14d04be323514cc906279eea99fa40ec237cc3bf"
+      "gitSha": "19d4bcf572793c4f9abdc0cfd9a19226611283d4"
     },
     {
       "path": "DADOS_TOKITO/mensagens/menus.js",
-      "gitSha": "752bf9ad154b11e7f353a01850aed12b14f348ef"
+      "gitSha": "aa3559e9f098ffc09315a3e99109244c1be72cba"
     },
     {
       "path": "DADOS_TOKITO/plugins/admin/antiflood.js",
@@ -35,7 +40,7 @@
     },
     {
       "path": "DADOS_TOKITO/plugins/admin/atividades.js",
-      "gitSha": "b2c497141f817180525c8e11420e43d49064ed70"
+      "gitSha": "306cbe727ed16857b6fcf69af0de5023dfd87fa4"
     },
     {
       "path": "DADOS_TOKITO/plugins/dono/agenda.js",
@@ -59,11 +64,11 @@
     },
     {
       "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
-      "gitSha": "0478a4c2744b06950c9bd4bc541bf00d08e3a3db"
+      "gitSha": "e7c38732255a5b0673f6861c96855a360724b076"
     },
     {
       "path": "DADOS_TOKITO/sistemas/sticker-edicao.js",
-      "gitSha": "faf4bffa6c1caf3e82ef32c02dbc0b8d5aca913a"
+      "gitSha": "586556e2d04a894e49aa0d73db63f2449d026151"
     },
     {
       "path": "DADOS_TOKITO/sistemas/sticker-native.js",
@@ -76,6 +81,22 @@
     {
       "path": "package.json",
       "gitSha": "87ffe94b27e0a4fc13cc9135d6884475f6d4e3b1"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/legendabv.js",
+      "gitSha": "4fb7c3eb0ae4a6b391b8e5c7eaf84105ded7330c"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/legendabv2.js",
+      "gitSha": "0e547fd54ff1959a150cc5823fc1c33bdcb12c9d"
+    },
+    {
+      "path": "DADOS_TOKITO/mensagens/mensagens.js",
+      "gitSha": "eb6e5bbc0dda5baf0f98d26197805ba415142089"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/diagnostico.js",
+      "gitSha": "8433cedffe26cc6ba5354b972874b001199e2edf"
     }
   ],
   "releases": [
@@ -4788,23 +4809,28 @@
       "channel": "stable",
       "type": "Atualização",
       "title": "Tokito Bot V10.3.67 — Figurinhas e administração",
-      "notice": "Novos comandos de edição de figurinhas, adequação de FigAudio e melhorias de administração de grupos.",
+      "notice": "Tokito Bot V10.3.67 — correções de figurinhas sonoras, edição de figurinhas, legendas e administração.",
       "changelog": [
         "[FigAudio] Adequação do envio privado de figurinhas sonoras ao envelope nativo 134, com validação do áudio Opus, sidecar e preservação da animação. Compatibilidade iOS requer teste em aparelho real.",
         "[Figurinhas] Novos comandos figreverse, figvelocidade, figvolume e figsemaudio, com EXIF preservado, validações de mídia e reações.",
         "[Grupos] Antiflood de mensagens comuns separado dos filtros existentes; inatividade por dias utilizando o histórico de atividades.",
         "[Agenda] Agendamento de mensagens por grupo, com consulta e exclusão isoladas; agenda do dono no privado preservada.",
         "[Legendas] Mantidas as correções da 10.3.66 para legendas de entrada/saída sem texto.",
-        "[Menus] Atualizados os comandos e exemplos com o design original do Tokito. AutoSticker e RPG existentes preservados."
+        "[Menus] Atualizados os comandos e exemplos com o design original do Tokito. AutoSticker e RPG existentes preservados.",
+        "[FigAudio] Cache de retry por socket, expiração de cinco minutos e recuperação do envelope nativo, sem alterar a Stone WPP.",
+        "[Figurinhas] Recomposição de quadros dependentes com preservação dos metadados disponíveis.",
+        "[Legendas] Entrada e saída aceitam 0 nos três modos; novo texto reativa a legenda.",
+        "[Inatividade] Compara identificadores PN/LID, distingue membros sem histórico e não pune automaticamente.",
+        "[Diagnóstico] Comando exclusivo do dono verifica FFmpeg, arquivos locais, memória e alcance da API sem exibir tokens."
       ],
       "files": [
         {
           "path": "DADOS_TOKITO/connect.js",
-          "gitSha": "14d04be323514cc906279eea99fa40ec237cc3bf"
+          "gitSha": "19d4bcf572793c4f9abdc0cfd9a19226611283d4"
         },
         {
           "path": "DADOS_TOKITO/mensagens/menus.js",
-          "gitSha": "752bf9ad154b11e7f353a01850aed12b14f348ef"
+          "gitSha": "aa3559e9f098ffc09315a3e99109244c1be72cba"
         },
         {
           "path": "DADOS_TOKITO/plugins/admin/antiflood.js",
@@ -4812,7 +4838,7 @@
         },
         {
           "path": "DADOS_TOKITO/plugins/admin/atividades.js",
-          "gitSha": "b2c497141f817180525c8e11420e43d49064ed70"
+          "gitSha": "306cbe727ed16857b6fcf69af0de5023dfd87fa4"
         },
         {
           "path": "DADOS_TOKITO/plugins/dono/agenda.js",
@@ -4836,11 +4862,11 @@
         },
         {
           "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
-          "gitSha": "0478a4c2744b06950c9bd4bc541bf00d08e3a3db"
+          "gitSha": "e7c38732255a5b0673f6861c96855a360724b076"
         },
         {
           "path": "DADOS_TOKITO/sistemas/sticker-edicao.js",
-          "gitSha": "faf4bffa6c1caf3e82ef32c02dbc0b8d5aca913a"
+          "gitSha": "586556e2d04a894e49aa0d73db63f2449d026151"
         },
         {
           "path": "DADOS_TOKITO/sistemas/sticker-native.js",
@@ -4853,6 +4879,22 @@
         {
           "path": "package.json",
           "gitSha": "87ffe94b27e0a4fc13cc9135d6884475f6d4e3b1"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/legendabv.js",
+          "gitSha": "4fb7c3eb0ae4a6b391b8e5c7eaf84105ded7330c"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/legendabv2.js",
+          "gitSha": "0e547fd54ff1959a150cc5823fc1c33bdcb12c9d"
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "eb6e5bbc0dda5baf0f98d26197805ba415142089"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/diagnostico.js",
+          "gitSha": "8433cedffe26cc6ba5354b972874b001199e2edf"
         }
       ],
       "delete": [],
@@ -4870,6 +4912,6 @@
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
   "publicVersion": "10.3.66",
-  "repair": false,
-  "repairId": ""
+  "repair": true,
+  "repairId": "tokito-10.3.67-integracao-final-r1"
 }
