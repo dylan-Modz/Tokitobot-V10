@@ -612,6 +612,10 @@ return `- 🏷️ \`𝚃𝙰𝙶𝚂 𝙳𝙰 𝙻𝙴𝙶𝙴𝙽𝙳𝙰\`
 > #membros# ׄ ( ᴛᴏᴛᴀʟ ᴅᴇ ᴍᴇᴍʙʀᴏs )`
 }
 
+exports.legendaDesativada = tipo => {
+return `- 📝 \`𝙻𝙴𝙶𝙴𝙽𝙳𝙰 𝙳𝙴𝚂𝙰𝚃𝙸𝚅𝙰𝙳𝙰\`\n\n> 📝 ׄ ( ᴀ ʟᴇɢᴇɴᴅᴀ ᴅᴇ ${tipo} ғᴏɪ ᴅᴇsᴀᴛɪᴠᴀᴅᴀ ᴄᴏᴍ sᴜᴄᴇssᴏ. 🙇‍♂️ )`
+}
+
 exports.legenda = tipo => {
 return `- 📝 \`𝙻𝙴𝙶𝙴𝙽𝙳𝙰 𝙰𝙻𝚃𝙴𝚁𝙰𝙳𝙰\`
 
