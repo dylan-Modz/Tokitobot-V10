@@ -1065,7 +1065,7 @@ async function conectar() {
             const wellcome = Array.isArray(jsonGp[0].wellcome) ? jsonGp[0].wellcome : []
             if (wellcome?.[0]?.bemvindo1) {
               const config = wellcome[0]
-              const texto = legendaBase(entrou ? config.legendabv : config.legendasaiu)
+              const texto = legendaBase(entrou ? config.legendabv : (config.legendasaiu === '0' ? '' : config.legendasaiu))
               const fundo = entrou ? config.fundobv : config.fundosaiu
               const tipo = entrou ? config.fundobv_tipo : config.fundosaiu_tipo
               if (fundo && tipo) {
@@ -1102,7 +1102,7 @@ async function conectar() {
             }
             if (wellcome?.[1]?.bemvindo2) {
               const config = wellcome[1]
-              const texto = legendaBase(entrou ? config.legendabv2 : config.legendasaiu2)
+              const texto = legendaBase(entrou ? config.legendabv2 : (config.legendasaiu2 === '0' ? '' : config.legendasaiu2))
               const avatar = await fotoPerfil(participante)
               const fundoPadrao = 'https://raw.githubusercontent.com/dylanModz/uploads/main/midias/imagens/344hs4hph.jpg'
               const fundo = entrou ? config.fundobv2 || fundoPadrao : config.fundosaiu2 || fundoPadrao
@@ -1119,8 +1119,8 @@ async function conectar() {
             }
             if (wellcome?.[2]?.bemvindo3) {
               const config = wellcome[2]
-              const texto = legendaBase(entrou ? config.legendabv3 : config.legendasaiu3)
-              await tokito
+              const texto = legendaBase(entrou ? config.legendabv3 : (config.legendasaiu3 === '0' ? '' : config.legendasaiu3))
+              if (texto.trim()) await tokito
               .sendMessage(update.id, {
                 text: texto,
                 contextInfo: canalInfo([participante])
