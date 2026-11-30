@@ -4,6 +4,7 @@
  */
 
 const donoSistema = require('../../sistemas/dono')
+const agendaGrupo = require('../../sistemas/agenda-grupo')
 const dylan = require('../../database/lib/comandos')
 
 const formatarData = tempo => {
@@ -75,13 +76,14 @@ comandos: [
 'agenda',
 'delagenda'
 ],
-categoria: 'dono',
+categoria: 'admin',
 info: {
-descricao: 'Agenda lembretes do dono.',
+descricao: 'Agenda lembretes do dono ou mensagens do grupo.',
 uso: 'agendar 25/10/2026 20:00 | descrição',
-permissao: 'Dono'
+permissao: 'Dono ou ADM do grupo'
 },
 async executar(ctx) {
+if (ctx.isGroup) return agendaGrupo.executar(ctx)
 if (!ctx.SoDono)
 return ctx.reply(ctx.mess.onlyOwner())
 
