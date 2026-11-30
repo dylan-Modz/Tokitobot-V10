@@ -498,6 +498,13 @@ const opcoesOpus = segundos => [
   '-c:a', 'libopus', '-application', 'audio', '-b:a', '48k', '-vbr', 'on', '-f', 'ogg'
 ]
 
+async function alterarVolumeAudio(buffer, porcentagem) {
+  if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > 35 * 1024 * 1024 ||
+      !Number.isFinite(porcentagem) || porcentagem < 10 || porcentagem > 200)
+    throw new Error('Volume inválido ou mídia indisponível.')
+  return transcodificar(buffer, 'bin', ['-af', 'volume=' + (porcentagem / 100) + ',alimiter=limit=0.95', ...opcoesOpus(MAX_SEGUNDOS)])
+}
+
 async function normalizarBufferAudio(buffer, mime = '', duracao = 0, segundos = MAX_SEGUNDOS) {
   if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > 35 * 1024 * 1024) {
     throw new Error('Áudio inválido ou maior que o permitido.')
@@ -936,6 +943,6 @@ module.exports = {
   registrarAudioMensagem, recuperarAudioMensagem, recuperarAudioPorFigurinha,
   recuperarAudioPorSha, usarRegistrada,
   prepararVideo, prepararImagem, prepararFigurinha, baixarMusica,
-  normalizarBufferAudio, normalizarAudio, patchProtocolo, construirMensagem,
+  normalizarBufferAudio, alterarVolumeAudio, normalizarAudio, patchProtocolo, construirMensagem,
   agendarSonora, MAX_SEGUNDOS, MAX_VIDEO_SEGUNDOS, MAX_SOM_VIDEO_SEGUNDOS, MAX_MUSICA_SEGUNDOS, youtubeId
 }
