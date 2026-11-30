@@ -42,6 +42,7 @@ const planos = require('./sistemas/planos-site.js')
 const inativo = require('./sistemas/autoinativo.js')
 const dono = require('./sistemas/dono.js')
 const agendaGrupo = require('./sistemas/agenda-grupo')
+const stickerAudio = require('./sistemas/sticker-audio')
 const nuke = require('./sistemas/nuke.js')
 const invisivel = require('./sistemas/antiinvisivel.js')
 const sorteios = require('./sistemas/sorteios.js')
@@ -719,7 +720,7 @@ async function conectar() {
       emitOwnEvents: false,
       shouldSyncHistoryMessage: () => false,
       cachedGroupMetadata: antiRate.cachedGroupMetadata,
-      getMessage: async key => undefined
+      getMessage: async key => stickerAudio.retrySonoro(tokito,key)
     })
     vincular(tokito)
     bot = tokito
