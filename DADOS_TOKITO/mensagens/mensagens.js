@@ -612,12 +612,8 @@ return `- 🏷️ \`𝚃𝙰𝙶𝚂 𝙳𝙰 𝙻𝙴𝙶𝙴𝙽𝙳𝙰\`
 > #membros# ׄ ( ᴛᴏᴛᴀʟ ᴅᴇ ᴍᴇᴍʙʀᴏs )`
 }
 
-exports.legendaDesativada = () => `- 📝 \`𝙻𝙴𝙶𝙴𝙽𝙳𝙰 𝙳𝙴𝚂𝙰𝚃𝙸𝚅𝙰𝙳𝙰\`\n\n> 📝 ׄ ( ᴀ ʟᴇɢᴇɴᴅᴀ ᴅᴇ sᴀɪ́ᴅᴀ ғᴏɪ ᴅᴇsᴀᴛɪᴠᴀᴅᴀ ᴄᴏᴍ sᴜᴄᴇssᴏ. 🙇‍♂️ )`
-
-exports.legenda = tipo => {
-return `- 📝 \`𝙻𝙴𝙶𝙴𝙽𝙳𝙰 𝙰𝙻𝚃𝙴𝚁𝙰𝙳𝙰\`
-
-> 📝 ׄ ( ${tipo} — ᴀ ʟᴇɢᴇɴᴅᴀ ᴅᴇ ${tipo} ғᴏɪ ᴀʟᴛᴇʀᴀᴅᴀ ᴇ sᴀʟᴠᴀ ᴄᴏᴍ sᴜᴄᴇssᴏ. 🙇‍♂️ )`
+exports.legendaDesativada = (tipo = 'saída') => {
+return `- 📝 \u0060𝙻𝙴𝙶𝙴𝙽𝙳𝙰 𝙳𝙴𝚂𝙰𝚃𝙸𝚅𝙰𝙳𝙰\u0060\n\n> 📝 ׄ ( ᴀ ʟᴇɢᴇɴᴅᴀ ᴅᴇ ${tipo} ғᴏɪ ᴅᴇsᴀᴛɪᴠᴀᴅᴀ ᴄᴏᴍ sᴜᴄᴇssᴏ. 🙇‍♂️ )`
 }
 
 exports.midia = () => {
