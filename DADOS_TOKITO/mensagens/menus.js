@@ -458,8 +458,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}anticall 1/0
 ┃࣪ ╎—̳͟͞͞ 📞 ${prefix}callstatus — estado do VoIP
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}botoes 1/0
-┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agenda
-┃࣪ ╎—̳͟͞͞ ⚙️ ${prefix}diagnosticor data | texto
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agendar data | texto
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agenda
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}reiniciar
 ┃ ┗☆∻∹⋰ ★∻∹⋰ ☆∻∹⋰ ★∻∹⋰┛
