@@ -41,6 +41,7 @@ const avisos = require('./sistemas/avisos.js')
 const planos = require('./sistemas/planos-site.js')
 const inativo = require('./sistemas/autoinativo.js')
 const dono = require('./sistemas/dono.js')
+const agendaGrupo = require('./sistemas/agenda-grupo')
 const nuke = require('./sistemas/nuke.js')
 const invisivel = require('./sistemas/antiinvisivel.js')
 const sorteios = require('./sistemas/sorteios.js')
@@ -1076,7 +1077,7 @@ async function conectar() {
                     video: buffer,
                     mimetype: 'video/mp4',
                     gifPlayback: true,
-                    caption: texto,
+                    ...(texto ? { caption: texto } : {}),
                     contextInfo: canalInfo([participante])
                   })
                   .catch(() => {})
@@ -1084,7 +1085,7 @@ async function conectar() {
                   await tokito
                   .sendMessage(update.id, {
                     image: buffer,
-                    caption: texto,
+                    ...(texto ? { caption: texto } : {}),
                     contextInfo: canalInfo([participante])
                   })
                   .catch(() => {})
@@ -1094,7 +1095,7 @@ async function conectar() {
                 await tokito
                 .sendMessage(update.id, {
                   image: { url: avatar },
-                  caption: texto,
+                  ...(texto ? { caption: texto } : {}),
                   contextInfo: canalInfo([participante])
                 })
                 .catch(() => {})
@@ -1112,7 +1113,7 @@ async function conectar() {
               await tokito
               .sendMessage(update.id, {
                 image: { url: imgURL },
-                caption: texto,
+                ...(texto ? { caption: texto } : {}),
                 contextInfo: canalInfo([participante])
               })
               .catch(() => {})
@@ -1236,6 +1237,7 @@ async function conectar() {
             .catch(() => false)
             void aquecerGrupos
           }
+          agendaGrupo.iniciar(tokito)
           promocoes.iniciar(tokito)
           inativo.iniciar(tokito, {
             groupsDir: grupos,
