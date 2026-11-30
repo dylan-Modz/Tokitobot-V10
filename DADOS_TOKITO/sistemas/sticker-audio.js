@@ -205,6 +205,24 @@ function recuperarAudioPorSha(jid, fileSha256) {
   return encontrado
 }
 
+// Cache de retry apenas de mensagens sonoras próprias; isolado por socket.
+const retriesSonoros=new WeakMap()
+function cacheRetry(socket,jid,id,conteudo){
+ let cache=retriesSonoros.get(socket);if(!cache){cache=new Map();retriesSonoros.set(socket,cache)}
+ const agora=Date.now()
+ for(const [k,v] of cache)if(v.until<=agora)cache.delete(k)
+ const key=chaveMensagem(jid,id)
+ cache.set(key,{bytes:Buffer.from(proto.Message.encode(conteudo).finish()),until:agora+300000})
+ while(cache.size>128)cache.delete(cache.keys().next().value)
+ return ()=>cache.delete(key)
+}
+function retrySonoro(socket,key){
+ if(!socket||!key?.remoteJid||!key?.id||key.fromMe===false)return undefined
+ const item=retriesSonoros.get(socket)?.get(chaveMensagem(key.remoteJid,key.id))
+ if(!item||item.until<=Date.now())return undefined
+ try{return proto.Message.decode(item.bytes)}catch{return undefined}
+}
+
 async function relayFigurinhaSonora(ctx, mensagem, audioMessage, stickerBytes) {
   if (typeof generateWAMessageFromContent !== 'function') {
     throw new Error('A conexão não disponibiliza identificador de mensagem para figurinha sonora.')
@@ -222,7 +240,8 @@ async function relayFigurinhaSonora(ctx, mensagem, audioMessage, stickerBytes) {
   native.markNative(conteudo)
   native.validateNative(proto, conteudo, audioMessage)
   validarAudioCodificado(conteudo, audioMessage)
-  await ctx.tokito.relayMessage(ctx.from, conteudo, { messageId: id })
+  const removerRetry=cacheRetry(ctx.tokito,ctx.from,id,conteudo)
+  try { await ctx.tokito.relayMessage(ctx.from, conteudo, { messageId: id }) } catch (e) { removerRetry(); throw e }
   registrarAudioMensagem(ctx.from, id, audioMessage, stickerBytes, conteudo?.stickerMessage?.fileSha256)
   return true
 }
@@ -439,7 +458,7 @@ const opcoesOpus = segundos => [
 async function alterarVolume(buffer, volume) {
   if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > MAX_AUDIO ||
       !Number.isFinite(volume) || volume < 1 || volume > 300) throw new Error('Informe um volume entre 1 e 300%.')
-  return transcodificar(buffer, 'bin', ['-af', 'volume=' + volume / 100 + ',alimiter=limit=0.95', ...opcoesOpus(MAX_SEGUNDOS)])
+  return transcodificar(buffer, 'bin', ['-af', 'volume=' + volume / 100 + ',alimiter=limit=0.95:level=false', ...opcoesOpus(MAX_SEGUNDOS)])
 }
 
 async function normalizarBufferAudio(buffer, mime = '', duracao = 0, segundos = MAX_SEGUNDOS) {
@@ -880,7 +899,7 @@ const usarRegistrada = som => {
 module.exports = {
   ARQUIVO, META, registrada, metadados, stickerAtual, audioAtual,
   registrar, remover, visualizar, enviar, enviarPersonalizada, enviarComAudioExistente,
-  registrarAudioMensagem, recuperarAudioMensagem, recuperarAudioPorFigurinha,
+  registrarAudioMensagem, recuperarAudioMensagem, recuperarAudioPorFigurinha, retrySonoro,
   recuperarAudioPorSha, usarRegistrada,
   prepararVideo, prepararImagem, prepararFigurinha, baixarMusica,
   normalizarBufferAudio, normalizarAudio, alterarVolume, patchProtocolo, construirMensagem,
