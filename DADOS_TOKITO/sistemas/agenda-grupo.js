@@ -32,7 +32,7 @@ async function executar(ctx){
   return ctx.reply(ctx.mess.padraoSucesso({emoji:'⏰',titulo:'AGENDAMENTO REMOVIDO',descricao:item.texto}))
  }
  if(ctx.command==='agenda'||!q){
-  return ctx.reply(ctx.mess.padraoLista({emoji:'⏰',titulo,itens:itens.map((x,i)=>'> '+(i+1)+'. '+formatar(x.quando)+' — '+x.texto),vazio:'Nenhum agendamento neste grupo.'}))
+  return ctx.reply(ctx.mess.padraoLista({emoji:'⏰',titulo,itens:itens.map(x=>formatar(x.quando)+' — '+x.texto),vazio:'Nenhum agendamento neste grupo.'}))
  }
  const i=q.indexOf('|'),quando=horario(i<0?'':q.slice(0,i)),texto=i<0?'':q.slice(i+1).trim()
  if(!quando||!texto||texto.length>1000)return ctx.reply(ctx.mess.padraoUso({emoji:'⏰',titulo:'AGENDAR',uso:ctx.prefix+'agendar 18:00 | texto',exemplos:[ctx.prefix+'agendar 25/12/2026 18:00 | Feliz Natal!'],descricao:'Horário de Brasília. Texto de até 1000 caracteres.'}))
