@@ -168,10 +168,6 @@ exports.menu = ( NomeDoBot, sender, isCargo, isChVip, hora, prefix,  ownerName, 
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figsemaudio
 ┃࣪ ╎—̳͟͞͞ 🎧 ${prefix}figaudio nome da música
 ┃࣪ ╎—̳͟͞͞ 🔗 ${prefix}figaudio link do YouTube
-┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figreverse
-┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figvelocidade 2
-┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}figvolume 150
-┃࣪ ╎—̳͟͞͞ 🔇 ${prefix}figsemaudio
 ┃࣪ ╎—̳͟͞͞ 🔊 ${prefix}verfigaudio
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figu 5
 ┃࣪ ╎—̳͟͞͞ 🎭 ${prefix}figuemoji 5
@@ -303,11 +299,11 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🪪 ${prefix}registrar 1/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}bemvindo5
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv texto/0
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu texto/0/0
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu texto/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv2 texto/0
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu2 texto/0/0
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu2 texto/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendabv3 texto/0
-┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu3 texto/0/0
+┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}legendasaiu3 texto/0
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}stickerbv
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}stickersaiu
 ┃࣪ ╎—̳͟͞͞ 🌸 ${prefix}audiobv
