@@ -45,6 +45,7 @@ const antilocalizacao = require('./filtros/antilocalizacao.js')
 const antidocumento = require('./filtros/antidocumento.js')
 const antiaudio = require('./filtros/antiaudio.js')
 const antispam = require('./filtros/antispam.js')
+const antiflood = require('./filtros/antiflood.js')
 const antifloodsticker = require('../plugins/admin/floodsticker.js')
 const antistatus = require('./filtros/antistatus.js')
 const antimarcacao = require('./filtros/antimarcacao.js')
@@ -141,6 +142,7 @@ if (await rodar(antidocumento, 'Envio de documento bloqueado')) return true
 if (!config?.viewOncex9 && await rodar(antiaudio, 'Envio de áudio bloqueado')) return true
 if (!config?.viewOncex9 && await rodar(antifoto, 'Envio de foto bloqueada')) return true
 if (!config?.viewOncex9 && await rodar(antivideo, 'Envio de vídeo bloqueado')) return true
+if (await rodar(antiflood, 'Flood de mensagens', false)) return true
 if (await rodar(antispam, 'Spam de comandos', false)) return true
 return false
 }
