@@ -12,7 +12,9 @@ const os = require('os')
 const { promisify } = require('util')
 const { execFile } = require('child_process')
 const { randomBytes } = require('crypto')
-const { proto, prepareWAMessageMedia, generateWAMessageFromContent } = require('@stone-wpp/ofc')
+const stone = require('@stone-wpp/ofc')
+const { proto, prepareWAMessageMedia, generateWAMessageFromContent } = stone
+const native = require('./sticker-native')
 const modulos = require('./modulos')
 
 const executar = promisify(execFile)
@@ -215,6 +217,10 @@ async function relayFigurinhaSonora(ctx, mensagem, audioMessage, stickerBytes) {
   // Usa a mensagem efetivamente gerada pela Stone (como no envio padrão),
   // só após verificar que a normalização manteve toda a trilha sonora.
   const conteudo = gerada?.message
+  if (!conteudo?.stickerMessage) throw new Error('Figurinha ausente após normalização.')
+  conteudo.stickerMessage.audioMessage = audioMessage
+  native.markNative(conteudo)
+  native.validateNative(proto, conteudo, audioMessage)
   validarAudioCodificado(conteudo, audioMessage)
   await ctx.tokito.relayMessage(ctx.from, conteudo, { messageId: id })
   registrarAudioMensagem(ctx.from, id, audioMessage, stickerBytes, conteudo?.stickerMessage?.fileSha256)
@@ -329,7 +335,7 @@ function patchProtocolo() {
 
 // Instala o decoder assim que este módulo for carregado, antes de receber
 // novas figurinhas sonoras citadas por /take ou /rename.
-try { patchProtocolo() } catch (error) {
+try { patchProtocolo(); native.installNativeEncoder(proto) } catch (error) {
   console.warn('[STICKER AUDIO PROTO]', error?.message || error)
 }
 
@@ -429,6 +435,12 @@ const opcoesOpus = segundos => [
   '-map', '0:a:0', '-t', String(segundos), '-vn', '-ac', '1', '-ar', '48000',
   '-c:a', 'libopus', '-application', 'audio', '-b:a', '48k', '-vbr', 'on', '-f', 'ogg'
 ]
+
+async function alterarVolume(buffer, volume) {
+  if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > MAX_AUDIO ||
+      !Number.isFinite(volume) || volume < 1 || volume > 300) throw new Error('Informe um volume entre 1 e 300%.')
+  return transcodificar(buffer, 'bin', ['-af', 'volume=' + volume / 100 + ',alimiter=limit=0.95', ...opcoesOpus(MAX_SEGUNDOS)])
+}
 
 async function normalizarBufferAudio(buffer, mime = '', duracao = 0, segundos = MAX_SEGUNDOS) {
   if (!Buffer.isBuffer(buffer) || !buffer.length || buffer.length > 35 * 1024 * 1024) {
@@ -759,7 +771,7 @@ function validarAudioCodificado(mensagem, esperado) {
       !iguais(recebido.fileEncSha256, esperado.fileEncSha256) ||
       recebido.directPath !== esperado.directPath || recebido.url !== esperado.url ||
       Number(recebido.seconds) !== Number(esperado.seconds) ||
-      recebido.mimetype !== esperado.mimetype || recebido.ptt !== esperado.ptt ||
+      recebido.mimetype !== esperado.mimetype || Boolean(recebido.ptt) !== Boolean(esperado.ptt) ||
       (esperado.waveform?.length && !iguais(recebido.waveform, esperado.waveform))) {
     throw new Error('O áudio da figurinha não foi preservado na codificação da mensagem.')
   }
@@ -787,17 +799,20 @@ async function enviarPersonalizada(ctx, { figurinha, som, animada = false, metad
       isAnimated: animada, width: 512, height: 512
     }, { upload, mediaUploadTimeoutMs: 45000 }),
     prepareWAMessageMedia({
-      audio: som, mimetype: 'audio/ogg; codecs=opus', ptt: true, seconds: segundos, waveform
+      audio: som, mimetype: 'audio/ogg; codecs=opus', seconds: segundos, waveform
     }, { upload, mediaUploadTimeoutMs: 45000 })
   ])
   // Os clientes esperam AudioMessage com MIME/tempo coerentes para tocar.
   const audioMsg = audio.audioMessage
   audioMsg.mimetype = 'audio/ogg; codecs=opus'
-  audioMsg.ptt = true
+  delete audioMsg.ptt
+  audioMsg.streamingSidecar = await native.nativeSidecar(stone, som, audioMsg)
   // Duração e ondas são calculadas diretamente das amostras decodificadas.
   audioMsg.seconds = segundos
   audioMsg.waveform = waveform
   const mensagem = construirMensagem(fig, audio)
+  native.markNative(mensagem)
+  native.validateNative(proto, mensagem, audioMsg)
   // Confirma o áudio dentro do protobuf, não apenas que algum byte foi gerado.
   validarAudioCodificado(mensagem, audioMsg)
   await relayFigurinhaSonora(ctx, mensagem, audioMsg, figurinha)
@@ -821,6 +836,11 @@ async function enviarComAudioExistente(ctx, { figurinha, audioMessage, animada =
       typeof ctx.tokito?.waUploadToServer !== 'function') {
     throw new Error('A conexão não disponibiliza o envio de figurinha com áudio.')
   }
+  if (audioMessage.ptt || !audioMessage.streamingSidecar?.length) {
+    const bytes = await ctx.getFileBuffer(audioMessage, 'audio')
+    const som = await normalizarBufferAudio(bytes, audioMessage.mimetype, Number(audioMessage.seconds || 0))
+    return enviarPersonalizada(ctx, { figurinha, som, animada })
+  }
   const fig = await prepareWAMessageMedia({
     sticker: figurinha,
     mimetype: 'image/webp',
@@ -832,6 +852,8 @@ async function enviarComAudioExistente(ctx, { figurinha, audioMessage, animada =
   // ConstruirMensagem aplica o mesmo patch de protocolo do /figaudio.
   const audio = proto.Message.AudioMessage.fromObject(audioMessage)
   const mensagem = construirMensagem(fig, { audioMessage: audio })
+  native.markNative(mensagem)
+  native.validateNative(proto, mensagem, audio)
   if (!proto.Message.encode(mensagem).finish().length) {
     throw new Error('Falha ao codificar a figurinha renomeada com áudio.')
   }
@@ -861,6 +883,6 @@ module.exports = {
   registrarAudioMensagem, recuperarAudioMensagem, recuperarAudioPorFigurinha,
   recuperarAudioPorSha, usarRegistrada,
   prepararVideo, prepararImagem, prepararFigurinha, baixarMusica,
-  normalizarBufferAudio, normalizarAudio, patchProtocolo, construirMensagem,
+  normalizarBufferAudio, normalizarAudio, alterarVolume, patchProtocolo, construirMensagem,
   agendarSonora, MAX_SEGUNDOS, MAX_VIDEO_SEGUNDOS, MAX_SOM_VIDEO_SEGUNDOS, MAX_MUSICA_SEGUNDOS, youtubeId
 }
