@@ -79,11 +79,14 @@ categoria: 'dono',
 info: {
 descricao: 'Agenda lembretes do dono.',
 uso: 'agendar 25/10/2026 20:00 | descrição',
-permissao: 'Dono'
+permissao: 'Dono no privado / ADM no grupo'
 },
 async executar(ctx) {
-if (!ctx.SoDono)
-return ctx.reply(ctx.mess.onlyOwner())
+const grupo = ctx.isGroup === true
+if (ctx.isSubBot) return ctx.reply(ctx.mess.padraoAviso({titulo:'AGENDAMENTO',descricao:'Disponível no bot principal.'}))
+if (grupo ? !ctx.isGroupAdmins : !ctx.SoDono) return ctx.reply(grupo ? ctx.mess.soadm() : ctx.mess.onlyOwner())
+const destino = grupo ? ctx.from : ctx.sender
+const escopo = grupo ? destino : null
 
 if (ctx.command === 'delagenda') {
 const ref =
@@ -101,7 +104,7 @@ descricao: 'Use o número mostrado em !agenda.'
 }
 
 const resultado =
-donoSistema.removerAgenda(ref)
+donoSistema.removerAgenda(ref, escopo)
 
 if (!resultado.ok) {
 return ctx.reply(
@@ -130,13 +133,13 @@ ctx.command === 'agenda' ||
 !q
 ) {
 const lista =
-donoSistema.listarAgendas()
+donoSistema.listarAgendas(escopo)
 
 if (!lista.length) {
 return ctx.reply(
 ctx.mess.padraoLista({
 emoji: '⏰',
-titulo: 'AGENDA DO DONO',
+titulo: grupo ? 'AGENDA DO GRUPO' : 'AGENDA DO DONO',
 itens: [],
 vazio: 'Nenhum agendamento pendente.'
 })
@@ -144,7 +147,7 @@ vazio: 'Nenhum agendamento pendente.'
 }
 
 return ctx.reply(
-`- ⏰ \`𝙰𝙶𝙴𝙽𝙳𝙰 𝙳𝙾 𝙳𝙾𝙽𝙾\`
+`- ⏰ \`${grupo ? '𝙰𝙶𝙴𝙽𝙳𝙰 𝙳𝙾 𝙶𝚁𝚄𝙿𝙾' : '𝙰𝙶𝙴𝙽𝙳𝙰 𝙳𝙾 𝙳𝙾𝙽𝙾'}\`
 
 ${lista.map((item, i) =>
 `> ${i + 1}. ${formatarData(item.quando)}
@@ -162,8 +165,12 @@ String(partes.shift() || '').trim()
 const descricao =
 partes.join('|').trim()
 
-const quando =
-parseData(dataTexto)
+let quando = parseData(dataTexto)
+if (grupo && /^([01]\d|2[0-3]):[0-5]\d$/.test(dataTexto)) {
+  const hoje = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',day:'2-digit',month:'2-digit',year:'numeric'}).format(Date.now())
+  quando = parseData(hoje+' '+dataTexto)
+  if (quando && quando <= Date.now()) quando += 86400000
+}
 
 if (
 !quando ||
@@ -174,7 +181,7 @@ return ctx.reply(
 ctx.mess.padraoUso({
 emoji: '⏰',
 titulo: 'AGENDAR',
-uso: `${ctx.prefix}agendar 25/10/2026 20:00 | Renovar domínio`,
+uso: grupo ? `${ctx.prefix}agendar 18:00|Boa noite, rapaziada!` : `${ctx.prefix}agendar DD/MM/AAAA HH:MM | descrição`,
 descricao: 'Informe uma data futura, horário e descrição.'
 })
 )
@@ -184,7 +191,8 @@ const resultado =
 donoSistema.adicionarAgenda({
 quando,
 descricao,
-destino: ctx.sender
+destino,
+...(grupo ? { autor: ctx.sender } : {})
 })
 
 if (!resultado.ok) {
