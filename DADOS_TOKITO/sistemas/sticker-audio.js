@@ -765,7 +765,7 @@ function validarAudioCodificado(mensagem, esperado) {
       !iguais(recebido.fileEncSha256, esperado.fileEncSha256) ||
       recebido.directPath !== esperado.directPath || recebido.url !== esperado.url ||
       Number(recebido.seconds) !== Number(esperado.seconds) ||
-      recebido.mimetype !== esperado.mimetype || recebido.ptt !== esperado.ptt ||
+      recebido.mimetype !== esperado.mimetype || Boolean(recebido.ptt) !== Boolean(esperado.ptt) ||
       (esperado.waveform?.length && !iguais(recebido.waveform, esperado.waveform))) {
     throw new Error('O áudio da figurinha não foi preservado na codificação da mensagem.')
   }
