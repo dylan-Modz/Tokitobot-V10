@@ -1,22 +1,69 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.66",
+  "version": "10.3.67",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-11-30T02:30:00.000Z",
+  "publishedAt": "2026-11-30T02:45:00.000Z",
   "changelog": [
-    "[Grupos] legendasaiu, legendasaiu2 e legendasaiu3 aceitam 0; mídias continuam sem legenda e modo texto não envia mensagens vazias.",
-    "[Mensagens] Mantido o padrão visual original."
+    "[FigAudio] Adaptação do formato sonoro para Android e iOS em privados e grupos; reprodução em aparelhos reais ainda não confirmada.",
+    "[Figurinhas] figreverse (quadros independentes), figvelocidade, figvolume e figsemaudio, com preservação de EXIF e áudio quando disponível.",
+    "[Grupos] antiflood, inatividade por dias, agendar, agenda e delagenda com escopo de grupo e permissões; agendamento no bot principal.",
+    "[Legendas] Desativação de saída com 0 e reativação com texto, mantida da V10.3.66.",
+    "[Escopo] Mantidos os recursos existentes; nenhuma publicação em canais, novas missões, voz, boss ou diagnóstico."
   ],
   "delete": [],
   "archiveSha256": "",
-  "type": "Correção",
-  "title": "Legendas de saída configuráveis",
-  "notice": "Desative a legenda de saída com legendasaiu 0.",
+  "type": "Atualização",
+  "title": "Figurinhas sonoras, edição e gerenciamento de grupos",
+  "notice": "Tokito Bot V10.3.67 disponível: formato sonoro nativo, novos comandos de figurinhas, antiflood, inatividade e agenda de grupos.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
+    {
+      "path": "DADOS_TOKITO/mensagens/menus.js",
+      "gitSha": "0a9cc01aff9a7ea4ee12049e5539bd7457398a31"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/antiflood.js",
+      "gitSha": "6294f71925b180124b4141f51e26cd0dd54a4b6d"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/inatividade.js",
+      "gitSha": "daf10216fa6fea77db3d8195e480511d105e201a"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/agenda.js",
+      "gitSha": "3b3f7154691920e241634f968ce1a559b2a6f7d1"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/figurinhas/editarfigurinha.js",
+      "gitSha": "524695384443ee8b472de3e4af56c17cdf9fbe3b"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/dono.js",
+      "gitSha": "0c69b253f9b40a1d9a88e3a9a5701b9bc0020eb1"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/filtros/antiflood.js",
+      "gitSha": "897e230e157c3fc013c2da8828bff156280d6e40"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/funcoes.js",
+      "gitSha": "d8d8239aba1f6dc49e158bf1e68fcc3e0334a678"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
+      "gitSha": "53832974deb0fa28583a1b8db845c61e1c766c18"
+    },
+    {
+      "path": "package.json",
+      "gitSha": "87ffe94b27e0a4fc13cc9135d6884475f6d4e3b1"
+    },
+    {
+      "path": "tokito.js",
+      "gitSha": "96766517e79811a8ff175f78f1bc8bea5bb93474"
+    },
     {
       "path": "DADOS_TOKITO/plugins/admin/legendabv.js",
       "gitSha": "c8f2233bf6eb7e58bc180e8056c9f05535e98c73"
@@ -32,10 +79,6 @@
     {
       "path": "DADOS_TOKITO/mensagens/mensagens.js",
       "gitSha": "884b321cdecd7d1d8eea0d5175e1d2b618b2e460"
-    },
-    {
-      "path": "package.json",
-      "gitSha": "9e37161543fbb0386ccf071f3358c9650e58ee25"
     }
   ],
   "releases": [
@@ -4741,18 +4784,98 @@
       "delete": [],
       "required": false,
       "publishedAt": "2026-11-30T02:30:00.000Z"
+    },
+    {
+      "version": "10.3.67",
+      "fromVersion": "10.3.66",
+      "channel": "stable",
+      "type": "Atualização",
+      "title": "Figurinhas sonoras, edição e gerenciamento de grupos",
+      "notice": "Tokito Bot V10.3.67 disponível: formato sonoro nativo, novos comandos de figurinhas, antiflood, inatividade e agenda de grupos.",
+      "changelog": [
+        "[FigAudio] Adaptação do formato sonoro para Android e iOS em privados e grupos; reprodução em aparelhos reais ainda não confirmada.",
+        "[Figurinhas] figreverse (quadros independentes), figvelocidade, figvolume e figsemaudio, com preservação de EXIF e áudio quando disponível.",
+        "[Grupos] antiflood, inatividade por dias, agendar, agenda e delagenda com escopo de grupo e permissões; agendamento no bot principal.",
+        "[Legendas] Desativação de saída com 0 e reativação com texto, mantida da V10.3.66.",
+        "[Escopo] Mantidos os recursos existentes; nenhuma publicação em canais, novas missões, voz, boss ou diagnóstico."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "gitSha": "0a9cc01aff9a7ea4ee12049e5539bd7457398a31"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/antiflood.js",
+          "gitSha": "6294f71925b180124b4141f51e26cd0dd54a4b6d"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/inatividade.js",
+          "gitSha": "daf10216fa6fea77db3d8195e480511d105e201a"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/agenda.js",
+          "gitSha": "3b3f7154691920e241634f968ce1a559b2a6f7d1"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/editarfigurinha.js",
+          "gitSha": "524695384443ee8b472de3e4af56c17cdf9fbe3b"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/dono.js",
+          "gitSha": "0c69b253f9b40a1d9a88e3a9a5701b9bc0020eb1"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/filtros/antiflood.js",
+          "gitSha": "897e230e157c3fc013c2da8828bff156280d6e40"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/funcoes.js",
+          "gitSha": "d8d8239aba1f6dc49e158bf1e68fcc3e0334a678"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/sticker-audio.js",
+          "gitSha": "53832974deb0fa28583a1b8db845c61e1c766c18"
+        },
+        {
+          "path": "package.json",
+          "gitSha": "87ffe94b27e0a4fc13cc9135d6884475f6d4e3b1"
+        },
+        {
+          "path": "tokito.js",
+          "gitSha": "96766517e79811a8ff175f78f1bc8bea5bb93474"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/legendabv.js",
+          "gitSha": "c8f2233bf6eb7e58bc180e8056c9f05535e98c73"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/legendabv2.js",
+          "gitSha": "b156bbf3d06cbac8d46d67a6d0d615e9ea681605"
+        },
+        {
+          "path": "DADOS_TOKITO/connect.js",
+          "gitSha": "39e1d44ceb6c0fae5b7de45a85da983f86ad49dc"
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "884b321cdecd7d1d8eea0d5175e1d2b618b2e460"
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-11-30T02:45:00.000Z"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.65",
+  "fromVersion": "10.3.66",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.66",
+  "publicVersion": "10.3.67",
   "repair": false,
   "repairId": ""
 }
