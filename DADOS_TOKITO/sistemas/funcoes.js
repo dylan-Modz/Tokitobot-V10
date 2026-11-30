@@ -45,6 +45,7 @@ const antilocalizacao = require('./filtros/antilocalizacao.js')
 const antidocumento = require('./filtros/antidocumento.js')
 const antiaudio = require('./filtros/antiaudio.js')
 const antispam = require('./filtros/antispam.js')
+const antiflood = require('../plugins/admin/antiflood.js')
 const antifloodsticker = require('../plugins/admin/floodsticker.js')
 const antistatus = require('./filtros/antistatus.js')
 const antimarcacao = require('./filtros/antimarcacao.js')
@@ -127,6 +128,7 @@ return true
 if (await viewOncex9.verificar(ctx)) return true
 if (!config?.viewOncex9 && await rodar(antivisu, 'Envio de mídia de visualização única')) return true
 if (await rodar(antisticker, 'Envio de figurinha bloqueada')) return true
+if (await rodar(antiflood, 'Flood de mensagens', false)) return true
 if (await rodar(antifloodsticker, 'Flood de figurinhas', false)) return true
 if (await rodar(antipay, 'Envio de mensagem de pagamento bloqueada')) return true
 if (await parceria.verificar(ctx)) return true
