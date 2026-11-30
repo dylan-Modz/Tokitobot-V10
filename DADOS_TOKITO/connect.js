@@ -1120,7 +1120,7 @@ async function conectar() {
             if (wellcome?.[2]?.bemvindo3) {
               const config = wellcome[2]
               const texto = legendaBase(entrou ? config.legendabv3 : config.legendasaiu3)
-              await tokito
+              if (texto) await tokito
               .sendMessage(update.id, {
                 text: texto,
                 contextInfo: canalInfo([participante])
