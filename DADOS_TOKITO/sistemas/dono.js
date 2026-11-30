@@ -308,7 +308,8 @@ const listarVipGrupos = () => config().vipGrupos
 const adicionarAgenda = ({
 quando,
 descricao,
-destino
+destino,
+autor
 } = {}) => {
 const tempo = Number(quando)
 const texto = String(descricao || '').trim()
@@ -333,6 +334,7 @@ id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
 quando: tempo,
 descricao: texto.slice(0, 1000),
 destino: jid,
+...(jid.endsWith('@g.us') ? { autor: String(autor || '') } : {}),
 criadoEm: Date.now()
 }
 
@@ -345,8 +347,9 @@ item
 }
 }
 
-const listarAgendas = () => (
-config().agendamentos
+const filtrarAgenda = (itens, escopo) => itens.filter(item => escopo ? item.destino === escopo : !String(item.destino || '').endsWith('@g.us'))
+const listarAgendas = (escopo = null) => (
+filtrarAgenda(config().agendamentos, escopo)
 .slice()
 .sort((a, b) =>
 Number(a.quando) -
@@ -354,9 +357,9 @@ Number(b.quando)
 )
 )
 
-const removerAgenda = referencia => {
+const removerAgenda = (referencia, escopo = null) => {
 const dados = config()
-const lista = dados.agendamentos
+const lista = filtrarAgenda(dados.agendamentos, escopo)
 .slice()
 .sort((a, b) =>
 Number(a.quando) -
@@ -398,39 +401,32 @@ item
 }
 }
 
+let processandoAgendas=false
 const processarAgendas = async tokito => {
-const dados = config()
-const agora = Date.now()
-let mudou = false
-
-for (const item of [...dados.agendamentos]) {
-if (Number(item.quando) > agora)
-continue
-
-try {
-await tokito.sendMessage(
-item.destino,
-{
-text: `- ⏰ \`𝙰𝙶𝙴𝙽𝙳𝙰𝙼𝙴𝙽𝚃𝙾\`
-
-> 🔔 ׄ ( ${item.descricao} )
-> ✅ ׄ ( ᴏ ʜᴏʀᴀ́ʀɪᴏ ᴀɢᴇɴᴅᴀᴅᴏ ᴄʜᴇɢᴏᴜ. )`
-}
-)
-
-dados.agendamentos =
-dados.agendamentos.filter(
-v => v.id !== item.id
-)
-
-mudou = true
-}
-catch {
-}
-}
-
-if (mudou)
-salvar(dados)
+ if(processandoAgendas)return
+ processandoAgendas=true
+ try{
+  const agora=Date.now()
+  for(const item of config().agendamentos){
+   if(Number(item.quando)>agora)continue
+   if(!config().agendamentos.some(x=>x.id===item.id))continue
+   try{
+    const grupo=String(item.destino||'').endsWith('@g.us')
+    if(grupo){
+     const meta=await tokito.groupMetadata(item.destino)
+     const normalizar=x=>String(x||'').replace(/:\d+@/,'@')
+     const autor=normalizar(item.autor)
+     const permitido=autor&&meta?.participants?.some(p=>['admin','superadmin'].includes(p.admin)&&[p.id,p.jid,p.phoneNumber,p.lid,p.participantAlt].some(x=>normalizar(x)===autor))
+     if(!permitido){
+      const atual=config();atual.agendamentos=atual.agendamentos.filter(x=>x.id!==item.id);salvar(atual);continue
+     }
+     if(!config().agendamentos.some(x=>x.id===item.id))continue
+     await tokito.sendMessage(item.destino,{text:item.descricao})
+    }else await tokito.sendMessage(item.destino,{text:'- ⏰ \x60𝙰𝙶𝙴𝙽𝙳𝙰𝙼𝙴𝙽𝚃𝙾\x60\n\n> 🔔 ׄ ( '+item.descricao+' )\n> ✅ ׄ ( ᴏ ʜᴏʀᴀ́ʀɪᴏ ᴀɢᴇɴᴅᴀᴅᴏ ᴄʜᴇɢᴏᴜ. )'})
+    const atual=config();atual.agendamentos=atual.agendamentos.filter(x=>x.id!==item.id);salvar(atual)
+   }catch{}
+  }
+ }finally{processandoAgendas=false}
 }
 
 const iniciar = tokito => {
