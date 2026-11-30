@@ -41,6 +41,7 @@ const avisos = require('./sistemas/avisos.js')
 const planos = require('./sistemas/planos-site.js')
 const inativo = require('./sistemas/autoinativo.js')
 const dono = require('./sistemas/dono.js')
+const agendaGrupo = require('./sistemas/agenda-grupo')
 const nuke = require('./sistemas/nuke.js')
 const invisivel = require('./sistemas/antiinvisivel.js')
 const sorteios = require('./sistemas/sorteios.js')
@@ -1236,6 +1237,7 @@ async function conectar() {
             .catch(() => false)
             void aquecerGrupos
           }
+          agendaGrupo.iniciar(tokito)
           promocoes.iniciar(tokito)
           inativo.iniciar(tokito, {
             groupsDir: grupos,
