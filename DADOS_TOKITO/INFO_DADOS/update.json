@@ -6,22 +6,27 @@
   "ref": "main",
   "publishedAt": "2026-12-01T02:10:26.674Z",
   "changelog": [
-    "[Correção] fix: atualiza version do socket WhatsApp",
-    "A versão 10.3.68 já está disponível para atualização.",
-    "Conexão do bot atualizada"
+    "Version do WhatsApp atualizada."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Correção",
-  "title": "fix: atualiza version do socket WhatsApp",
-  "notice": "A versão 10.3.68 já está disponível para atualização.",
+  "title": "Atualização da version do WhatsApp",
+  "notice": "A version do WhatsApp mudou. Atualize o Tokito Bot para a versão 10.3.68.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
       "path": "DADOS_TOKITO/connect.js",
       "sha256": "fd0d6d937746e788d85d750aa95faabf22dbc723ebeb723b906cfbd772f01f79",
-      "size": 57765
+      "size": 57765,
+      "gitSha": "eb7dc46161f7c8fc9ccff05f7faff2b3d226e72f"
+    },
+    {
+      "path": "package.json",
+      "gitSha": "45a7b062aedf8d48b5ac7c7fc902bdb1cd6ab510",
+      "sha256": "",
+      "size": 1169
     }
   ],
   "releases": [
@@ -4652,16 +4657,23 @@
       "fromVersion": "10.3.67",
       "channel": "stable",
       "type": "Correção",
-      "title": "fix: atualiza version do socket WhatsApp",
-      "notice": "A versão 10.3.68 já está disponível para atualização.",
+      "title": "Atualização da version do WhatsApp",
+      "notice": "A version do WhatsApp mudou. Atualize o Tokito Bot para a versão 10.3.68.",
       "changelog": [
-        "Conexão do bot atualizada"
+        "Version do WhatsApp atualizada."
       ],
       "files": [
         {
           "path": "DADOS_TOKITO/connect.js",
           "sha256": "fd0d6d937746e788d85d750aa95faabf22dbc723ebeb723b906cfbd772f01f79",
-          "size": 57765
+          "size": 57765,
+          "gitSha": "eb7dc46161f7c8fc9ccff05f7faff2b3d226e72f"
+        },
+        {
+          "path": "package.json",
+          "gitSha": "45a7b062aedf8d48b5ac7c7fc902bdb1cd6ab510",
+          "sha256": "",
+          "size": 1169
         }
       ],
       "delete": [],
