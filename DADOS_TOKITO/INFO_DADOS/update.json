@@ -4678,19 +4678,20 @@
       ],
       "delete": [],
       "required": false,
-      "publishedAt": "2026-12-01T02:10:26.672Z"
+      "publishedAt": "2026-12-01T02:10:26.672Z",
+      "publicVersion": "10.3.68"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.66",
+  "fromVersion": "10.3.67",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.66",
-  "repair": true,
-  "repairId": "tokito-10.3.67-integracao-final-r1"
+  "publicVersion": "10.3.68",
+  "repair": false,
+  "repairId": ""
 }
