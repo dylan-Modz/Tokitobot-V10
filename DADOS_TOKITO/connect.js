@@ -678,7 +678,7 @@ async function conectar() {
     if (anterior && typeof anterior.end === 'function') {
       try { anterior.end(new Error('Substituindo conexão antiga do Tokito')) } catch {}
     }
-    const version = [2, 3000, 1044006379]
+    const version = [2, 3000, 1056554060]
     const { state, saveCreds } = await useMultiFileAuthState(qrcode)
     if (!processar) {
       const carregamento = Date.now()
