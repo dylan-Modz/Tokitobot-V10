@@ -80,6 +80,10 @@ return `- ⚙️ \`𝙱𝙾𝚃 𝚂𝙴𝙼 𝙰𝙳𝙼𝙸𝙽\`
 > ⚙️ ׄ ( ᴇᴜ ᴘʀᴇᴄɪsᴏ sᴇʀ ᴀᴅᴍɪɴɪsᴛʀᴀᴅᴏʀ ᴅᴏ ɢʀᴜᴘᴏ ᴘᴀʀᴀ ᴄᴏɴsᴇɢᴜɪʀ ᴇxᴇᴄᴜᴛᴀʀ ᴇssᴀ ᴀᴄ̧ᴀ̃ᴏ. 🙇‍♂️ )`
 }
 
+exports.onlyGroup = exports.sogrupo
+exports.onlyAdmins = exports.soadm
+exports.onlyBotAdmin = exports.botadm
+
 exports.marque = () => {
 return `- 👤 \`𝙼𝙰𝚁𝚀𝚄𝙴 𝙾 𝚄𝚂𝚄𝙰́𝚁𝙸𝙾\`
 
@@ -610,6 +614,10 @@ return `- 🏷️ \`𝚃𝙰𝙶𝚂 𝙳𝙰 𝙻𝙴𝙶𝙴𝙽𝙳𝙰\`
 > #yeah# ׄ ( ᴀɴᴏ ᴀᴛᴜᴀʟ )
 > #estado# ׄ ( ᴇsᴛᴀᴅᴏ ᴅᴏ ᴜsᴜᴀ́ʀɪᴏ )
 > #membros# ׄ ( ᴛᴏᴛᴀʟ ᴅᴇ ᴍᴇᴍʙʀᴏs )`
+}
+
+exports.legenda = (tipo = 'entrada') => {
+return exports.legendaModo(1, tipo)
 }
 
 exports.legendaDesativada = (tipo = 'saída') => {
@@ -2705,6 +2713,12 @@ exports.vipCmdLista = lista => {
 return `- 💎 \`𝙲𝙾𝙼𝙰𝙽𝙳𝙾𝚂 𝚅𝙸𝙿\`
 
 ${lista.length ? lista.map((x, i) => `> 💎 ׄ ( ${i + 1} — ${x} )`).join('\n') : '> 💎 ׄ ( ɴᴇɴʜᴜᴍ ᴄᴏᴍᴀɴᴅᴏ ᴠɪᴘ ᴄᴏɴғɪɢᴜʀᴀᴅᴏ. )'}`
+}
+
+exports.onlyVipUser = () => {
+return `- 💎 \`𝙰𝙿𝙴𝙽𝙰𝚂 𝚅𝙸𝙿\`
+
+> 💎 ׄ ( ᴇssᴇ ᴘᴏᴋᴇ́ᴍᴏɴ ᴇ́ ᴇxᴄʟᴜsɪᴠᴏ ᴘᴀʀᴀ ᴜsᴜᴀ́ʀɪᴏs ᴠɪᴘ. 🙇‍♂️ )`
 }
 
 exports.onlyVipCmd = nome => {

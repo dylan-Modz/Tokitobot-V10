@@ -1,32 +1,41 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.68",
+  "version": "10.3.69",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-01T02:10:26.674Z",
+  "publishedAt": "2026-12-03T15:16:00.000Z",
   "changelog": [
-    "Version do WhatsApp atualizada."
+    "[Legendas] Restaurada a confirmação de alteração de entrada e saída no modo 1.",
+    "[Administração] Corrigidas as referências de permissões dos comandos admins, limpar e linkgrupo, utilizando as mensagens originais.",
+    "[Pokémon] Corrigida a mensagem de acesso VIP na compra de Pokémon.",
+    "[Visual] Mantido o padrão original do Tokito Bot."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Correção",
-  "title": "Atualização da version do WhatsApp",
-  "notice": "A version do WhatsApp mudou. Atualize o Tokito Bot para a versão 10.3.68.",
+  "title": "Correção das funções de mensagens",
+  "notice": "Tokito Bot V10.3.69 disponível: correção das mensagens de legendas, permissões e Pokémon VIP.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/connect.js",
-      "sha256": "fd0d6d937746e788d85d750aa95faabf22dbc723ebeb723b906cfbd772f01f79",
-      "size": 57765,
-      "gitSha": "eb7dc46161f7c8fc9ccff05f7faff2b3d226e72f"
+      "path": "DADOS_TOKITO/mensagens/mensagens.js",
+      "gitSha": "ab27640b5600a522ca3142d9032b7aa3ddcee5c1",
+      "size": 233286,
+      "sha256": ""
     },
     {
       "path": "package.json",
-      "gitSha": "45a7b062aedf8d48b5ac7c7fc902bdb1cd6ab510",
-      "sha256": "",
-      "size": 1169
+      "gitSha": "588e984242f6451d0e7ca0eeb70cf3480ef01562",
+      "size": 1169,
+      "sha256": ""
+    },
+    {
+      "path": "README.md",
+      "gitSha": "67ee2b19a12ba9027b0ccbcfb20710a20e171b00",
+      "size": 9060,
+      "sha256": ""
     }
   ],
   "releases": [
@@ -4680,18 +4689,56 @@
       "required": false,
       "publishedAt": "2026-12-01T02:10:26.672Z",
       "publicVersion": "10.3.68"
+    },
+    {
+      "version": "10.3.69",
+      "fromVersion": "10.3.68",
+      "channel": "stable",
+      "type": "Correção",
+      "title": "Correção das funções de mensagens",
+      "notice": "Tokito Bot V10.3.69 disponível: correção das mensagens de legendas, permissões e Pokémon VIP.",
+      "changelog": [
+        "[Legendas] Restaurada a confirmação de alteração de entrada e saída no modo 1.",
+        "[Administração] Corrigidas as referências de permissões dos comandos admins, limpar e linkgrupo, utilizando as mensagens originais.",
+        "[Pokémon] Corrigida a mensagem de acesso VIP na compra de Pokémon.",
+        "[Visual] Mantido o padrão original do Tokito Bot."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "ab27640b5600a522ca3142d9032b7aa3ddcee5c1",
+          "size": 233286,
+          "sha256": ""
+        },
+        {
+          "path": "package.json",
+          "gitSha": "588e984242f6451d0e7ca0eeb70cf3480ef01562",
+          "size": 1169,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "67ee2b19a12ba9027b0ccbcfb20710a20e171b00",
+          "size": 9060,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-03T15:16:00.000Z",
+      "publicVersion": "10.3.69"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.67",
+  "fromVersion": "10.3.68",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.68",
+  "publicVersion": "10.3.69",
   "repair": false,
   "repairId": ""
 }
