@@ -60,7 +60,7 @@ const logger = pino({ level: 'silent' })
 const rl = runtime.isSubBot ? null : readline.createInterface({ input: process.stdin, output: process.stdout })
 const question = text => (runtime.isSubBot ? Promise.resolve('') : new Promise(resolve => rl.question(text, resolve)))
 
-const retry = new NodeCache()
+const retry = new NodeCache({ stdTTL: 3600, checkperiod: 120, useClones: false })
 const fotos = new NodeCache({ stdTTL: 1800, checkperiod: 60 })
 const correcoes = new Map()
 const {
@@ -676,8 +676,9 @@ async function conectar() {
     const anterior = bot
     bot = null
     if (anterior && typeof anterior.end === 'function') {
-      try { anterior.end(new Error('Substituindo conexão antiga do Tokito')) } catch {}
+      try { await anterior.end(new Error('Substituindo conexão antiga do Tokito')) } catch {}
     }
+    retry.flushAll()
     const version = [2, 3000, 1056554060]
     const { state, saveCreds } = await useMultiFileAuthState(qrcode)
     if (!processar) {
@@ -739,6 +740,7 @@ async function conectar() {
     tokito.ev.on('messages.upsert', evento => receberMidias(evento?.messages))
     tokito.ev.on('messages.update', receberMidias)
     tokito.ev.on('tokito.security.ciphertext', dados => {
+      if (bot !== tokito) return
       Promise.resolve(invisivel.registrar(tokito, dados)).catch(error => {
         erroSistema('Anti-Invisivel', error)
       })
@@ -1322,10 +1324,14 @@ async function conectar() {
   } catch (error) {
     erroSistema('Ocorreu um erro ao iniciar a conexão', error)
     aviso('Tentando iniciar novamente em 5 segundos...')
-    setTimeout(() => {
-      iniciando = false
-      conectar()
-    }, 5000)
+    if (!reconectando) {
+      reconectando = true
+      setTimeout(() => {
+        reconectando = false
+        iniciando = false
+        conectar()
+      }, 5000)
+    }
   }
 }
 

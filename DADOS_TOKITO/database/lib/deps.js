@@ -73,7 +73,8 @@ const faltando = () => {
   if (fs.existsSync(monitor) && !ausentes.includes('@stone-wpp/ofc')) {
     try {
       const codigo = fs.readFileSync(recepcao, 'utf8')
-      if (!codigo.includes('tokito.security.ciphertext'))
+      if (!codigo.includes('tokito.security.ciphertext') ||
+          (versaoStoneEsperada.includes('#2138bb7f2b6d030da6ca1157032758d79abc572f') && !codigo.includes('shouldObserveCiphertext')))
         ausentes.push('@stone-wpp/ofc')
     } catch {
       ausentes.push('@stone-wpp/ofc')

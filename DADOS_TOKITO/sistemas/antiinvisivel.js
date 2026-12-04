@@ -9,6 +9,10 @@
 const base = require('./grupos.js')
 const { proto } = require('@stone-wpp/ofc')
 const runtimeSub = require('../sub/runtime.js')
+const limitarMapa = (mapa, max = 4096) => {
+  while (mapa.size > max) mapa.delete(mapa.keys().next().value)
+}
+
 // Monitor complementar integrado neste arquivo, sem criar modulos extras.
 const floodPagamento = (() => {
 const antiPay = require('../plugins/admin/antipay.js')
@@ -26,6 +30,7 @@ const avisos = new Map()
 const moderacoes = new Map()
 const diagnosticos = new Map()
 const fontes = new Map()
+let ultimaLimpeza = 0
 const normal = value => base.normalizar(value)
 const ids = membro => [
   membro?.id, membro?.jid, membro?.lid, membro?.phoneNumber,
@@ -47,6 +52,7 @@ const atualizarDiagnostico = (grupo, tipo, razao) => {
   if (tipo && Object.prototype.hasOwnProperty.call(anterior, tipo))
     anterior[tipo]++
   diagnosticos.set(grupo, anterior)
+  limitarMapa(diagnosticos, 2048)
 }
 
 const diagnostico = grupo => ({
@@ -58,6 +64,8 @@ const diagnostico = grupo => ({
 })
 
 const limpar = agora => {
+  if (agora - ultimaLimpeza < 1000) return
+  ultimaLimpeza = agora
   for (const [id, tempo] of vistos)
     if (agora - tempo > COOLDOWN_MS * 2) vistos.delete(id)
   for (const [id, tempo] of avisos)
@@ -127,6 +135,7 @@ const verificar = async (tokito, info, origem = 'principal') => {
   const contagem = fontes.get(grupo) || { principal: 0, auxiliar: 0 }
   contagem[origemReal]++
   fontes.set(grupo, contagem)
+  limitarMapa(fontes, 2048)
   atualizarDiagnostico(grupo, 'observadas', 'mensagem-recebida')
   const tipos = Object.keys(base.desenrolar(info?.message) || {})
     .filter(nome => /^[a-zA-Z][a-zA-Z0-9]{0,45}$/.test(nome))
@@ -164,6 +173,7 @@ const verificar = async (tokito, info, origem = 'principal') => {
     return { verificado: false, motivo: 'duplicado' }
   }
   vistos.set(unica, agora)
+  limitarMapa(vistos, 8192)
 
   const chaveAutor = `${grupo}|${autor}`
   // Agrupa pelo texto mesmo que a previsualizacao da citacao desapareca.
@@ -171,7 +181,9 @@ const verificar = async (tokito, info, origem = 'principal') => {
   const ultimos = (rajadas.get(chaveRajada) || [])
     .filter(e => agora - e.tempo <= JANELA_MS)
   ultimos.push({ tempo: agora, id: msgId })
+  if (ultimos.length > 32) ultimos.splice(0, ultimos.length - 32)
   rajadas.set(chaveRajada, ultimos)
+  limitarMapa(rajadas)
 
   const total = ultimos.length
   const modo = config.antiinvisivel === true ? 'remover' : 'alerta'
@@ -180,7 +192,7 @@ const verificar = async (tokito, info, origem = 'principal') => {
   const limiteRemocao = tipo.familia === 'pagamento'
     ? REMOCAO_PAGAMENTO : REMOCAO_CITACAO
   const podeAlertar = total >= limiteAlerta && !avisos.has(chaveAutor)
-  const podeRemover = modo === 'remover' && total >= limiteRemocao &&
+  const podeRemover = modo === 'remover' && tipo.tipo === 'pagamento' && total >= limiteRemocao &&
     !moderacoes.has(chaveAutor)
   if (!podeAlertar && !podeRemover)
     return { verificado: true, total, tipo: tipo.tipo }
@@ -190,6 +202,7 @@ const verificar = async (tokito, info, origem = 'principal') => {
   let alvo = autor
   if (podeRemover) {
     moderacoes.set(chaveAutor, agora)
+    limitarMapa(moderacoes)
     try {
       const meta = await tokito.groupMetadata(grupo)
       const participantes = meta?.participants || []
@@ -203,7 +216,7 @@ const verificar = async (tokito, info, origem = 'principal') => {
       const dono = normal(meta?.owner)
       const donoBot = runtimeSub.config?.() || {}
       const donosBot = [donoBot.ownerNumber, donoBot.owner].map(normal).filter(Boolean)
-      const protegido = !usuario || usuario.admin === 'superadmin' ||
+      const protegido = !usuario || ['admin', 'superadmin'].includes(usuario.admin) ||
         ids(usuario).some(jid => igualdade(jid, dono) || botIds.includes(jid) ||
           donosBot.some(item => igualdade(item, jid)))
       alvo = usuario
@@ -214,8 +227,6 @@ const verificar = async (tokito, info, origem = 'principal') => {
       if (!botAdmin) acao = 'semPermissao'
       else if (protegido) acao = 'protegido'
       else {
-        if (usuario.admin === 'admin')
-          await tokito.groupParticipantsUpdate(grupo, [alvo], 'demote')
         await tokito.groupParticipantsUpdate(grupo, [alvo], 'remove')
         removido = true
         acao = 'removido'
@@ -230,6 +241,7 @@ const verificar = async (tokito, info, origem = 'principal') => {
 
   if (podeAlertar || removido || acao !== 'registrado') {
     avisos.set(chaveAutor, agora)
+    limitarMapa(avisos)
     atualizarDiagnostico(grupo, 'alertas', 'alerta-enviado')
     const numero = base.numero(alvo || autor) || 'desconhecido'
     await tokito.sendMessage(grupo, {
@@ -255,10 +267,17 @@ const HISTORICO_MS = 120000
 
 const historico = new Map()
 const vistos = new Map()
+const recuperadas = new Map()
+const emAnalise = new Set()
 const avisos = new Map()
 const moderacoes = new Map()
+let ultimaLimpeza = 0
 
 const limpar = agora => {
+  if (agora - ultimaLimpeza < 1000) return
+  ultimaLimpeza = agora
+  for (const [chave, tempo] of recuperadas)
+    if (agora - tempo > HISTORICO_MS) recuperadas.delete(chave)
   for (const [chave, tempo] of vistos)
     if (agora - tempo > HISTORICO_MS) vistos.delete(chave)
   for (const [chave, tempo] of avisos)
@@ -310,37 +329,43 @@ const registrar = async (tokito, dados = {}) => {
   const agora = Date.now()
   limpar(agora)
   const chaveId = `${grupo}:${id}`
-  if (vistos.has(chaveId)) {
-    if (dados.decryptFail === 'hide') {
-      for (const eventos of historico.values()) {
-        const anterior = eventos.find(e => e.id === id)
-        if (anterior) anterior.forte = true
-      }
-    }
-    return { registrado: false, motivo: 'duplicado' }
-  }
-  vistos.set(chaveId, agora)
-
+  if (recuperadas.has(chaveId)) return { registrado: false, motivo: 'recuperada' }
   const chaveAutor = `${grupo}|${autor}`
   const recentes = (historico.get(chaveAutor) || []).filter(e => agora - e.tempo <= JANELA_MS)
-  recentes.push({ id, tempo: agora, forte: dados.decryptFail === 'hide' })
+  if (vistos.has(chaveId)) {
+    const anterior = recentes.find(e => e.id === id)
+    if (!anterior || anterior.forte || dados.decryptFail !== 'hide')
+      return { registrado: false, motivo: 'duplicado' }
+    anterior.forte = true
+  } else {
+    vistos.set(chaveId, agora)
+    limitarMapa(vistos, 8192)
+    recentes.push({ id, tempo: agora, forte: dados.decryptFail === 'hide' })
+  }
+  if (recentes.length > 32) recentes.splice(0, recentes.length - 32)
   historico.set(chaveAutor, recentes)
-
-  const total = recentes.length
-  const fortes = recentes.filter(e => e.forte).length
-  const modo = config.antiinvisivel === true ? 'remover' : 'alerta'
-  const podeRemover = modo === 'remover' && total >= LIMITE_REMOCAO && fortes >= MIN_SINAIS_FORTES && !moderacoes.has(chaveAutor)
-  const podeAlertar = total >= LIMITE_ALERTA && !avisos.has(chaveAutor)
-  if (!podeAlertar && !podeRemover)
-    return { registrado: true, total, fortes }
-
+  limitarMapa(historico)
+  const avaliar = () => {
+    const atuais = (historico.get(chaveAutor) || []).filter(e => Date.now() - e.tempo <= JANELA_MS)
+    const total = atuais.length, fortes = atuais.filter(e => e.forte).length
+    return { total, fortes, podeRemover: total >= LIMITE_REMOCAO && fortes >= MIN_SINAIS_FORTES && !moderacoes.has(chaveAutor), podeAlertar: total >= LIMITE_ALERTA && !avisos.has(chaveAutor) }
+  }
+  const inicial = avaliar()
+  if ((!inicial.podeAlertar && !inicial.podeRemover) || emAnalise.has(chaveAutor) || emAnalise.size >= 128)
+    return { registrado: true, total: inicial.total, fortes: inicial.fortes }
+  emAnalise.add(chaveAutor)
+  try {
+  const modo = 'remover'
   // Metadados so sao buscados depois de uma rajada, nunca para cada mensagem.
   let meta
   try {
     meta = await tokito.groupMetadata(grupo)
   } catch {
-    return { registrado: true, total, motivo: 'metadados-indisponiveis' }
+    return { registrado: true, total: inicial.total, motivo: 'metadados-indisponiveis' }
   }
+  const { total, fortes, podeRemover, podeAlertar } = avaliar()
+  if (base.config(grupo).antiinvisivel !== true || (!podeAlertar && !podeRemover))
+    return { registrado: true, total, fortes }
 
   const identidadeAutor = [dados.participantAlt, dados.participant].filter(Boolean)
   const membro = localizar(meta, identidadeAutor)
@@ -354,7 +379,7 @@ const registrar = async (tokito, dados = {}) => {
   ].map(base.normalizar).filter(Boolean)
 
   const protegido = !!membro && (
-    membro.admin === 'superadmin' ||
+    ['admin', 'superadmin'].includes(membro.admin) ||
     identidades(membro).some(jid => mesmo(jid, donoGrupo) ||
       donosConfigurados.some(dono => mesmo(dono, jid))) ||
     identidades(membro).some(jid => identidades(proprio).includes(jid))
@@ -366,9 +391,8 @@ const registrar = async (tokito, dados = {}) => {
 
   if (podeRemover && alvo && botAdmin && !protegido) {
     moderacoes.set(chaveAutor, agora)
+    limitarMapa(moderacoes)
     try {
-      if (['admin', 'superadmin'].includes(membro.admin))
-        await tokito.groupParticipantsUpdate(grupo, [alvo], 'demote')
       await tokito.groupParticipantsUpdate(grupo, [alvo], 'remove')
       removido = true
       historico.delete(chaveAutor)
@@ -379,6 +403,7 @@ const registrar = async (tokito, dados = {}) => {
 
   if (podeAlertar || removido) {
     avisos.set(chaveAutor, agora)
+    limitarMapa(avisos)
     const acao = removido ? 'removido'
       : podeRemover && !botAdmin ? 'semPermissao' : 'registrado'
     await tokito.sendMessage(grupo, {
@@ -393,6 +418,7 @@ const registrar = async (tokito, dados = {}) => {
     console.warn('[ANTI-INVISIVEL] Falha ao aplicar moderacao:', erroRemocao)
 
   return { registrado: true, total, fortes, modo, removido, protegido }
+  } finally { emAnalise.delete(chaveAutor) }
 }
 
 const receber = async (tokito, upsert, origem = 'principal') => {
@@ -414,6 +440,21 @@ const receber = async (tokito, upsert, origem = 'principal') => {
       continue
     }
 
+    // Mensagem recuperada com o mesmo ID: descarta a suspeita anterior.
+    if (item?.message) {
+      const id = `${chave.remoteJid}:${chave.id}`
+      recuperadas.set(id, Date.now())
+      limitarMapa(recuperadas, 8192)
+      if (vistos.delete(id)) {
+        for (const [autor, eventos] of historico) {
+          if (!autor.startsWith(`${chave.remoteJid}|`)) continue
+          const recentes = eventos.filter(e => e.id !== chave.id)
+          if (recentes.length) historico.set(autor, recentes)
+          else historico.delete(autor)
+        }
+      }
+    }
+
     // Analisa tambem mensagens decifradas que repetem pagamentos citados.
     // O monitor usa a conexao principal e nunca cria mensagens artificiais.
     try {
@@ -422,17 +463,7 @@ const receber = async (tokito, upsert, origem = 'principal') => {
       console.warn('[ANTI-INVISIVEL FLOOD] Falha no monitoramento:', erro?.message || erro)
     }
 
-    // Mensagem recuperada com o mesmo ID: descarta a suspeita anterior.
-    if (!item?.message) continue
-    const id = `${chave.remoteJid}:${chave.id}`
-    if (!vistos.has(id)) continue
-    vistos.delete(id)
-    for (const [autor, eventos] of historico) {
-      if (!autor.startsWith(`${chave.remoteJid}|`)) continue
-      const recentes = eventos.filter(e => e.id !== chave.id)
-      if (recentes.length) historico.set(autor, recentes)
-      else historico.delete(autor)
-    }
+
   }
 }
 

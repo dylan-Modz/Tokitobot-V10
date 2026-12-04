@@ -43,6 +43,8 @@ const chaves = new Set([
 ])
 
 const fila = global.__TOKITO_ANTIPAY__ ||= new Map()
+const moderando = new Set()
+let ultimaLimpeza = 0
 
 const detectar = (objeto, vistos = new WeakSet()) => {
 if (!objeto || typeof objeto !== 'object' || Buffer.isBuffer(objeto))
@@ -92,9 +94,7 @@ if (!x || !y)
 return false
 if (x === y)
 return true
-const nx = base.numero(x)
-const ny = base.numero(y)
-return Boolean(nx && ny && nx === ny)
+return false
 }
 
 const membro = (meta, alvo) => {
@@ -116,45 +116,17 @@ const trava = (from, id) => {
 const chave = `${from}:${id}`
 const agora = Date.now()
 const antes = fila.get(chave) || 0
+if (agora - ultimaLimpeza >= 1000) {
+ultimaLimpeza = agora
 for (const [item, tempo] of fila) {
-if (agora - tempo > 180000)
-fila.delete(item)
+if (agora - tempo > 180000) fila.delete(item)
+}
 }
 if (agora - antes < 180000)
 return true
 fila.set(chave, agora)
+while (fila.size > 8192) fila.delete(fila.keys().next().value)
 return false
-}
-
-const apagarRastro = async (tokito, from, id) => {
-if (!id)
-return false
-try {
-await tokito.sendMessage(from, {
-delete: {
-remoteJid: from,
-id,
-fromMe: true
-}
-})
-return true
-}
-catch {
-try {
-await tokito.sendMessage(from, {
-delete: {
-remoteJid: from,
-id,
-fromMe: false,
-participant: tokito.user?.id
-}
-})
-return true
-}
-catch {
-return false
-}
-}
 }
 
 const apagar = async (tokito, info, participante) => {
@@ -182,30 +154,8 @@ return false
 }
 }
 
-const editarEApagar = async ({ tokito, info, from, participante }) => {
-let auxiliar = ''
-try {
-const msg = await tokito.sendMessage(from, { text: '\u200B' })
-auxiliar = msg?.key?.id || ''
-if (auxiliar) {
-await tokito.sendMessage(from, {
-text: mess.antiPayTextoEditado(),
-edit: { id: auxiliar }
-}, {
-messageId: info.key?.id
-}).catch(() => {
-})
-await base.esperar(500)
-}
-}
-catch (error) {
-console.log('[ANTI-PAY EDITAR]', error?.message || error)
-}
-await apagar(tokito, info, participante)
-await base.esperar(500)
-await apagarRastro(tokito, from, auxiliar)
-return true
-}
+// Use only a normal deletion of the received payment message.
+const editarEApagar = async ({ tokito, info, participante }) => apagar(tokito, info, participante)
 
 const executar = async ({ tokito, info, from, participante, newsletter = {}, selo = null }) => {
 if (!tokito || !info?.key?.id || !from || !participante || info.key?.fromMe)
@@ -213,14 +163,23 @@ return false
 // Nunca puna a pessoa apenas porque respondeu/citou um pagamento anterior.
 // A prova deve ser a propria mensagem nova, nao quotedMessage ou contexto.
 if (!detectarDireto(info.message)) return false
-if (trava(from, info.key.id))
-return true
+if (trava(from, info.key.id)) return true
+if (moderando.has(from) || moderando.size >= 128) return true
+moderando.add(from)
+try {
+const meta = await tokito.groupMetadata(from).catch(() => null)
+if (!meta || !base.config(from)?.antipay) return false
+const bot = membro(meta, tokito.user?.id) || membro(meta, tokito.user?.lid)
+const autor = membro(meta, participante)
+if (!bot || !['admin', 'superadmin'].includes(bot.admin) || !autor || ['admin', 'superadmin'].includes(autor.admin) || autor === bot || mesmo(meta.owner, participante)) return false
+participante = resolver(meta, participante)
 let fechado = false
 let removido = false
 try {
-await base.esperar(400)
+if (meta.announce === false) {
 await tokito.groupSettingUpdate(from, 'announcement')
 fechado = true
+}
 await editarEApagar({
 tokito,
 info,
@@ -235,7 +194,7 @@ removido = true
 catch (error) {
 console.log('[ANTI-PAY REMOVER]', error?.message || error)
 }
-await base.esperar(1500)
+await base.esperar(500)
 }
 catch (error) {
 console.log('[ANTI-PAY]', error?.message || error)
@@ -261,6 +220,7 @@ const opcoes = selo ? { quoted: selo } : {}
 await tokito.sendMessage(from, conteudo, opcoes).catch(() => {
 })
 return true
+} finally { moderando.delete(from) }
 }
 
 const verificar = async (ctx) => {
@@ -300,7 +260,7 @@ if (!bot || !['admin', 'superadmin'].includes(bot?.admin))
 return false
 const bruto = info.key?.participantAlt || info.key?.senderAlt || info.key?.participant || ''
 const item = membro(meta, bruto)
-if (item && ['admin', 'superadmin'].includes(item?.admin))
+if (!item || ['admin', 'superadmin'].includes(item?.admin))
 return false
 const participante = resolver(meta, bruto)
 if (!participante || mesmo(participante, tokito.user?.id))

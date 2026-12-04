@@ -62,57 +62,57 @@ description: 'ᴍᴏsᴛʀᴀ ᴏs ᴄᴏᴍᴀɴᴅᴏs ᴘʀɪɴᴄɪᴘᴀɪs
 id: `${prefix}menuzz`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ᴀʟᴛᴇʀᴀᴅᴏʀᴇs ⃞🧊',
+title: '🎚️⃞ ᴍᴇɴᴜ ᴀʟᴛᴇʀᴀᴅᴏʀᴇs ⃞🎚️',
 description: 'ᴀʟᴛᴇʀᴀ ᴠᴇʟᴏᴄɪᴅᴀᴅᴇ, ᴛᴏᴍ, ɢʀᴀᴠᴇ ᴇ ᴇғᴇɪᴛᴏs ᴅᴇ ᴀᴜᴅɪᴏ/ᴠɪᴅᴇᴏ.',
 id: `${prefix}menualt`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ᴅᴏᴡɴʟᴏᴀᴅs ⃞🧊',
+title: '📥⃞ ᴍᴇɴᴜ ᴅᴏᴡɴʟᴏᴀᴅs ⃞📥',
 description: 'ʏᴏᴜᴛᴜʙᴇ, ʀᴇᴅᴇs sᴏᴄɪᴀɪs, ᴍᴜsɪᴄᴀs, ᴀᴘᴘs ᴇ ᴀʀǫᴜɪᴠᴏs.',
 id: `${prefix}menudown`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ʟᴏɢᴏs ⃞🧊',
+title: '🎨⃞ ᴍᴇɴᴜ ʟᴏɢᴏs ⃞🎨',
 description: 'ᴇғᴇɪᴛᴏs ᴅᴇ ᴛᴇxᴛᴏ, ʟᴏɢᴏs ᴇ ɢᴇʀᴀᴅᴏʀᴇs ᴠɪsᴜᴀɪs.',
 id: `${prefix}menulogos`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ᴊᴏɢᴏs ⃞🧊',
+title: '🎮⃞ ᴍᴇɴᴜ ᴊᴏɢᴏs ⃞🎮',
 description: 'ᴍᴏsᴛʀᴀ ᴏs ᴊᴏɢᴏs ᴇ ᴅᴇsᴀғɪᴏs ᴅɪsᴘᴏɴɪᴠᴇɪs ɴᴏ ʙᴏᴛ.',
 id: `${prefix}menujogos`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ʀᴘɢ ⃞🧊',
+title: '⚔️⃞ ᴍᴇɴᴜ ʀᴘɢ ⃞⚔️',
 description: 'ʟᴇᴠᴇʟ, ᴘᴇᴛs, ᴘᴏᴋᴇᴍᴏɴ ᴇ ᴘʀᴏɢʀᴇssᴀᴏ ʀᴘɢ.',
 id: `${prefix}menurpg`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ɴ-ᴄᴏɪɴs ⃞🧊',
+title: '🪙⃞ ᴍᴇɴᴜ ɴ-ᴄᴏɪɴs ⃞🪙',
 description: 'ᴍɪɴᴇʀᴀᴄᴀᴏ, ᴄɪᴅᴀᴅᴇ, ʙᴀɴᴄᴏ ᴇ ᴇᴄᴏɴᴏᴍɪᴀ.',
 id: `${prefix}menucoins`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ғʀᴇᴇ ғɪʀᴇ ⃞🧊',
+title: '🔥⃞ ᴍᴇɴᴜ ғʀᴇᴇ ғɪʀᴇ ⃞🔥',
 description: 'ᴄᴏɴsᴜʟᴛᴀ ɪɴғᴏ ғғ, ʟɪᴋᴇs ᴍᴀɴᴜᴀɪs ᴇ sᴀʟᴀs.',
 id: `${prefix}menuff`
 },
 {
-title: '🧊⃞ ɪɴғᴏ ғʀᴇᴇ ғɪʀᴇ ⃞🧊',
+title: '🔥⃞ ɪɴғᴏ ғʀᴇᴇ ғɪʀᴇ ⃞🔥',
 description: 'ᴄᴏɴsᴜʟᴛᴇ ᴜᴍ ᴊᴏɢᴀᴅᴏʀ ᴘᴇʟᴏ ɪᴅ ᴄᴏᴍ ʙᴀɴɴᴇʀ ᴇ ᴅᴀᴅᴏs.',
 id: `${prefix}infoff`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ʙʀɪɴᴄᴀᴅᴇɪʀᴀs ⃞🧊',
+title: '🎉⃞ ᴍᴇɴᴜ ʙʀɪɴᴄᴀᴅᴇɪʀᴀs ⃞🎉',
 description: 'ᴍᴏsᴛʀᴀ ᴀs ʙʀɪɴᴄᴀᴅᴇɪʀᴀs, ʀᴀɴᴋs ᴇ ᴅɪᴠᴇʀsᴀᴏ ᴅᴏ ɢʀᴜᴘᴏ.',
 id: `${prefix}menubn`
 },
 {
-title: '🧊⃞ ᴍᴇɴᴜ ᴀᴅᴍ ⃞🧊',
+title: '🛡️⃞ ᴍᴇɴᴜ ᴀᴅᴍ ⃞🛡️',
 description: 'ᴍᴏsᴛʀᴀ ᴏs ᴄᴏᴍᴀɴᴅᴏs ᴘᴀʀᴀ ᴀᴅᴍɪɴɪsᴛʀᴀʀ ᴏ ɢʀᴜᴘᴏ.',
 id: `${prefix}menuadm`
 },
 ...(isSubBot ? [] : [{
-title: '🧊⃞ ᴍᴇɴᴜ ᴅᴏɴᴏ ⃞🧊',
+title: '👑⃞ ᴍᴇɴᴜ ᴅᴏɴᴏ ⃞👑',
 description: 'ᴍᴏsᴛʀᴀ ᴏs ᴄᴏᴍᴀɴᴅᴏs ᴇxᴄʟᴜsɪᴠᴏs ᴅᴏ ᴅᴏɴᴏ ᴅᴏ ʙᴏᴛ.',
 id: `${prefix}menudono`
 }])
@@ -122,17 +122,17 @@ id: `${prefix}menudono`
 title: '🧊⃞ ɪɴғᴏʀᴍᴀᴄᴏᴇs ᴇ ᴀᴛᴀʟʜᴏs ⃞🧊',
 rows: [
 {
-title: '🧊⃞ ᴍᴇᴜ ᴘᴇʀғɪʟ ⃞🧊',
+title: '👤⃞ ᴍᴇᴜ ᴘᴇʀғɪʟ ⃞👤',
 description: 'ᴍᴏsᴛʀᴀ sᴇᴜ ᴘᴇʀғɪʟ, ʙɪᴏ, ᴄᴀʀɢᴏ, ᴠɪᴘ ᴇ ɴɪᴠᴇɪs.',
 id: `${prefix}perfil`
 },
 {
-title: '🧊⃞ ᴘɪɴɢ ᴅᴏ ʙᴏᴛ ⃞🧊',
+title: '📡⃞ ᴘɪɴɢ ᴅᴏ ʙᴏᴛ ⃞📡',
 description: 'ᴍᴏsᴛʀᴀ ᴀ ᴠᴇʟᴏᴄɪᴅᴀᴅᴇ, ʟᴀᴛᴇɴᴄɪᴀ ᴇ ᴏ ᴅᴇsᴇᴍᴘᴇɴʜᴏ ᴅᴏ ʙᴏᴛ.',
 id: `${prefix}ping`
 },
 {
-title: '🧊⃞ ᴄʀɪᴀᴅᴏʀ ⃞🧊',
+title: '👑⃞ ᴄʀɪᴀᴅᴏʀ ⃞👑',
 description: 'ᴍᴏsᴛʀᴀ ᴀs ɪɴғᴏʀᴍᴀᴄᴏᴇs ᴇ ᴏ ᴄᴏɴᴛᴀᴛᴏ ᴅᴏ ᴄʀɪᴀᴅᴏʀ.',
 id: `${prefix}criador`
 },

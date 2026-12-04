@@ -1,40 +1,77 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.69",
+  "version": "10.3.70",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-03T15:16:00.000Z",
+  "publishedAt": "2026-12-04T23:46:20.612Z",
   "changelog": [
-    "[Legendas] Restaurada a confirmação de alteração de entrada e saída no modo 1.",
-    "[Administração] Corrigidas as referências de permissões dos comandos admins, limpar e linkgrupo, utilizando as mensagens originais.",
-    "[Pokémon] Corrigida a mensagem de acesso VIP na compra de Pokémon.",
-    "[Visual] Mantido o padrão original do Tokito Bot."
+    "[Stone WPP] Novas correções de segurança e observação de rajadas sem duplicar eventos.",
+    "[Anti-Invisível] Históricos limitados, análise concorrente controlada, mensagens recuperadas descartadas da suspeita e proteção de administradores.",
+    "[Anti-Pay] Moderação única por grupo, remoção somente após validar permissões e preservação de grupos previamente fechados.",
+    "[Conexão] Cache de reenvio com validade e prevenção de reconexões simultâneas.",
+    "[Menus] Emojis padronizados por categoria, com design original preservado."
   ],
   "delete": [],
   "archiveSha256": "",
-  "type": "Correção",
-  "title": "Correção das funções de mensagens",
-  "notice": "Tokito Bot V10.3.69 disponível: correção das mensagens de legendas, permissões e Pokémon VIP.",
+  "type": "Melhoria",
+  "title": "Segurança, proteção e padronização dos menus",
+  "notice": "Tokito Bot V10.3.70 disponível! Stone WPP atualizada, Anti-Pay e Anti-Invisível aprimorados, conexões e menus organizados.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/mensagens/mensagens.js",
-      "gitSha": "ab27640b5600a522ca3142d9032b7aa3ddcee5c1",
-      "size": 233286,
-      "sha256": ""
-    },
-    {
       "path": "package.json",
-      "gitSha": "588e984242f6451d0e7ca0eeb70cf3480ef01562",
+      "gitSha": "b3dd3ab706126c54a46f3150e0ae1dee86c24ade",
       "size": 1169,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "67ee2b19a12ba9027b0ccbcfb20710a20e171b00",
+      "gitSha": "7a62579763c876c2e81a8bbe366a07a1bd369c09",
       "size": 9060,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/connect.js",
+      "gitSha": "0e71ebac3382a306b6deb62fb53da8c5e7c6713b",
+      "size": 57971,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/database/lib/deps.js",
+      "gitSha": "013a41cd59d3aa69b02c2ee0ab94c791a6b2d207",
+      "size": 4568,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/mensagens/menus.js",
+      "gitSha": "c6670c8195ec46f8f4401f7c250c17b69054a63f",
+      "size": 82263,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/menus/menu.js",
+      "gitSha": "58816dfd4d8157dab3c980bb277f2796fb97ecdc",
+      "size": 7191,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/antiinvisivel.js",
+      "gitSha": "7b4a3a6765bb9b58701428c91e92eec81e97f562",
+      "size": 18301,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/antipay.js",
+      "gitSha": "14426b66c2621b7a928eebb2e1e5c958802f8081",
+      "size": 8490,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/detector.js",
+      "gitSha": "a156e84064dd9a95d9f0595e7710eb9f3b04b128",
+      "size": 6110,
       "sha256": ""
     }
   ],
@@ -4727,18 +4764,93 @@
       "required": false,
       "publishedAt": "2026-12-03T15:16:00.000Z",
       "publicVersion": "10.3.69"
+    },
+    {
+      "version": "10.3.70",
+      "fromVersion": "10.3.69",
+      "channel": "stable",
+      "type": "Melhoria",
+      "title": "Segurança, proteção e padronização dos menus",
+      "notice": "Tokito Bot V10.3.70 disponível! Stone WPP atualizada, Anti-Pay e Anti-Invisível aprimorados, conexões e menus organizados.",
+      "changelog": [
+        "[Stone WPP] Novas correções de segurança e observação de rajadas sem duplicar eventos.",
+        "[Anti-Invisível] Históricos limitados, análise concorrente controlada, mensagens recuperadas descartadas da suspeita e proteção de administradores.",
+        "[Anti-Pay] Moderação única por grupo, remoção somente após validar permissões e preservação de grupos previamente fechados.",
+        "[Conexão] Cache de reenvio com validade e prevenção de reconexões simultâneas.",
+        "[Menus] Emojis padronizados por categoria, com design original preservado."
+      ],
+      "files": [
+        {
+          "path": "package.json",
+          "gitSha": "b3dd3ab706126c54a46f3150e0ae1dee86c24ade",
+          "size": 1169,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "7a62579763c876c2e81a8bbe366a07a1bd369c09",
+          "size": 9060,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/connect.js",
+          "gitSha": "0e71ebac3382a306b6deb62fb53da8c5e7c6713b",
+          "size": 57971,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/database/lib/deps.js",
+          "gitSha": "013a41cd59d3aa69b02c2ee0ab94c791a6b2d207",
+          "size": 4568,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "gitSha": "c6670c8195ec46f8f4401f7c250c17b69054a63f",
+          "size": 82263,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/menus/menu.js",
+          "gitSha": "58816dfd4d8157dab3c980bb277f2796fb97ecdc",
+          "size": 7191,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/antiinvisivel.js",
+          "gitSha": "7b4a3a6765bb9b58701428c91e92eec81e97f562",
+          "size": 18301,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/antipay.js",
+          "gitSha": "14426b66c2621b7a928eebb2e1e5c958802f8081",
+          "size": 8490,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/detector.js",
+          "gitSha": "a156e84064dd9a95d9f0595e7710eb9f3b04b128",
+          "size": 6110,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-04T23:46:20.612Z",
+      "publicVersion": "10.3.70"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.68",
+  "fromVersion": "10.3.69",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.69",
+  "publicVersion": "10.3.70",
   "repair": false,
   "repairId": ""
 }

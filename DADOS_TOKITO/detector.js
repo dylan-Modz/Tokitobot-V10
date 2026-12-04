@@ -126,7 +126,7 @@ syncFullHistory: false,
 downloadHistory: false,
 emitOwnEvents: false,
 shouldSyncHistoryMessage: () => false,
-getMessage: async () => ({ conversation: 'Tokito Detector' })
+getMessage: async () => undefined
 })
 socket.ev.on('tokito.security.ciphertext', dados => {
 telemetria.criptografadas++
