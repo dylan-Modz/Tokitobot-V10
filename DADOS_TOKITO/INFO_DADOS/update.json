@@ -1,77 +1,46 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.70",
+  "version": "10.3.71",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-04T23:46:20.612Z",
+  "publishedAt": "2026-12-05T00:36:19.662Z",
   "changelog": [
-    "[Stone WPP] Novas correções de segurança e observação de rajadas sem duplicar eventos.",
-    "[Anti-Invisível] Históricos limitados, análise concorrente controlada, mensagens recuperadas descartadas da suspeita e proteção de administradores.",
-    "[Anti-Pay] Moderação única por grupo, remoção somente após validar permissões e preservação de grupos previamente fechados.",
-    "[Conexão] Cache de reenvio com validade e prevenção de reconexões simultâneas.",
-    "[Menus] Emojis padronizados por categoria, com design original preservado."
+    "[VoIP] Corrigida a concorrência no atendimento e seleção do dispositivo que respondeu.",
+    "[VoIP] Chaves e identificadores de mídia do dispositivo atendente preservados na negociação.",
+    "[VoIP] Recuperação limitada dos relays de mídia antes de encerrar por perda de transporte.",
+    "[Diagnóstico] Callstatus informa o último estado, motivo de encerramento e fallback UDP."
   ],
   "delete": [],
   "archiveSha256": "",
-  "type": "Melhoria",
-  "title": "Segurança, proteção e padronização dos menus",
-  "notice": "Tokito Bot V10.3.70 disponível! Stone WPP atualizada, Anti-Pay e Anti-Invisível aprimorados, conexões e menus organizados.",
+  "type": "Correção",
+  "title": "Correção do motor VoIP",
+  "notice": "Tokito Bot V10.3.71 disponível! Melhorias na negociação do atendimento e recuperação do transporte de mídia do PlayCall.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
       "path": "package.json",
-      "gitSha": "b3dd3ab706126c54a46f3150e0ae1dee86c24ade",
+      "gitSha": "05d32caee7dfdc1ba13e6369315854b6cd993f8e",
       "size": 1169,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "7a62579763c876c2e81a8bbe366a07a1bd369c09",
+      "gitSha": "640e72507f868525d9021899f32224d5b83e0725",
       "size": 9060,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/connect.js",
-      "gitSha": "0e71ebac3382a306b6deb62fb53da8c5e7c6713b",
-      "size": 57971,
+      "path": "DADOS_TOKITO/plugins/dono/callstatus.js",
+      "gitSha": "4d9ddf5d2c329dda117358c1bd2b570330423f71",
+      "size": 2051,
       "sha256": ""
     },
     {
       "path": "DADOS_TOKITO/database/lib/deps.js",
-      "gitSha": "013a41cd59d3aa69b02c2ee0ab94c791a6b2d207",
-      "size": 4568,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/mensagens/menus.js",
-      "gitSha": "c6670c8195ec46f8f4401f7c250c17b69054a63f",
-      "size": 82263,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/menus/menu.js",
-      "gitSha": "58816dfd4d8157dab3c980bb277f2796fb97ecdc",
-      "size": 7191,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/antiinvisivel.js",
-      "gitSha": "7b4a3a6765bb9b58701428c91e92eec81e97f562",
-      "size": 18301,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/admin/antipay.js",
-      "gitSha": "14426b66c2621b7a928eebb2e1e5c958802f8081",
-      "size": 8490,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/detector.js",
-      "gitSha": "a156e84064dd9a95d9f0595e7710eb9f3b04b128",
-      "size": 6110,
+      "gitSha": "0c5a34cfdedb810783c7854856286d9c76b19142",
+      "size": 4741,
       "sha256": ""
     }
   ],
@@ -4839,18 +4808,62 @@
       "required": false,
       "publishedAt": "2026-12-04T23:46:20.612Z",
       "publicVersion": "10.3.70"
+    },
+    {
+      "version": "10.3.71",
+      "fromVersion": "10.3.70",
+      "channel": "stable",
+      "type": "Correção",
+      "title": "Correção do motor VoIP",
+      "notice": "Tokito Bot V10.3.71 disponível! Melhorias na negociação do atendimento e recuperação do transporte de mídia do PlayCall.",
+      "changelog": [
+        "[VoIP] Corrigida a concorrência no atendimento e seleção do dispositivo que respondeu.",
+        "[VoIP] Chaves e identificadores de mídia do dispositivo atendente preservados na negociação.",
+        "[VoIP] Recuperação limitada dos relays de mídia antes de encerrar por perda de transporte.",
+        "[Diagnóstico] Callstatus informa o último estado, motivo de encerramento e fallback UDP."
+      ],
+      "files": [
+        {
+          "path": "package.json",
+          "gitSha": "05d32caee7dfdc1ba13e6369315854b6cd993f8e",
+          "size": 1169,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "640e72507f868525d9021899f32224d5b83e0725",
+          "size": 9060,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/callstatus.js",
+          "gitSha": "4d9ddf5d2c329dda117358c1bd2b570330423f71",
+          "size": 2051,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/database/lib/deps.js",
+          "gitSha": "0c5a34cfdedb810783c7854856286d9c76b19142",
+          "size": 4741,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-05T00:36:19.662Z",
+      "publicVersion": "10.3.71"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.69",
+  "fromVersion": "10.3.70",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.70",
+  "publicVersion": "10.3.71",
   "repair": false,
   "repairId": ""
 }

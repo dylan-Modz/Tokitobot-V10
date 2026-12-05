@@ -74,7 +74,7 @@ const faltando = () => {
     try {
       const codigo = fs.readFileSync(recepcao, 'utf8')
       if (!codigo.includes('tokito.security.ciphertext') ||
-          (versaoStoneEsperada.includes('#2138bb7f2b6d030da6ca1157032758d79abc572f') && !codigo.includes('shouldObserveCiphertext')))
+          (versaoStoneEsperada.includes('#a899f2a63acab6568692497adc100c5015963ce1') && (!codigo.includes('shouldObserveCiphertext') || !fs.readFileSync(path.join(raiz, 'node_modules', '@stone-wpp', 'ofc', 'lib', 'VoIP', 'Media', 'call', 'WaCallMediaPlane.js'), 'utf8').includes('scheduleRelayRecovery'))))
         ausentes.push('@stone-wpp/ofc')
     } catch {
       ausentes.push('@stone-wpp/ofc')

@@ -31,6 +31,9 @@ dylan.setCommand({
       '> 🎵 PlayCall: ' + (atual?.fase || 'sem chamada ativa'),
       '> ⚠️ Disponibilidade não garante ligação conectada ou áudio entregue.'
     ]
+    if (estado.transportFallback) linhas.push('> ⚠️ WebRTC indisponível: fallback UDP experimental.')
+    if (estado.lastCallState?.state) linhas.push('> 📞 Último estado: ' + String(estado.lastCallState.state))
+    if (estado.lastCallState?.endReason) linhas.push('> 📋 Motivo do encerramento: ' + String(estado.lastCallState.endReason))
     if (estado.error?.code) linhas.push('> ❌ Erro: ' + String(estado.error.code))
     return ctx.reply(linhas.join('\n'))
   }
