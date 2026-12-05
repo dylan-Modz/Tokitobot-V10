@@ -579,60 +579,38 @@ dylan.setCommand({
   },
 
   async executar(ctx) {
-    with (ctx) {
-      const nome = String(
-        command || ''
-      ).toLowerCase()
+    const nome = String(ctx.command || '').toLowerCase()
+    const tipo = comandosQuiz[nome]
 
-      const tipo = comandosQuiz[nome]
+    try {
+      if (!tipo)
+        return ctx.reply(ctx.mess.quizErro())
 
-      try {
-        if (!tipo)
-          return reply(mess.quizErro())
+      if (!ctx.isGroup)
+        return ctx.reply(ctx.mess.sogrupo())
 
-        if (!isGroup)
-          return reply(mess.sogrupo())
+      if (!ctx.modoJogosAtivo(ctx.from, ctx.dataGp))
+        return ctx.reply(ctx.mess.modoJogosDesativado(ctx.prefix))
 
-        if (!modoJogosAtivo(from, dataGp))
-          return reply(
-            mess.modoJogosDesativado(prefix)
-          )
+      if (ctx.getQuizGame(ctx.from))
+        return ctx.reply(ctx.mess.quizEmAndamento())
 
-        if (getQuizGame(from))
-          return reply(
-            mess.quizEmAndamento()
-          )
+      // Call this module's initializer, not the unrelated ctx.iniciar.
+      const resultado = await iniciar(ctx.contextoJogos(nome), tipo)
 
-        const resultado = await iniciar(
-          contextoJogos(nome),
-          tipo
-        )
-
-        if (
-          !resultado.ok &&
-          resultado.motivo === 'andamento'
-        ) {
-          return reply(
-            `- ⚠️ \`𝚀𝚄𝙸𝚉\`
+      if (!resultado?.ok && resultado?.motivo === 'andamento') {
+        return ctx.reply(
+          `- ⚠️ \`𝚀𝚄𝙸𝚉\`
 
 > ⚠️ ׄ ( ᴊᴀ́ ᴇxɪsᴛᴇ ᴜᴍ ᴅᴏs ɴᴏᴠᴏs ǫᴜɪᴢᴢᴇs ᴀᴛɪᴠᴏ ɴᴇsᴛᴇ ɢʀᴜᴘᴏ. 🙇‍♂️ )`
-          )
-        }
-
-        if (!resultado.ok)
-          return reply(
-            mess.quizArquivoVazio()
-          )
-      } catch (e) {
-        console.log(
-          `[${nome.toUpperCase()}]`,
-          e?.message || e
-        )
-
-        await reply(
-          mess.quizErro()
         )
       }
+
+      if (!resultado?.ok)
+        return ctx.reply(ctx.mess.quizArquivoVazio())
+    } catch (e) {
+      console.log(`[${nome.toUpperCase()}]`, e?.message || e)
+      await ctx.reply(ctx.mess.quizErro())
     }
   }
 })

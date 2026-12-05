@@ -1,46 +1,38 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.71",
+  "version": "10.3.72",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-05T00:36:19.662Z",
+  "publishedAt": "2026-12-05T00:53:58.785Z",
   "changelog": [
-    "[VoIP] Corrigida a concorrência no atendimento e seleção do dispositivo que respondeu.",
-    "[VoIP] Chaves e identificadores de mídia do dispositivo atendente preservados na negociação.",
-    "[VoIP] Recuperação limitada dos relays de mídia antes de encerrar por perda de transporte.",
-    "[Diagnóstico] Callstatus informa o último estado, motivo de encerramento e fallback UDP."
+    "[Jogos] Corrigido o conflito entre funções de inicialização dos quizzes temáticos e do agendamento de grupos.",
+    "[Jogos] Restaurados quizpokemon, quizfilme, quizcalculadora, quiztrivia e quizgeografia, mantendo o visual original."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Correção",
-  "title": "Correção do motor VoIP",
-  "notice": "Tokito Bot V10.3.71 disponível! Melhorias na negociação do atendimento e recuperação do transporte de mídia do PlayCall.",
+  "title": "Correção dos quizzes temáticos",
+  "notice": "Tokito Bot V10.3.72 disponível! Corrigidos os comandos quizpokemon, quizfilme, quizcalculadora, quiztrivia e quizgeografia.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
+      "path": "DADOS_TOKITO/plugins/jogos/quizzes.js",
+      "gitSha": "2779857946a8ac9cfbf0a2265dffe80fb63427b0",
+      "size": 11840,
+      "sha256": ""
+    },
+    {
       "path": "package.json",
-      "gitSha": "05d32caee7dfdc1ba13e6369315854b6cd993f8e",
+      "gitSha": "298113195b87cb3b236eccf18738900e419ec116",
       "size": 1169,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "640e72507f868525d9021899f32224d5b83e0725",
+      "gitSha": "788eb5a058d01895d916846df73093bbcabc2547",
       "size": 9060,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/dono/callstatus.js",
-      "gitSha": "4d9ddf5d2c329dda117358c1bd2b570330423f71",
-      "size": 2051,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/database/lib/deps.js",
-      "gitSha": "0c5a34cfdedb810783c7854856286d9c76b19142",
-      "size": 4741,
       "sha256": ""
     }
   ],
@@ -4852,18 +4844,54 @@
       "required": false,
       "publishedAt": "2026-12-05T00:36:19.662Z",
       "publicVersion": "10.3.71"
+    },
+    {
+      "version": "10.3.72",
+      "fromVersion": "10.3.71",
+      "channel": "stable",
+      "type": "Correção",
+      "title": "Correção dos quizzes temáticos",
+      "notice": "Tokito Bot V10.3.72 disponível! Corrigidos os comandos quizpokemon, quizfilme, quizcalculadora, quiztrivia e quizgeografia.",
+      "changelog": [
+        "[Jogos] Corrigido o conflito entre funções de inicialização dos quizzes temáticos e do agendamento de grupos.",
+        "[Jogos] Restaurados quizpokemon, quizfilme, quizcalculadora, quiztrivia e quizgeografia, mantendo o visual original."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/plugins/jogos/quizzes.js",
+          "gitSha": "2779857946a8ac9cfbf0a2265dffe80fb63427b0",
+          "size": 11840,
+          "sha256": ""
+        },
+        {
+          "path": "package.json",
+          "gitSha": "298113195b87cb3b236eccf18738900e419ec116",
+          "size": 1169,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "788eb5a058d01895d916846df73093bbcabc2547",
+          "size": 9060,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-05T00:53:58.785Z",
+      "publicVersion": "10.3.72"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.70",
+  "fromVersion": "10.3.71",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.71",
+  "publicVersion": "10.3.72",
   "repair": false,
   "repairId": ""
 }
