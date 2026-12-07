@@ -1,38 +1,42 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.72",
+  "version": "10.3.73",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-05T00:53:58.785Z",
+  "publishedAt": "2026-12-07T19:25:11.637Z",
   "changelog": [
-    "[Jogos] Corrigido o conflito entre funções de inicialização dos quizzes temáticos e do agendamento de grupos.",
-    "[Jogos] Restaurados quizpokemon, quizfilme, quizcalculadora, quiztrivia e quizgeografia, mantendo o visual original."
+    "Stone WPP atualizada para 1.1.0.",
+    "Melhorias na qualidade de áudio do VoIP.",
+    "Melhorias no envio de mídias em canais.",
+    "Melhorias na conexão e estabilidade.",
+    "Correções no processamento de mensagens.",
+    "Melhorias de segurança."
   ],
   "delete": [],
   "archiveSha256": "",
-  "type": "Correção",
-  "title": "Correção dos quizzes temáticos",
-  "notice": "Tokito Bot V10.3.72 disponível! Corrigidos os comandos quizpokemon, quizfilme, quizcalculadora, quiztrivia e quizgeografia.",
+  "type": "Melhoria",
+  "title": "Stone WPP 1.1.0",
+  "notice": "Tokito Bot V10.3.73 disponível! Stone WPP atualizada para 1.1.0.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/plugins/jogos/quizzes.js",
-      "gitSha": "2779857946a8ac9cfbf0a2265dffe80fb63427b0",
-      "size": 11840,
-      "sha256": ""
-    },
-    {
       "path": "package.json",
-      "gitSha": "298113195b87cb3b236eccf18738900e419ec116",
+      "gitSha": "ee0d91267a1a1a01d1ef39dc17d5e333238e6d54",
       "size": 1169,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "788eb5a058d01895d916846df73093bbcabc2547",
+      "gitSha": "a6ba31ef93ea643399b3191b05dcaead8460e2b2",
       "size": 9060,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/database/lib/deps.js",
+      "gitSha": "8061b55b19b4a19cc69223797792d5df2475ff60",
+      "size": 5677,
       "sha256": ""
     }
   ],
@@ -4880,18 +4884,58 @@
       "required": false,
       "publishedAt": "2026-12-05T00:53:58.785Z",
       "publicVersion": "10.3.72"
+    },
+    {
+      "version": "10.3.73",
+      "fromVersion": "10.3.72",
+      "channel": "stable",
+      "type": "Melhoria",
+      "title": "Stone WPP 1.1.0",
+      "notice": "Tokito Bot V10.3.73 disponível! Stone WPP atualizada para 1.1.0.",
+      "changelog": [
+        "Stone WPP atualizada para 1.1.0.",
+        "Melhorias na qualidade de áudio do VoIP.",
+        "Melhorias no envio de mídias em canais.",
+        "Melhorias na conexão e estabilidade.",
+        "Correções no processamento de mensagens.",
+        "Melhorias de segurança."
+      ],
+      "files": [
+        {
+          "path": "package.json",
+          "gitSha": "ee0d91267a1a1a01d1ef39dc17d5e333238e6d54",
+          "size": 1169,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "a6ba31ef93ea643399b3191b05dcaead8460e2b2",
+          "size": 9060,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/database/lib/deps.js",
+          "gitSha": "8061b55b19b4a19cc69223797792d5df2475ff60",
+          "size": 5677,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-07T19:25:11.637Z",
+      "publicVersion": "10.3.73"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.71",
+  "fromVersion": "10.3.72",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.72",
+  "publicVersion": "10.3.73",
   "repair": false,
   "repairId": ""
 }

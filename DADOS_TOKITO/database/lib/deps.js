@@ -65,6 +65,23 @@ const faltando = () => {
     }
   }
 
+  // Confere a versão e os módulos da revisão oficial fixada no GitHub.
+  if (versaoStoneEsperada.endsWith('#e1d7026d6ed0c673d5c68cbef471f9802b18528f') &&
+      !ausentes.includes('@stone-wpp/ofc')) {
+    try {
+      const pastaStone = path.join(raiz, 'node_modules', '@stone-wpp', 'ofc')
+      const instalada = JSON.parse(fs.readFileSync(path.join(pastaStone, 'package.json'), 'utf8'))
+      if (instalada.version !== '1.1.0' ||
+          !fs.readFileSync(path.join(pastaStone, 'lib', 'VoIP', 'Engine', 'media', 'WaAudioEngine.js'), 'utf8').includes('getLiveAudioStats') ||
+          !fs.existsSync(path.join(pastaStone, 'lib', 'Utils', 'stone-newsletter-media.js')) ||
+          !fs.readFileSync(path.join(pastaStone, 'lib', 'VoIP', 'Media', 'call', 'WaCallMediaPlane.js'), 'utf8').includes('scheduleRelayRecovery')) {
+        ausentes.push('@stone-wpp/ofc')
+      }
+    } catch {
+      ausentes.push('@stone-wpp/ofc')
+    }
+  }
+
   // Reinstala a biblioteca quando a versao local ainda nao possui
   // os sinais de seguranca utilizados pelo Anti-Invisivel.
   const monitor = path.join(raiz, 'DADOS_TOKITO', 'sistemas', 'antiinvisivel.js')
