@@ -5,8 +5,9 @@ const {promisify}=require('node:util')
 const fs=require('node:fs/promises')
 const path=require('node:path')
 const axios=require('axios')
+const stoneInteracoes=require('../../sistemas/stone-interacoes')
 const exec=promisify(execFile)
-dylan.setCommand({nome:'diagnostico',comandos:['diagnostico'],categoria:'dono',info:{descricao:'Verifica recursos locais e alcance da API.',uso:'diagnostico',permissao:'Dono'},async executar(ctx){
+dylan.setCommand({nome:'diagnostico',comandos:['diagnostico','sincronizacao'],categoria:'dono',info:{descricao:'Verifica recursos locais e alcance da API.',uso:'diagnostico',permissao:'Dono'},async executar(ctx){
  if(!ctx.SoDono)return ctx.reply(ctx.mess.onlyOwner())
  const safe=async fn=>{try{return await fn()}catch{return '🔴 Indisponível'}}
  const [ff,db,api]=await Promise.all([
@@ -16,8 +17,11 @@ dylan.setCommand({nome:'diagnostico',comandos:['diagnostico'],categoria:'dono',i
  ])
  const sessao=ctx.tokito?.user?.id?'🟢 Sessão identificada':'🔴 Sem sessão identificada'
  const pacote=require('../../../package.json')
+ const sync=stoneInteracoes.diagnostico(ctx.tokito)
+ const fase=sync.fases.map(f=>'Fase '+f.syncType+': '+({syncing:'Sincronizando',complete:'Concluída',paused:'Pausada'}[f.status]||'Não informado')+(Number.isFinite(f.progress)?' ('+f.progress+'%)':'')).join('; ')
+ const offline=sync.offline ? (sync.offline.count==null?'Prévia recebida; quantidade não informada':sync.offline.count+' itens informados pelo servidor') : 'Nenhuma prévia recebida nesta sessão'
  const titulo='- ⚙️ '+String.fromCharCode(96)+'𝙳𝙸𝙰𝙶𝙽Ó𝚂𝚃𝙸𝙲𝙾 𝙳𝙾 𝚂𝙸𝚂𝚃𝙴𝙼𝙰'+String.fromCharCode(96)
  return ctx.reply(titulo+'\n\n'+[
-  'Versão: '+pacote.version,'WhatsApp: '+sessao,'API: '+api,'FFmpeg: '+ff,'Banco de dados (arquivos): '+db,'RAM: '+Math.round(process.memoryUsage().rss/1024/1024)+' MB','Downloads: não testados individualmente','Figurinhas: reprodução não testada'
+  'Versão: '+pacote.version,'WhatsApp: '+sessao,'API: '+api,'FFmpeg: '+ff,'Banco de dados (arquivos): '+db,'RAM: '+Math.round(process.memoryUsage().rss/1024/1024)+' MB','Histórico: '+(fase||'Nenhuma fase observada (histórico completo desativado)'),'Offline: '+offline,'Downloads: não testados individualmente','Figurinhas: reprodução não testada'
  ].map(t=>'> 🧊 ׄ ( '+t+' )').join('\n'))
 }})

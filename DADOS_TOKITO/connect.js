@@ -43,6 +43,7 @@ const inativo = require('./sistemas/autoinativo.js')
 const dono = require('./sistemas/dono.js')
 const agendaGrupo = require('./sistemas/agenda-grupo')
 const stickerAudio = require('./sistemas/sticker-audio')
+const stoneInteracoes = require('./sistemas/stone-interacoes')
 const nuke = require('./sistemas/nuke.js')
 const invisivel = require('./sistemas/antiinvisivel.js')
 const sorteios = require('./sistemas/sorteios.js')
@@ -724,6 +725,7 @@ async function conectar() {
       getMessage: async key => stickerAudio.retrySonoro(tokito,key)
     })
     vincular(tokito)
+    stoneInteracoes.vincular(tokito)
     bot = tokito
     global.tokito = tokito
     // Registra a recepção antes de iniciar pareamento, serviços ou comandos.

@@ -2302,12 +2302,12 @@ return `- 🙇‍♂️ \`𝙱𝚄𝚂𝙲𝙰𝙽𝙳𝙾 𝙿𝙴𝚁𝙵𝙸�
 > 🙇‍♂️ ׄ ( ᴀɢᴜᴀʀᴅᴇ ᴇɴǫᴜᴀɴᴛᴏ ʙᴜsᴄᴏ ᴀ ғᴏᴛᴏ ᴅᴏ ᴜsᴜᴀ́ʀɪᴏ. )`
 }
 
-exports.getPerfilResultado = ({ numero, prefix }) => {
+exports.getPerfilResultado = ({ numero, prefix, fotoDisponivel }) => {
 return `- ⚡ \`𝙿𝙴𝚁𝙵𝙸𝙻 𝙳𝙾 𝚄𝚂𝚄𝙰́𝚁𝙸𝙾\`
 
 > ⚡ ׄ ( ᴜsᴜᴀ́ʀɪᴏ: @${numero} )
 > ⚡ ׄ ( ʙɪᴏɢʀᴀғɪᴀ: ᴜsᴇ ${prefix}getbio @${numero} )
-> ⚡ ׄ ( ʙᴀɴɴᴇʀ: ᴜsᴇ ${prefix}getbanner @${numero} )`
+> ⚡ ׄ ( ʙᴀɴɴᴇʀ: ᴜsᴇ ${prefix}getbanner @${numero} )${typeof fotoDisponivel === 'boolean' ? '\n> ⚡ ׄ ( ғᴏᴛᴏ: ' + (fotoDisponivel ? 'ᴅɪsᴘᴏɴɪ́ᴠᴇʟ' : 'ᴘᴀᴅʀᴀ̃ᴏ — ғᴏᴛᴏ ɪɴᴅɪsᴘᴏɴɪ́ᴠᴇʟ') + ' )' : ''}`
 }
 
 exports.getBannerCarregando = () => {

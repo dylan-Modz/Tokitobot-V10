@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.74-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.75-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -34,6 +34,17 @@
 </p>
 
 </div>
+
+---
+
+## 🧊 NOVIDADES — V10.3.75
+
+- Stone WPP 1.1.2 mantida. A loja e os planos aproveitam o carrossel da biblioteca com fallback anterior.
+- `getperfil` consulta metadados da foto, mantendo o selo e a imagem padrão quando indisponível.
+- `diagnostico` inclui prévia offline e fases observadas de sincronização. `sincronizacao` continua como atalho; histórico completo permanece desativado.
+- Novos comandos do dono: `revogarqr confirmar`, `consultarqr link`, `infoempresa link`, `gruposemcomum número`, `comunidadeinfo ID`, `votar opção`, `retirarvoto` e `respevento sim/não/talvez`.
+- Votos e eventos utilizam exclusivamente a mensagem original recebida pela sessão e ainda disponível em RAM. Operações experimentais não confirmam a exibição no WhatsApp.
+- Sem novos comandos artificiais de HD, carrossel ou foto; armazenamento e sessões permanecem intactos.
 
 ---
 

@@ -53,24 +53,25 @@ command
 const padrao = 'https://raw.githubusercontent.com/dylanModz/uploadsgg/main/midias/imagens/9841648c3df.jpg'
 await reagir(from, '⚡')
 await reply(mess.getPerfilCarregando())
-let foto = await tokito
-.profilePictureUrl(dados.consulta, 'image')
-.catch(() => null)
-if (!foto &&
-dados.consulta !== dados.alvo) {
-foto = await tokito
-.profilePictureUrl(dados.alvo, 'image')
-.catch(() => null)
+const consultarFoto = async jid => {
+if (typeof tokito.profilePictureInfo === 'function') {
+const meta = await tokito.profilePictureInfo(jid, 'image').catch(() => null)
+if (meta?.url) return meta
 }
-if (!foto)
-foto = padrao
+const url = await tokito.profilePictureUrl(jid, 'image').catch(() => null)
+return url ? { url } : null
+}
+let meta = await consultarFoto(dados.consulta)
+if (!meta && dados.consulta !== dados.alvo) meta = await consultarFoto(dados.alvo)
+const foto = meta?.url || padrao
 await tokito.sendMessage(from, {
 image: {
 url: foto
 },
 caption: mess.getPerfilResultado({
 numero: dados.numero,
-prefix
+prefix,
+fotoDisponivel: Boolean(meta?.url)
 }),
 mentions: [dados.mencao],
 contextInfo: {

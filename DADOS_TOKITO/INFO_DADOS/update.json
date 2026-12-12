@@ -1,72 +1,128 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.74",
+  "version": "10.3.75",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-12T07:15:00.000Z",
+  "publishedAt": "2026-12-12T07:30:00.000Z",
   "changelog": [
-    "Stone WPP atualizada para 1.1.2 pelo npm.",
-    "Melhorias acumuladas na conexão, mídias HD, canais e chamadas.",
-    "Novo comando permissoesbot no menu de administradores.",
-    "Novos comandos qrcontato e sincronizacao no menu do dono.",
-    "Consulta experimental de canais seguidos pelo comando canaisseguidos.",
-    "Verificação de dependências e atualização incremental ajustadas."
+    "Carrossel da Stone integrado à loja e aos planos, com fallback.",
+    "getperfil utiliza a consulta de foto e preserva a imagem padrão.",
+    "Diagnóstico integrado à prévia offline e sincronização, sem ativar histórico completo.",
+    "Novas consultas de QR, links comerciais, grupos em comum e comunidades.",
+    "Votos e respostas a eventos experimentais com originais recebidos em RAM.",
+    "Menus e atualização incremental atualizados."
   ],
-  "delete": [],
+  "delete": [
+    "DADOS_TOKITO/plugins/dono/sincronizacao.js"
+  ],
   "archiveSha256": "",
   "type": "Melhoria",
-  "title": "Stone WPP 1.1.2 e novos comandos",
-  "notice": "Tokito Bot V10.3.74 disponível! Stone WPP 1.1.2 e novos comandos de administração e diagnóstico.",
+  "title": "Integrações Stone WPP 1.1.2",
+  "notice": "Tokito Bot V10.3.75 disponível! Melhorias nos sistemas existentes e novos comandos do dono.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
       "path": "package.json",
-      "gitSha": "664ff97cbbb268586a9f0d8c5fd139d9efc4a3bb",
+      "gitSha": "1c9e1ebd634517a2694f3121dcfd3feb9a31831f",
       "size": 1102,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "61c5ec324fad88b617764cf5cf7f0a7ca21982fc",
-      "size": 9844,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/database/lib/deps.js",
-      "gitSha": "4a2949021459395e5bb93af4d06fb545e16b4a57",
-      "size": 5811,
+      "gitSha": "2340e3a48b3256d710fc16d6b73c69d9c3816daf",
+      "size": 10727,
       "sha256": ""
     },
     {
       "path": "DADOS_TOKITO/mensagens/menus.js",
-      "gitSha": "049968859e12eeab52e32bccd9ee3250d6fd7672",
-      "size": 82463,
+      "gitSha": "eb420bcdf4b086e2d08126e94a19a5bcd3472e7f",
+      "size": 82849,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/plugins/admin/permissoesbot.js",
-      "gitSha": "1b9d49832f9090b7b9f80c1458bbfa720b5fbbe5",
-      "size": 1277,
+      "path": "DADOS_TOKITO/mensagens/mensagens.js",
+      "gitSha": "6f2fd374d3cc108df9e7e1627d02e22bcca1179f",
+      "size": 233504,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/plugins/dono/qrcontato.js",
-      "gitSha": "5ac1f50290cdf9c53961563e64dcd0f3ea3c4415",
-      "size": 1097,
+      "path": "DADOS_TOKITO/plugins/dono/diagnostico.js",
+      "gitSha": "189e552504f4f36d38ff982742adf9f974b32218",
+      "size": 2699,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/plugins/dono/sincronizacao.js",
-      "gitSha": "9ff21b80acf7ff9e182935f551bd282014b891a1",
-      "size": 1479,
+      "path": "DADOS_TOKITO/plugins/info/getperfil.js",
+      "gitSha": "fa43bddfa708e94ec3625cfb417f71d449fcfbd1",
+      "size": 2551,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sub/ui.js",
+      "gitSha": "cc0da1d784e09c12652803efc273a8a4058aabab",
+      "size": 17646,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/connect.js",
+      "gitSha": "bb3363ab0ef53fe2bec696b9aa9e685f63429167",
+      "size": 58071,
       "sha256": ""
     },
     {
       "path": "DADOS_TOKITO/plugins/dono/canaisseguidos.js",
-      "gitSha": "b589d60bcaa225f3dc88e56af60b371532ca281c",
-      "size": 1390,
+      "gitSha": "8b0150b547e1986e6592a90f7c415d17a6249361",
+      "size": 1459,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/stone-interacoes.js",
+      "gitSha": "8d8c8a8f811e6e8b1c926654ec83fff6fa7b42d6",
+      "size": 2138,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/revogarqr.js",
+      "gitSha": "24e3fec134779e2ed8cad19732ba0905cfdeadcd",
+      "size": 1315,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/consultarqr.js",
+      "gitSha": "38db3fd7a65538a4d3f386a9370d61eaf35db032",
+      "size": 1330,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/infoempresa.js",
+      "gitSha": "0c5777b0bf62c29e88f846b3b1a120785fb87f06",
+      "size": 1442,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/gruposemcomum.js",
+      "gitSha": "39494615f3bfbbdd161b4029802739c759c3db83",
+      "size": 1556,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/comunidadeinfo.js",
+      "gitSha": "7362bba8cb49c03b66cfdfb01aa816c5e39c62b9",
+      "size": 1621,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/votar.js",
+      "gitSha": "d6908e98ea390be5660e4c2a1e0ebe25f03a2109",
+      "size": 1647,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/respevento.js",
+      "gitSha": "e80fb2a82c8159011a2e1eb5ed25734f6d880672",
+      "size": 1500,
       "sha256": ""
     }
   ],
@@ -5024,18 +5080,144 @@
       "required": false,
       "publishedAt": "2026-12-12T07:15:00.000Z",
       "publicVersion": "10.3.74"
+    },
+    {
+      "version": "10.3.75",
+      "fromVersion": "10.3.74",
+      "channel": "stable",
+      "type": "Melhoria",
+      "title": "Integrações Stone WPP 1.1.2",
+      "notice": "Tokito Bot V10.3.75 disponível! Melhorias nos sistemas existentes e novos comandos do dono.",
+      "changelog": [
+        "Carrossel da Stone integrado à loja e aos planos, com fallback.",
+        "getperfil utiliza a consulta de foto e preserva a imagem padrão.",
+        "Diagnóstico integrado à prévia offline e sincronização, sem ativar histórico completo.",
+        "Novas consultas de QR, links comerciais, grupos em comum e comunidades.",
+        "Votos e respostas a eventos experimentais com originais recebidos em RAM.",
+        "Menus e atualização incremental atualizados."
+      ],
+      "files": [
+        {
+          "path": "package.json",
+          "gitSha": "1c9e1ebd634517a2694f3121dcfd3feb9a31831f",
+          "size": 1102,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "2340e3a48b3256d710fc16d6b73c69d9c3816daf",
+          "size": 10727,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "gitSha": "eb420bcdf4b086e2d08126e94a19a5bcd3472e7f",
+          "size": 82849,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "6f2fd374d3cc108df9e7e1627d02e22bcca1179f",
+          "size": 233504,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/diagnostico.js",
+          "gitSha": "189e552504f4f36d38ff982742adf9f974b32218",
+          "size": 2699,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/info/getperfil.js",
+          "gitSha": "fa43bddfa708e94ec3625cfb417f71d449fcfbd1",
+          "size": 2551,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sub/ui.js",
+          "gitSha": "cc0da1d784e09c12652803efc273a8a4058aabab",
+          "size": 17646,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/connect.js",
+          "gitSha": "bb3363ab0ef53fe2bec696b9aa9e685f63429167",
+          "size": 58071,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/canaisseguidos.js",
+          "gitSha": "8b0150b547e1986e6592a90f7c415d17a6249361",
+          "size": 1459,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/stone-interacoes.js",
+          "gitSha": "8d8c8a8f811e6e8b1c926654ec83fff6fa7b42d6",
+          "size": 2138,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/revogarqr.js",
+          "gitSha": "24e3fec134779e2ed8cad19732ba0905cfdeadcd",
+          "size": 1315,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/consultarqr.js",
+          "gitSha": "38db3fd7a65538a4d3f386a9370d61eaf35db032",
+          "size": 1330,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/infoempresa.js",
+          "gitSha": "0c5777b0bf62c29e88f846b3b1a120785fb87f06",
+          "size": 1442,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/gruposemcomum.js",
+          "gitSha": "39494615f3bfbbdd161b4029802739c759c3db83",
+          "size": 1556,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/comunidadeinfo.js",
+          "gitSha": "7362bba8cb49c03b66cfdfb01aa816c5e39c62b9",
+          "size": 1621,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/votar.js",
+          "gitSha": "d6908e98ea390be5660e4c2a1e0ebe25f03a2109",
+          "size": 1647,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/respevento.js",
+          "gitSha": "e80fb2a82c8159011a2e1eb5ed25734f6d880672",
+          "size": 1500,
+          "sha256": ""
+        }
+      ],
+      "delete": [
+        "DADOS_TOKITO/plugins/dono/sincronizacao.js"
+      ],
+      "required": false,
+      "publishedAt": "2026-12-12T07:30:00.000Z",
+      "publicVersion": "10.3.75"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.73",
+  "fromVersion": "10.3.74",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.74",
+  "publicVersion": "10.3.75",
   "repair": false,
   "repairId": ""
 }

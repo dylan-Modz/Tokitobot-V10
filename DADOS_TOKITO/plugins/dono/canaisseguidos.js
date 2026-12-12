@@ -15,7 +15,7 @@ dylan.setCommand({
     const nome = c?.thread_metadata?.name?.text || c?.name?.text || (typeof c?.name === 'string' ? c.name : '') || c?.id || 'Canal'
     return (i + 1) + '. ' + String(nome).replace(/[\r\n]/g, ' ').slice(0, 120)
    })
-   return ctx.reply(ctx.mess.padraoSucesso({ titulo: 'CANAIS SEGUIDOS', descricao: canais.length + ' canal(is) retornado(s). Recurso experimental.', detalhe: linhas.join('\n') || 'Nenhum canal retornado.' }))
+   return ctx.reply(ctx.mess.padraoSucesso({ titulo: 'CANAIS SEGUIDOS', descricao: canais.length + ' canal(is) retornado(s). Recurso experimental.', detalhe: (linhas.join('\n') || 'Nenhum canal retornado.') + (canais.length > 30 ? '\nExibindo os primeiros 30 canais.' : '') }))
   } catch (error) {
    console.log('[CANAISSEGUIDOS]', error?.message || error)
    return ctx.reply(ctx.mess.padraoErro({ titulo: "CANAISSEGUIDOS", descricao: 'Não foi possível consultar este recurso na sessão atual.' }))

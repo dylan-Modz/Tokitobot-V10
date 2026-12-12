@@ -462,7 +462,9 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}diagnostico
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agenda
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}qrcontato
-┃࣪ ╎—̳͟͞͞ 👑 ${prefix}sincronizacao
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}revogarqr confirmar
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}consultarqr link
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}infoempresa link
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}canaisseguidos
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}reiniciar
 ┃ ┗☆∻∹⋰ ★∻∹⋰ ☆∻∹⋰ ★∻∹⋰┛
@@ -544,6 +546,11 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}bangp
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}unbangp
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}listagp
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}gruposemcomum @usuario
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}comunidadeinfo ID
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}votar opção
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}retirarvoto
+┃࣪ ╎—̳͟͞͞ 👥 ${prefix}respevento sim/não/talvez
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}linkdogp ID
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}envmsg número|texto
 ┃࣪ ╎—̳͟͞͞ 👥 ${prefix}transmitir texto

@@ -101,8 +101,8 @@ const lojaTexto = (ctx, planosGrupo = []) => {
 }
 
 const enviarLoja = async (ctx, planosGrupo = []) => {
+  if (ctx.isBotoes === false) return ctx.reply(lojaTexto(ctx, planosGrupo))
   try {
-    const header = await mediaMenu(ctx)
     const subRows = store.plans.map(p => ({
       title: `🤖 ${p.dias} dias — R$ ${moeda(p.valor)}`,
       description: `Conectar seu próprio número como Sub Bot por ${p.dias} dias.`,
@@ -131,6 +131,7 @@ const enviarLoja = async (ctx, planosGrupo = []) => {
       id: `${ctx.prefix}planosite`
     }]
 
+    const header = await mediaMenu(ctx)
     const mkCard = (body, title, rows) => {
       const card = {
         header: { hasMediaAttachment: Boolean(header) },
@@ -177,6 +178,27 @@ const enviarLoja = async (ctx, planosGrupo = []) => {
       ]
     }
 
+    // Aproveita o novo carrossel da Stone sem alterar os botões ou preços.
+    // O carrossel anterior permanece como fallback de compatibilidade.
+    if (typeof ctx.tokito.sendCarouselMessage === 'function') {
+      const video = path.join(runtime.DADOS, 'INFO_DADOS', 'LOGOS', 'fotomenu.mp4')
+      const image = path.join(runtime.DADOS, 'INFO_DADOS', 'LOGOS', 'fotomenu.png')
+      const media = fs.existsSync(video) ? { video: { url: video } } :
+        fs.existsSync(image) ? { image: { url: image } } : null
+      if (media && carouselMessage.cards.every(c => c.nativeFlowMessage.buttons.length)) {
+        try {
+          await ctx.tokito.sendCarouselMessage(ctx.from, {
+            text: '*🛒⃞ ʟᴏᴊᴀ ᴛᴏᴋɪᴛᴏ ⃞🛒*',
+            cards: carouselMessage.cards.map(c => ({
+              ...media, body: c.body.text, footer: c.footer.text, buttons: c.nativeFlowMessage.buttons
+            }))
+          }, { quoted: ctx.selo })
+          return true
+        } catch (error) {
+          console.log('[LOJA STONE] Carrossel novo indisponível:', error?.message || error)
+        }
+      }
+    }
     await ctx.tokito.relayMessage(ctx.from, {
       interactiveMessage: {
         contextInfo: {
