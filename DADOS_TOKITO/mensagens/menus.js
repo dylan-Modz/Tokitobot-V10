@@ -246,6 +246,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}apagar 
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}limpar
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}linkgp 
+┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}permissoesbot
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}revelar
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}marcar mensagem
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}marcar2 mensagem
@@ -460,6 +461,9 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agendar data | texto
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}diagnostico
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}agenda
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}qrcontato
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}sincronizacao
+┃࣪ ╎—̳͟͞͞ 👑 ${prefix}canaisseguidos
 ┃࣪ ╎—̳͟͞͞ 👑 ${prefix}reiniciar
 ┃ ┗☆∻∹⋰ ★∻∹⋰ ☆∻∹⋰ ★∻∹⋰┛
 ╰─ ͡┄┄───────ׂ─ׅ───ׂ─ׅ─ׅ───ׅ───⟡

@@ -65,13 +65,15 @@ const faltando = () => {
     }
   }
 
-  // Confere a versão e os módulos da revisão oficial fixada no GitHub.
-  if (versaoStoneEsperada.endsWith('#e1d7026d6ed0c673d5c68cbef471f9802b18528f') &&
+  // Confere a versão e os módulos esperados da Stone WPP.
+  if (versaoStoneEsperada === '1.1.2' &&
       !ausentes.includes('@stone-wpp/ofc')) {
     try {
       const pastaStone = path.join(raiz, 'node_modules', '@stone-wpp', 'ofc')
       const instalada = JSON.parse(fs.readFileSync(path.join(pastaStone, 'package.json'), 'utf8'))
-      if (instalada.version !== '1.1.0' ||
+      if (instalada.version !== '1.1.2' ||
+          !fs.existsSync(path.join(pastaStone, 'lib', 'Socket', 'stone-group-queries.js')) ||
+          !fs.existsSync(path.join(pastaStone, 'lib', 'Socket', 'stone-message-actions.js')) ||
           !fs.readFileSync(path.join(pastaStone, 'lib', 'VoIP', 'Engine', 'media', 'WaAudioEngine.js'), 'utf8').includes('getLiveAudioStats') ||
           !fs.existsSync(path.join(pastaStone, 'lib', 'Utils', 'stone-newsletter-media.js')) ||
           !fs.readFileSync(path.join(pastaStone, 'lib', 'VoIP', 'Media', 'call', 'WaCallMediaPlane.js'), 'utf8').includes('scheduleRelayRecovery')) {

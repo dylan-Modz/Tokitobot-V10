@@ -1,42 +1,72 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.73",
+  "version": "10.3.74",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-07T19:25:11.637Z",
+  "publishedAt": "2026-12-12T07:15:00.000Z",
   "changelog": [
-    "Stone WPP atualizada para 1.1.0.",
-    "Melhorias na qualidade de áudio do VoIP.",
-    "Melhorias no envio de mídias em canais.",
-    "Melhorias na conexão e estabilidade.",
-    "Correções no processamento de mensagens.",
-    "Melhorias de segurança."
+    "Stone WPP atualizada para 1.1.2 pelo npm.",
+    "Melhorias acumuladas na conexão, mídias HD, canais e chamadas.",
+    "Novo comando permissoesbot no menu de administradores.",
+    "Novos comandos qrcontato e sincronizacao no menu do dono.",
+    "Consulta experimental de canais seguidos pelo comando canaisseguidos.",
+    "Verificação de dependências e atualização incremental ajustadas."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Melhoria",
-  "title": "Stone WPP 1.1.0",
-  "notice": "Tokito Bot V10.3.73 disponível! Stone WPP atualizada para 1.1.0.",
+  "title": "Stone WPP 1.1.2 e novos comandos",
+  "notice": "Tokito Bot V10.3.74 disponível! Stone WPP 1.1.2 e novos comandos de administração e diagnóstico.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
       "path": "package.json",
-      "gitSha": "ee0d91267a1a1a01d1ef39dc17d5e333238e6d54",
-      "size": 1169,
+      "gitSha": "664ff97cbbb268586a9f0d8c5fd139d9efc4a3bb",
+      "size": 1102,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "a6ba31ef93ea643399b3191b05dcaead8460e2b2",
-      "size": 9060,
+      "gitSha": "61c5ec324fad88b617764cf5cf7f0a7ca21982fc",
+      "size": 9844,
       "sha256": ""
     },
     {
       "path": "DADOS_TOKITO/database/lib/deps.js",
-      "gitSha": "8061b55b19b4a19cc69223797792d5df2475ff60",
-      "size": 5677,
+      "gitSha": "4a2949021459395e5bb93af4d06fb545e16b4a57",
+      "size": 5811,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/mensagens/menus.js",
+      "gitSha": "049968859e12eeab52e32bccd9ee3250d6fd7672",
+      "size": 82463,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/permissoesbot.js",
+      "gitSha": "1b9d49832f9090b7b9f80c1458bbfa720b5fbbe5",
+      "size": 1277,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/qrcontato.js",
+      "gitSha": "5ac1f50290cdf9c53961563e64dcd0f3ea3c4415",
+      "size": 1097,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/sincronizacao.js",
+      "gitSha": "9ff21b80acf7ff9e182935f551bd282014b891a1",
+      "size": 1479,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/dono/canaisseguidos.js",
+      "gitSha": "b589d60bcaa225f3dc88e56af60b371532ca281c",
+      "size": 1390,
       "sha256": ""
     }
   ],
@@ -4924,18 +4954,88 @@
       "required": false,
       "publishedAt": "2026-12-07T19:25:11.637Z",
       "publicVersion": "10.3.73"
+    },
+    {
+      "version": "10.3.74",
+      "fromVersion": "10.3.73",
+      "channel": "stable",
+      "type": "Melhoria",
+      "title": "Stone WPP 1.1.2 e novos comandos",
+      "notice": "Tokito Bot V10.3.74 disponível! Stone WPP 1.1.2 e novos comandos de administração e diagnóstico.",
+      "changelog": [
+        "Stone WPP atualizada para 1.1.2 pelo npm.",
+        "Melhorias acumuladas na conexão, mídias HD, canais e chamadas.",
+        "Novo comando permissoesbot no menu de administradores.",
+        "Novos comandos qrcontato e sincronizacao no menu do dono.",
+        "Consulta experimental de canais seguidos pelo comando canaisseguidos.",
+        "Verificação de dependências e atualização incremental ajustadas."
+      ],
+      "files": [
+        {
+          "path": "package.json",
+          "gitSha": "664ff97cbbb268586a9f0d8c5fd139d9efc4a3bb",
+          "size": 1102,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "61c5ec324fad88b617764cf5cf7f0a7ca21982fc",
+          "size": 9844,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/database/lib/deps.js",
+          "gitSha": "4a2949021459395e5bb93af4d06fb545e16b4a57",
+          "size": 5811,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "gitSha": "049968859e12eeab52e32bccd9ee3250d6fd7672",
+          "size": 82463,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/permissoesbot.js",
+          "gitSha": "1b9d49832f9090b7b9f80c1458bbfa720b5fbbe5",
+          "size": 1277,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/qrcontato.js",
+          "gitSha": "5ac1f50290cdf9c53961563e64dcd0f3ea3c4415",
+          "size": 1097,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/sincronizacao.js",
+          "gitSha": "9ff21b80acf7ff9e182935f551bd282014b891a1",
+          "size": 1479,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/canaisseguidos.js",
+          "gitSha": "b589d60bcaa225f3dc88e56af60b371532ca281c",
+          "size": 1390,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-12T07:15:00.000Z",
+      "publicVersion": "10.3.74"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.72",
+  "fromVersion": "10.3.73",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.73",
+  "publicVersion": "10.3.74",
   "repair": false,
   "repairId": ""
 }

@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.73-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.74-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -34,6 +34,19 @@
 </p>
 
 </div>
+
+---
+
+## 🧊 NOVIDADES — V10.3.74
+
+- Stone WPP 1.1.2 instalada pelo npm, com as melhorias acumuladas de conexão, chamadas, mídias HD e canais.
+- `permissoesbot`: consulta administrativa das permissões do bot no grupo.
+- `qrcontato`: consulta do link de contato da própria conta, exclusivamente no privado do dono.
+- `sincronizacao`: progresso observado da sincronização, por fase.
+- `canaisseguidos`: consulta experimental de canais seguidos, no privado do dono.
+- Atualização incremental com os arquivos oficiais, sem substituir sessões ou configurações pessoais.
+
+> Recursos novos de protocolo dependem da disponibilidade da conta. Carrosséis, votos e respostas a eventos continuam disponíveis na biblioteca como experimentais, sem ativação automática no Tokito.
 
 ---
 
