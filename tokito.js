@@ -723,8 +723,9 @@ wellcome: padraoGp.wellcome.map((padrao, indice) => ({
 ]
 }
 if (isGroup && !fs.existsSync(dirGroup)) salvarJson(dirGroup, data_IDGP)
-let dataGp = isGroup ? normalizarGrupo(lerJson(dirGroup, data_IDGP)) : undefined
-if (isGroup) salvarJson(dirGroup, dataGp)
+const dadosGpLidos = isGroup ? lerJson(dirGroup, data_IDGP) : undefined
+let dataGp = isGroup ? normalizarGrupo(dadosGpLidos) : undefined
+if (isGroup && JSON.stringify(dadosGpLidos) !== JSON.stringify(dataGp)) salvarJson(dirGroup, dataGp)
 const setGp = dados => {
 if (!isGroup) return
 const final = normalizarGrupo(dados)
@@ -1647,7 +1648,7 @@ continue
 }
 ////////////////////////////////////////////////////////////////////////////////////
 let erroPlugin = null
-const rodou = await plugins.executar(command, plug()).catch(error => {
+const rodou = await plugins.executar(command, { ...plug(), comandoRecebido: true }).catch(error => {
 erroPlugin = error
 console.log('[PLUGIN]', command, modulos.sanitizarErro(error, [API_KEY_TOKITO]) || 'Erro sem detalhes')
 return false

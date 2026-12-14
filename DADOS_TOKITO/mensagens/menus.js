@@ -252,7 +252,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}marcar2 mensagem
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}marcarwa mensagem
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}autoinativo 1/0/3d
-┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}inativos
+┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}listainativos
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}inatividade 7
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}agendar 18:00 | texto
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}agenda / delagenda ID

@@ -29,6 +29,8 @@
  */
 
 const r = require('../../sistemas/rpg/index')
+const { atividadeReal } = require('../../sistemas/mensagem-real')
+const { bonus } = require('../../sistemas/fila-automatica')
 
 const dataBR = () => {
 const p = new Intl.DateTimeFormat('pt-BR', {
@@ -48,8 +50,9 @@ module.exports = {
 prioridade: 10,
 nome: 'evento-coins-diario',
 categoria: 'eventos',
+fase: 'comando',
 async evento(ctx) {
-if (!ctx.isGroup || ctx.info?.key?.fromMe || ctx.mensagem?.reactionMessage || !r.temCoins(ctx))
+if (!ctx.isGroup || ctx.isCmd !== true || ctx.comandoRecebido !== true || !atividadeReal(ctx) || !r.temCoins(ctx))
 return false
 const u = r.eco(ctx)
 const hoje = dataBR()
@@ -62,15 +65,17 @@ u.chances = {}
 u.chances.minerar = 0
 u.chances.cassino = 0
 r.salvar(ctx)
+const saldo = Number(u.coins || 0)
+const banco = Number(u.cidade?.saldoBanco || 0)
+const caption = ctx.mess.coinsBonusDiario(ctx.sender, saldo, ctx.prefix)
+bonus(ctx, async () => {
 let foto = 'https://raw.githubusercontent.com/dylanModz/uploads/main/midias/imagens/799qek6w4.jpg'
 try {
 foto = await ctx.tokito.profilePictureUrl(ctx.sender, 'image')
 }
 catch {
 }
-const banco = Number(u.cidade?.saldoBanco || 0)
-const url = `${ctx.API_URL}/canvas/coins?apikey=${encodeURIComponent(ctx.API_KEY_TOKITO)}&foto=${encodeURIComponent(foto)}&nome=${encodeURIComponent(String(ctx.pushname || ctx.sender.split('@')[0]).slice(0, 35))}&coins=${encodeURIComponent(u.coins)}&banco=${encodeURIComponent(banco)}&minerar=0&cassino=0`
-const caption = ctx.mess.coinsBonusDiario(ctx.sender, u.coins, ctx.prefix)
+const url = `${ctx.API_URL}/canvas/coins?apikey=${encodeURIComponent(ctx.API_KEY_TOKITO)}&foto=${encodeURIComponent(foto)}&nome=${encodeURIComponent(String(ctx.pushname || ctx.sender.split('@')[0]).slice(0, 35))}&coins=${encodeURIComponent(saldo)}&banco=${encodeURIComponent(banco)}&minerar=0&cassino=0`
 try {
 await ctx.tokito.sendMessage(ctx.from, {
 image: { url },
@@ -81,6 +86,7 @@ contextInfo: ctx.canalInfo([ctx.sender])
 catch {
 await ctx.reply(caption, [ctx.sender])
 }
+})
 return false
 }
 }

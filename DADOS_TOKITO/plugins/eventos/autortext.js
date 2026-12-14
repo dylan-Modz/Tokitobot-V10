@@ -29,6 +29,7 @@
  */
 
 const modulos = require('../../sistemas/modulos')
+const { midias } = require('../../sistemas/fila-automatica')
 
 module.exports = {
 prioridade: 80,
@@ -40,10 +41,11 @@ if (!ctx.isGroup) return false
 if (ctx.info?.key?.fromMe) return false
 if (!ctx.dataGp?.[0]?.funcoes?.autortext) return false
 
-const audio = modulos.audioAtual(ctx)
+const audio = modulos.audioMensagemAtual(ctx)
 
 if (!audio) return false
 
+midias(ctx, async () => {
 await ctx.reagir(
 ctx.from,
 '🎙️'
@@ -105,6 +107,7 @@ ctx.mess.transcricaoFalhou()
 )
 }
 
+})
 return false
 }
 }

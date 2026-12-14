@@ -17,7 +17,8 @@ dylan.setCommand({
     if (!ctx.isGroup)
       return ctx.reply(ctx.mess.sogrupo())
 
-    const jid = ctx.normalizar(ctx.sender)
+    const ids = atividade.idsUsuario(ctx)
+    const jid = ids[0] || ctx.normalizar(ctx.sender)
 
     const mapa =
       ctx.dataGp?.[0]?.atividades &&
@@ -26,7 +27,7 @@ dylan.setCommand({
         ? ctx.dataGp[0].atividades
         : {}
 
-    const dados = atividade.dados(mapa[jid])
+    const dados = atividade.consultar(mapa, ids.length ? ids : [jid])
     const numero = String(jid || '').split('@')[0] || 'desconhecido'
 
     return ctx.reply(
@@ -37,7 +38,8 @@ dylan.setCommand({
         dados.figurinhas,
         dados.documentos,
         dados.fotos,
-        dados.videos
+        dados.videos,
+        dados.total
       ),
       [jid]
     )

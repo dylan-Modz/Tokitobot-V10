@@ -756,12 +756,13 @@ async function conectar() {
     funcoes.iniciar(tokito, prefix)
     if (!state.creds.registered && metodo === 'qr') info('Aguardando geração do QR-Code...')
     const pendentesPorChat = new Map()
+    const aceitarMensagem = require('./sistemas/mensagem-real').criarFiltro()
     const mensagens = upsert => {
       if (!Array.isArray(upsert?.messages) || upsert.messages.length === 0) return
       const gruposDoLote = new Map()
       for (const mensagem of upsert.messages) {
         const jid = String(mensagem?.key?.remoteJid || '')
-        if (!jid) continue
+        if (!jid || !aceitarMensagem(mensagem, upsert)) continue
         if (!gruposDoLote.has(jid)) gruposDoLote.set(jid, [])
         gruposDoLote.get(jid).push(mensagem)
       }

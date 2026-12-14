@@ -172,6 +172,10 @@ typeof ctx.mess?.comandoManutencao === 'function'
 if (typeof ctx.reply === 'function') await ctx.reply(texto)
 return true
 }
+// Somente comandos recebidos e cadastrados, após as regras de acesso do dispatcher.
+if (ctx.comandoRecebido === true && ctx.isCmd === true && !ctx.origemAutoDl) {
+  await evento(ctx, 'comando')
+}
 await achado.mod.executar({
 ...ctx,
 command: achado.comando,

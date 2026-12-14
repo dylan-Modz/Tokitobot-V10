@@ -10,7 +10,8 @@ const blocoUsuario = (mess, item) => {
     item.figurinhas,
     item.documentos,
     item.fotos,
-    item.videos
+    item.videos,
+    item.total
   )
 
   const linhas = String(completo || '')
@@ -47,52 +48,23 @@ dylan.setCommand({
         ? ctx.dataGp[0].atividades
         : {}
 
-    const atuais = [
-      ...new Set(
-        (ctx.groupMembers || [])
-          .map(membro =>
-            ctx.nJid(
-              membro?.phoneNumber ||
-              membro?.jid ||
-              membro?.id ||
-              membro?.participant ||
-              membro
-            )
-          )
-          .filter(Boolean)
-      )
-    ]
+    const botIds = atividade.aliases({ id: ctx.tokito?.user?.id, lid: ctx.tokito?.user?.lid })
+    const linhas = atividade.membros(ctx.groupMembers)
+      .filter(v => !v.ids.some(id => botIds.includes(id)))
+      .map(v => ({ j: v.j, ...atividade.consultar(mapa, v.ids) }))
 
-    const linhas = atuais.map(j => ({
-      j,
-      ...atividade.dados(mapa[j])
-    }))
+    const enviar = (itens, render) => {
+      const conteudo = itens.map(item => blocoUsuario(ctx.mess, item)).filter(Boolean)
+        .join('\n├╾═╼･ﾟ𖤐ﾟ･｡❄️｡･ﾟ𖤐ﾟ･╾═╼┤\n')
+      return ctx.reply(render(conteudo), itens.map(v => v.j))
+    }
 
     if (ctx.command === 'atividades') {
       const ranking = linhas
         .sort((a, b) => b.pontos - a.pontos)
         .slice(0, 50)
 
-      const paginas = atividade.paginar(ranking, 8)
-
-      for (let i = 0; i < paginas.length; i++) {
-        const itens = paginas[i]
-        const conteudo = itens
-          .map(item => blocoUsuario(ctx.mess, item))
-          .filter(Boolean)
-          .join('\n├╾═╼･ﾟ𖤐ﾟ･｡❄️｡･ﾟ𖤐ﾟ･╾═╼┤\n')
-
-        await ctx.reply(
-          ctx.mess.atividades(
-            conteudo,
-            i + 1,
-            paginas.length
-          ),
-          itens.map(v => v.j)
-        )
-      }
-
-      return
+      return enviar(ranking, conteudo => ctx.mess.atividades(conteudo))
     }
 
     if (ctx.command === 'inatividade') {
@@ -100,26 +72,15 @@ dylan.setCommand({
  if(!ctx.isGroupAdmins&&!ctx.SoDono)return ctx.reply(ctx.mess.soadm())
  const dias=Number(String(ctx.q||'7').trim())
  if(!Number.isInteger(dias)||dias<1||dias>365)return ctx.reply(ctx.mess.padraoUso({emoji:'👥',titulo:'MEMBROS INATIVOS',uso:ctx.prefix+'inatividade 7',descricao:'Informe de 1 a 365 dias.'}))
- const mapa=ctx.dataGp?.[0]?.atividades||{},agora=Date.now(),limite=agora-dias*86400000
- const norm=j=>String(j||'').replace(/:\d+@/,'@').replace(/@c\.us$/,'@s.whatsapp.net')
- const atividade=new Map(Object.entries(mapa).map(([j,v])=>[norm(j),Number(v?.ultima||0)]))
- const ids=new Set(),inativos=[];let desconhecidos=0
- for(const membro of ctx.groupMembers||[]){
-  const aliases=[membro?.phoneNumber,membro?.jid,membro?.id,membro?.participant,membro?.lid,membro?.participantAlt,typeof membro==='string'?membro:null].map(norm).filter(j=>/^\d+@(s\.whatsapp\.net|lid)$/.test(j))
-  if(!aliases.length||aliases.some(j=>ids.has(j)))continue
-  aliases.forEach(j=>ids.add(j))
-  if(aliases.some(j=>[ctx.tokito?.user?.id,ctx.tokito?.user?.lid].map(norm).includes(j)))continue
-  const ultima=Math.max(0,...aliases.map(j=>atividade.get(j)||0))
-  if(!ultima){desconhecidos++;continue}
-  if(ultima<=limite)inativos.push({j:aliases[0],ultima})
- }
+ const agora=Date.now(),limite=agora-dias*86400000
+ const desconhecidos=linhas.filter(v=>!v.ultima).length
+ const inativos=linhas.filter(v=>v.ultima>0 && v.ultima<=limite)
  inativos.sort((a,b)=>a.ultima-b.ultima)
  const linha=(v,i)=>'> 👤 '+String(i+1).padStart(2,'0')+' — @'+v.j.split('@')[0]+' ('+Math.floor((agora-v.ultima)/86400000)+' dias)'
  const cab='- 👥 '+String.fromCharCode(96)+'𝙼𝙴𝙼𝙱𝚁𝙾𝚂 𝙸𝙽𝙰𝚃𝙸𝚅𝙾𝚂'+String.fromCharCode(96)+'\n\n> 🧊 ׄ ( ᴘᴇʀɪ́ᴏᴅᴏ: '+dias+' dias )\n> 🧊 ׄ ( ᴛᴏᴛᴀʟ: '+inativos.length+' membros )\n> 🧊 ׄ ( Sem histórico registrado: '+desconhecidos+' )'
  const selecionados=inativos.slice(0,100)
  if(!selecionados.length)return ctx.reply(cab+'\n\n> 🧊 ׄ ( Nenhum membro com inatividade comprovada. )')
- for(let i=0;i<selecionados.length;i+=20){const parte=selecionados.slice(i,i+20);await ctx.reply(cab+'\n\n'+parte.map((v,j)=>linha(v,i+j)).join('\n')+(inativos.length>100?'\n> ℹ️ Exibindo os 100 mais inativos.':''),parte.map(v=>v.j))}
-      return
+ return ctx.reply(cab+'\n\n'+selecionados.map(linha).join('\n')+(inativos.length>100?'\n> ℹ️ Exibindo os 100 mais inativos.':''),selecionados.map(v=>v.j))
     }
 
     const limite = Math.max(
@@ -132,25 +93,7 @@ dylan.setCommand({
       .sort((a, b) => a.pontos - b.pontos)
       .slice(0, 50)
 
-    const paginas = atividade.paginar(inativos, 8)
-
-    for (let i = 0; i < paginas.length; i++) {
-      const itens = paginas[i]
-      const conteudo = itens
-        .map(item => blocoUsuario(ctx.mess, item))
-        .filter(Boolean)
-        .join('\n├╾═╼･ﾟ𖤐ﾟ･｡❄️｡･ﾟ𖤐ﾟ･╾═╼┤\n')
-
-      await ctx.reply(
-        ctx.mess.inativos(
-          conteudo,
-          limite,
-          i + 1,
-          paginas.length
-        ),
-        itens.map(v => v.j)
-      )
-    }
+    return enviar(inativos, conteudo => ctx.mess.inativos(conteudo, limite))
   }
 }
 )

@@ -1,3 +1,6 @@
+const atividade = require('../atividade')
+const { atividadeReal, desembrulhar } = require('../../sistemas/mensagem-real')
+
 module.exports = {
 prioridade: 20,
   nome: 'evento-atividades',
@@ -5,7 +8,7 @@ prioridade: 20,
   fase: 'pre',
 
   async evento(ctx) {
-    if (!ctx.isGroup || ctx.info?.key?.fromMe || !ctx.sender)
+    if (!ctx.isGroup || !atividadeReal(ctx) || !ctx.dataGp?.[0])
       return false
 
     if (
@@ -16,12 +19,15 @@ prioridade: 20,
       ctx.dataGp[0].atividades = {}
     }
 
-    const id = ctx.normalizar(ctx.sender)
+    const ids = atividade.idsUsuario(ctx)
+    const id = ids[0]
 
     if (!id)
       return false
 
-    const d = ctx.dataGp[0].atividades[id] || (ctx.dataGp[0].atividades[id] = {
+    const mapa = ctx.dataGp[0].atividades
+    const anterior = atividade.consultar(mapa, ids)
+    const d = mapa[id] || (mapa[id] = {
       total: 0,
       comandos: 0,
       figus: 0,
@@ -32,14 +38,12 @@ prioridade: 20,
       ultima: 0
     })
 
-    const mensagem =
-      ctx.mensagem?.documentWithCaptionMessage?.message ||
-      ctx.mensagem ||
-      {}
+    Object.assign(d, { total: anterior.total, comandos: anterior.comandos, figus: anterior.figurinhas, imagens: anterior.fotos, videos: anterior.videos, audios: anterior.audios, documentos: anterior.documentos, ultima: anterior.ultima })
+    const mensagem = desembrulhar(ctx.mensagem)
 
     d.total = Number(d.total || 0) + 1
 
-    if (ctx.isCmd)
+    if (ctx.isCmd && ctx.plugins?.resolver(ctx.command)?.mod?.executar)
       d.comandos = Number(d.comandos || 0) + 1
 
     if (mensagem.stickerMessage)
@@ -57,6 +61,8 @@ prioridade: 20,
     if (mensagem.documentMessage)
       d.documentos = Number(d.documentos || 0) + 1
 
+    if ('figurinhas' in d) d.figurinhas = d.figus
+    if ('fotos' in d) d.fotos = d.imagens
     d.ultima = Date.now()
 
     ctx.setGp(ctx.dataGp)

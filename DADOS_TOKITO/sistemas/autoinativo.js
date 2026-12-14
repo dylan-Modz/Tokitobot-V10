@@ -11,6 +11,7 @@
 const fs = require('fs')
 const path = require('path')
 const mess = require('../mensagens/mensagens.js')
+const atividadeHelper = require('../plugins/atividade')
 
 const INTERVALO = 30 * 60 * 1000
 const TEMPO_PADRAO = 3 * 24 * 60 * 60 * 1000
@@ -172,30 +173,30 @@ if (['admin', 'superadmin'].includes(membro?.admin)) continue
 if (donoProtegido(jid)) continue
 if ([socket.user?.id, socket.user?.lid].some(botJid => mesmo(jid, botJid))) continue
 
-const atividade = grupo.atividades[jid] && typeof grupo.atividades[jid] === 'object'
-? grupo.atividades[jid]
-: null
-
-if (!atividade || !Number(atividade.ultima)) {
-grupo.atividades[jid] = {
-...(atividade || {}),
-total: Number(atividade?.total || 0),
-comandos: Number(atividade?.comandos || 0),
-figus: Number(atividade?.figus || 0),
-imagens: Number(atividade?.imagens || 0),
-videos: Number(atividade?.videos || 0),
-audios: Number(atividade?.audios || 0),
-documentos: Number(atividade?.documentos || 0),
-ultima: Math.max(inicio, agora)
+const ids = atividadeHelper.aliases(membro)
+if (!ids.length) continue
+const ultimaReal = atividadeHelper.consultar(grupo.atividades, ids).ultima
+const observado = Math.max(0, ...ids.map(id => Number(grupo.atividades[id]?.observadoEm || 0)))
+if (!ultimaReal && !observado) {
+const atual = ler(arquivo)
+if (atual?.[0]?.funcoes?.autoinativo?.ativo === true) {
+atual[0].atividades ||= {}
+atual[0].atividades[jid] = { ...(atual[0].atividades[jid] || {}), observadoEm: agora }
+salvar(arquivo, atual)
 }
-mudou = true
 continue
 }
-
-const ultima = Number(atividade.ultima)
+const ultima = Math.max(inicio, ultimaReal, observado)
 const ausente = agora - ultima
-
 if (ausente < limite) continue
+
+// O arquivo pode ter sido atualizado enquanto aguardávamos a rede.
+const atual = ler(arquivo)
+const configAtual = atual?.[0]?.funcoes?.autoinativo
+if (configAtual?.ativo !== true || tempoSeguro(configAtual.tempoMs) !== limite || Number(configAtual.iniciadoEm || inicio) !== inicio) continue
+const ultimaAtual = atividadeHelper.consultar(atual[0].atividades || {}, ids).ultima
+const observadoAtual = Math.max(0, ...ids.map(id => Number(atual[0].atividades?.[id]?.observadoEm || 0)))
+if (Date.now() - Math.max(inicio, ultimaAtual, observadoAtual) < limite) continue
 
 let removido = false
 
@@ -213,8 +214,12 @@ removido = false
 
 if (!removido) continue
 
-delete grupo.atividades[jid]
-mudou = true
+// Releitura evita sobrescrever atividades ou saldos gravados durante a remoção.
+const depois = ler(arquivo)
+if (depois?.[0]?.atividades) {
+  for (const id of ids) delete depois[0].atividades[id]
+  salvar(arquivo, depois)
+}
 
 await socket.sendMessage(gid, {
 text: mess.autoInativoRemovido(
@@ -231,7 +236,15 @@ mentionedJid: [jid]
 await new Promise(resolve => setTimeout(resolve, 700))
 }
 
-if (mudou) salvar(arquivo, dados)
+if (mudou) {
+const atual = ler(arquivo)
+const f = atual?.[0]?.funcoes?.autoinativo
+if (f?.ativo === true) {
+if (!Number(f.iniciadoEm)) f.iniciadoEm = inicio
+f.tempoMs = tempoSeguro(f.tempoMs)
+salvar(arquivo, atual)
+}
+}
 }
 
 const processar = async () => {

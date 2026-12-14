@@ -9,6 +9,7 @@
  */
 
 const autoInativo = require('../../sistemas/autoinativo')
+const atividade = require('../atividade')
 const dylan = require('../../database/lib/comandos')
 
 const parseTempo = texto => {
@@ -59,29 +60,8 @@ membro?.lid ||
 membro
 )
 
-const iniciarContagem = ctx => {
-const agora = Date.now()
-
-for (const membro of ctx.groupMembers || []) {
-const jid = jidMembro(ctx, membro)
-if (!jid) continue
-
-const atual = ctx.dataGp[0].atividades[jid]
-ctx.dataGp[0].atividades[jid] = {
-...(atual && typeof atual === 'object' ? atual : {}),
-total: Number(atual?.total || 0),
-comandos: Number(atual?.comandos || 0),
-figus: Number(atual?.figus || 0),
-imagens: Number(atual?.imagens || 0),
-videos: Number(atual?.videos || 0),
-audios: Number(atual?.audios || 0),
-documentos: Number(atual?.documentos || 0),
-ultima: agora
-}
-}
-
-return agora
-}
+// O início da vigilância não é uma mensagem enviada pelo membro.
+const iniciarContagem = () => Date.now()
 
 const listaInativos = ctx => {
 const cfg = garantir(ctx)
@@ -99,7 +79,8 @@ if (!jid) continue
 const numero = String(jid).split('@')[0].split(':')[0].replace(/\D/g, '')
 if (!numero) continue
 
-const ultima = Number(atividades[jid]?.ultima || inicio || agora)
+const ids = atividade.aliases(membro)
+const ultima = Math.max(inicio, atividade.consultar(atividades, ids).ultima, ...ids.map(id => Number(atividades[id]?.observadoEm || 0)))
 itens.push({
 jid,
 numero,
@@ -112,12 +93,12 @@ return itens.sort((a, b) => b.ms - a.ms)
 
 dylan.setCommand({
 nome: 'autoinativo',
-comandos: ['autoinativo', 'inativos'],
+comandos: ['autoinativo', 'listainativos'],
 categoria: 'admin',
 
 info: {
 descricao: 'Remove automaticamente membros que ficam sem enviar mensagens no grupo.',
-uso: 'autoinativo 1 | autoinativo 0 | autoinativo 3d | inativos',
+uso: 'autoinativo 1 | autoinativo 0 | autoinativo 3d | listainativos',
 permissao: 'ADM'
 },
 
@@ -128,7 +109,7 @@ return ctx.reply(ctx.mess.sogrupo())
 if (!ctx.isGroupAdmins && !ctx.SoDono)
 return ctx.reply(ctx.mess.soadm())
 
-if (ctx.command === 'inativos') {
+if (ctx.command === 'listainativos') {
 const cfg = garantir(ctx)
 
 if (!cfg.ativo)

@@ -1,3 +1,5 @@
+const { midias } = require('../../sistemas/fila-automatica')
+
 /*
  * ============================================================
  *                     TOKITO BOT V10
@@ -63,7 +65,7 @@ isCmd: true,
 body: `${ctx.prefix}${cmd} ${url}`,
 origemAutoDl: true
 }
-await ctx.plugins.executar(cmd, child).catch(e => console.log('[AUTODL]', e?.message || e))
+midias(ctx, () => ctx.plugins.executar(cmd, child))
 return true
 }
 }

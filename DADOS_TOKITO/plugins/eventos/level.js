@@ -29,13 +29,14 @@
  */
 
 const r = require('../../sistemas/rpg/index')
+const { atividadeReal } = require('../../sistemas/mensagem-real')
 
 module.exports = {
 prioridade: 0,
 nome: 'evento-level',
 categoria: 'eventos',
 async evento(ctx) {
-if (!ctx.isGroup || ctx.info?.key?.fromMe || !ctx.body || ctx.mensagem?.reactionMessage || !r.temRpg(ctx))
+if (!ctx.isGroup || !atividadeReal(ctx) || !ctx.body || !r.temRpg(ctx))
 return false
 const u = r.user(ctx)
 const antes = u.patente

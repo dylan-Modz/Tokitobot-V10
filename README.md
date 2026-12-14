@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.75-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.76-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -34,6 +34,17 @@
 </p>
 
 </div>
+
+---
+
+## 🧊 NOVIDADES — V10.3.76
+
+- Bônus diário de 50 coins somente no despacho de comandos reais cadastrados; saldo salvo antes do envio assíncrono do card.
+- Filtragem de ruído, sincronização antiga e mensagens duplicadas; preservados eventos de segurança e reações.
+- Atividades, inativos e inatividade retornam uma única mensagem; total de mensagens e identificação PN/LID corrigidos.
+- Alias listainativos separado de inativos; autoinativo usa atividade real, carência e releitura dos dados.
+- Menos gravações repetidas; AutoDL, AutoSticker e AutoRText em fila limitada sem bloquear o despacho.
+- Stone WPP 1.1.2 mantida; atualização incremental com dados protegidos.
 
 ---
 

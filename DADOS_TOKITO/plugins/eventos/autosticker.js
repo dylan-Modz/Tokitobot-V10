@@ -29,6 +29,7 @@
  */
 
 const modulos = require('../../sistemas/modulos')
+const { midias } = require('../../sistemas/fila-automatica')
 
 module.exports = {
 prioridade: 70,
@@ -41,11 +42,13 @@ const m = {
 image: ctx.mensagem?.imageMessage || null,
 video: ctx.mensagem?.videoMessage || null
 }
+if (!m.image && !(m.video && Number(m.video.seconds || 0) < 11)) return false
 const db = modulos.takes()
 const meta = db[ctx.normalizar(ctx.sender)] || {
 packname: `🧊 ${ctx.NomeDoBot}`,
 author: ctx.pushname || 'Dylan Modz'
 }
+midias(ctx, async () => {
 try {
 if (m.image) {
 const b = await ctx.getFileBuffer(m.image, 'image')
@@ -63,6 +66,7 @@ return true
 catch (e) {
 console.log('[AUTOSTICKER]', e?.message || e)
 }
-return false
+})
+return true
 }
 }
