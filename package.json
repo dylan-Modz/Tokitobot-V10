@@ -7,7 +7,7 @@
     "start": "node tokito.js",
     "update": "node tokito.js up"
   },
-  "keywords": [],
+  "keywords": ["bot", "whatsapp", "web"],
   "author": "dylanModz",
   "license": "SEE LICENSE IN DADOS_TOKITO/LICENSE",
   "type": "commonjs",
