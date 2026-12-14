@@ -1,144 +1,63 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.76",
+  "version": "10.3.77",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-14T22:20:00.000Z",
+  "publishedAt": "2026-12-14T23:33:00.000Z",
   "changelog": [
-    "[Coins] Bônus diário de 50 coins somente no despacho de comandos reais cadastrados; saldo persistido antes do envio assíncrono do card.",
-    "[Eventos] Filtragem de ruído, sincronização antiga e mensagens duplicadas; eventos de segurança e reações preservados.",
-    "[Atividades] atividades, inativos e inatividade enviam uma resposta única; contagem de mensagens e identificação PN/LID revisadas.",
-    "[Admin] Alias listainativos separado de inativos; autoinativo utiliza atividade real, carência e releitura do banco.",
-    "[Desempenho] Menos gravações redundantes; AutoDL, AutoSticker e AutoRText em fila limitada.",
-    "[Atualização] Stone WPP 1.1.2 mantida; atualização incremental sem substituir dados pessoais."
+    "[Fotomenu] Salva JPEG, PNG e MP4 sem recodificar, cortar ou redimensionar; permite envio como documento.",
+    "[Menu] MIME correto, gravação atômica e cache renovado por conexão.",
+    "[Atualização] Stone WPP mantida; mídias personalizadas e sessões protegidas."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Correção",
-  "title": "Estabilidade de eventos, Coins e atividades",
-  "notice": "Tokito Bot V10.3.76 disponível! Correções no bônus diário, atividades e processamento de mensagens.",
+  "title": "Fotomenu — qualidade original da mídia",
+  "notice": "Tokito Bot V10.3.77 disponível! Fotomenu com preservação do arquivo recebido e suporte a documentos.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/connect.js",
-      "gitSha": "d56054def38f324fc6211585a0b1117e99d054eb",
-      "size": 58187,
-      "sha256": ""
-    },
-    {
       "path": "DADOS_TOKITO/mensagens/mensagens.js",
-      "gitSha": "d80d8c7d626d122db73e0f6ded22ee8a24c9c27f",
-      "size": 233674,
+      "gitSha": "d313dc4ef98d5f3cddce995c0ca434ee40c95836",
+      "size": 234094,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/mensagens/menus.js",
-      "gitSha": "1345517992e6a05f982300a85e924bf3a5608b4e",
-      "size": 82854,
+      "path": "DADOS_TOKITO/plugins/dono/fotomenu.js",
+      "gitSha": "a67a0816aa2a7c8088adb05bd70f153469d63184",
+      "size": 3006,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/plugins/admin/atividades.js",
-      "gitSha": "5980d8298ec31075ecdb36a882932e7df5957e57",
-      "size": 3672,
+      "path": "DADOS_TOKITO/sistemas/midia-citada.js",
+      "gitSha": "785929798932640b90a6055fb3278e52b55394ad",
+      "size": 7985,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/plugins/admin/autoinativo.js",
-      "gitSha": "f33d485968f7cca6ab50fe126dee9ac25c0401f4",
-      "size": 4641,
+      "path": "DADOS_TOKITO/sistemas/midia-menu-original.js",
+      "gitSha": "f391b39921f09facdeb72dc90feec614be3ff9d1",
+      "size": 1583,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/plugins/atividade.js",
-      "gitSha": "1cde0f33a8949c0efde3b66ff55998e850d05fce",
-      "size": 3097,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/atividades.js",
-      "gitSha": "48a7f9516ec6001fe396ecb8a5ecc291a2b486c6",
-      "size": 1916,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/autodl.js",
-      "gitSha": "b9f8eb7f2c0a4e0af9a89880b049719bee009d46",
-      "size": 2110,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/autortext.js",
-      "gitSha": "7c038d5c44b48f7785240697d69de9655c9eb673",
-      "size": 2247,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/autosticker.js",
-      "gitSha": "6c75b57d26ce2413eb319c360cc76d2a75116a01",
-      "size": 2256,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/coins.js",
-      "gitSha": "45a62a7165e3ffc9281cf4a34adc403dcca82181",
-      "size": 2978,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/eventos/level.js",
-      "gitSha": "711cceff4dddd026b25063ca42368849cdab0845",
-      "size": 1666,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/index.js",
-      "gitSha": "f90e181ac79a0b2902ea485334f3d71cbf3242fe",
-      "size": 7755,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/plugins/info/me.js",
-      "gitSha": "29359fb6a70a39c8afc5c4f7d0880b972eaa44f5",
-      "size": 1077,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/autoinativo.js",
-      "gitSha": "33b7937f3ced613245aca06ba0e4b4fc432187af",
-      "size": 7678,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/fila-automatica.js",
-      "gitSha": "39ff8e59e7fcfabb34b27fcf22f2c8ab20352251",
-      "size": 1241,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/mensagem-real.js",
-      "gitSha": "37145f51b6bbb3686073159f5632b12a61a0968c",
-      "size": 3091,
+      "path": "DADOS_TOKITO/sistemas/modulos.js",
+      "gitSha": "66e08171e5733f9bbffcf0c269e114319314cd75",
+      "size": 12730,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "fa85b6d0ed4640f113484706e5edbd2df6eb898d",
-      "size": 11422,
+      "gitSha": "a5a5d4e5397f388e37d1798f5615a38d0ffe4bcb",
+      "size": 11783,
       "sha256": ""
     },
     {
       "path": "package.json",
-      "gitSha": "750e3ad7ad05e8d3500d06035f8594915239651b",
+      "gitSha": "afa94475ee589a1a7c521b3d013f4f2e7c6bc127",
       "size": 1102,
-      "sha256": ""
-    },
-    {
-      "path": "tokito.js",
-      "gitSha": "ad0ad84e532039ff49a05473ee6357204d4d6796",
-      "size": 55379,
       "sha256": ""
     }
   ],
@@ -5364,18 +5283,79 @@
       "required": false,
       "publishedAt": "2026-12-14T22:20:00.000Z",
       "publicVersion": "10.3.76"
+    },
+    {
+      "version": "10.3.77",
+      "fromVersion": "10.3.76",
+      "channel": "stable",
+      "type": "Correção",
+      "title": "Fotomenu — qualidade original da mídia",
+      "notice": "Tokito Bot V10.3.77 disponível! Fotomenu com preservação do arquivo recebido e suporte a documentos.",
+      "changelog": [
+        "[Fotomenu] Salva JPEG, PNG e MP4 sem recodificar, cortar ou redimensionar; permite envio como documento.",
+        "[Menu] MIME correto, gravação atômica e cache renovado por conexão.",
+        "[Atualização] Stone WPP mantida; mídias personalizadas e sessões protegidas."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "d313dc4ef98d5f3cddce995c0ca434ee40c95836",
+          "size": 234094,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/dono/fotomenu.js",
+          "gitSha": "a67a0816aa2a7c8088adb05bd70f153469d63184",
+          "size": 3006,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/midia-citada.js",
+          "gitSha": "785929798932640b90a6055fb3278e52b55394ad",
+          "size": 7985,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/midia-menu-original.js",
+          "gitSha": "f391b39921f09facdeb72dc90feec614be3ff9d1",
+          "size": 1583,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/modulos.js",
+          "gitSha": "66e08171e5733f9bbffcf0c269e114319314cd75",
+          "size": 12730,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "a5a5d4e5397f388e37d1798f5615a38d0ffe4bcb",
+          "size": 11783,
+          "sha256": ""
+        },
+        {
+          "path": "package.json",
+          "gitSha": "afa94475ee589a1a7c521b3d013f4f2e7c6bc127",
+          "size": 1102,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-14T23:33:00.000Z",
+      "publicVersion": "10.3.77"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.75",
+  "fromVersion": "10.3.76",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.76",
+  "publicVersion": "10.3.77",
   "repair": false,
   "repairId": ""
 }

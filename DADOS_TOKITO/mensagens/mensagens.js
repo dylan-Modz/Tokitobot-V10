@@ -478,13 +478,17 @@ return `- 💁‍♂️ \`𝙼𝙴𝚄 𝙿𝚁𝙴𝙵𝙸𝚇𝙾\`
 exports.menuMediaSaved = tipo => {
 return `- ${tipo === 'video' ? '🎥' : '🖼️'} \`𝙼𝙸́𝙳𝙸𝙰 𝙳𝙾 𝙼𝙴𝙽𝚄\`
 
-> 🧊 ׄ ( ${tipo === 'video' ? '𝚅𝙸́𝙳𝙴𝙾' : '𝙸𝙼𝙰𝙶𝙴𝙼'} — ᴀ ɴᴏᴠᴀ ᴍɪ́ᴅɪᴀ ᴅᴏ ᴍᴇɴᴜ ғᴏɪ sᴀʟᴠᴀ ʟᴏᴄᴀʟᴍᴇɴᴛᴇ ᴄᴏᴍ sᴜᴄᴇssᴏ. 🙇‍♂️ )`
+> 🧊 ׄ ( ${tipo === 'video' ? '𝚅𝙸́𝙳𝙴𝙾' : '𝙸𝙼𝙰𝙶𝙴𝙼'} — ᴀ ɴᴏᴠᴀ ᴍɪ́ᴅɪᴀ ᴅᴏ ᴍᴇɴᴜ ғᴏɪ sᴀʟᴠᴀ ʟᴏᴄᴀʟᴍᴇɴᴛᴇ ᴄᴏᴍ sᴜᴄᴇssᴏ. 🙇‍♂️ )\n> 🧊 ׄ ( Arquivo recebido preservado sem conversão. )`
+}
+
+exports.menuMediaFailed = formato => {
+return `- ❌ \`𝙼𝙸́𝙳𝙸𝙰 𝙳𝙾 𝙼𝙴𝙽𝚄\`\n\n> 🧊 ׄ ( ${formato ? 'Envie uma imagem JPEG/PNG ou vídeo MP4 compatível.' : 'Não consegui salvar a mídia. Tente novamente.'} )`
 }
 
 exports.menuMediaRequired = () => {
 return `- 🖼️ \`𝙼𝙸́𝙳𝙸𝙰 𝙽𝙴𝙲𝙴𝚂𝚂𝙰́𝚁𝙸𝙰\`
 
-> 🖼️ ׄ ( ᴍᴀʀǫᴜᴇ ᴜᴍᴀ ɪᴍᴀɢᴇᴍ ᴏᴜ ᴜᴍ ᴠɪ́ᴅᴇᴏ ᴘᴀʀᴀ ᴅᴇғɪɴɪʀ ᴄᴏᴍᴏ ᴀ ɴᴏᴠᴀ ᴍɪ́ᴅɪᴀ ᴅᴏ ᴍᴇɴᴜ. 🙇‍♂️ )`
+> 🖼️ ׄ ( ᴍᴀʀǫᴜᴇ ᴜᴍᴀ ɪᴍᴀɢᴇᴍ ᴏᴜ ᴜᴍ ᴠɪ́ᴅᴇᴏ ᴘᴀʀᴀ ᴅᴇғɪɴɪʀ ᴄᴏᴍᴏ ᴀ ɴᴏᴠᴀ ᴍɪ́ᴅɪᴀ ᴅᴏ ᴍᴇɴᴜ. 🙇‍♂️ )\n> 🧊 ׄ ( Para preservar a qualidade original, envie JPEG, PNG ou MP4 como documento e marque com o comando. )`
 }
 
 exports.verifiedEnabled = () => {
