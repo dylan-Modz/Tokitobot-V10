@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.77-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.78-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -37,10 +37,9 @@
 
 ---
 
-## 🧊 NOVIDADES — V10.3.77
+## 🧊 NOVIDADES — V10.3.78
 
-- `/fotomenu` e `/fundomenu` preservam a mídia recebida, sem conversão ou corte. Aceitam JPEG, PNG e MP4 também como documento para evitar compressão prévia do WhatsApp.
-- Gravação segura, cache invalidado ao trocar mídia e envio com MIME correto. A reprodução e a prévia continuam sujeitas ao cliente WhatsApp.
+- Restaurado o comportamento do fotomenu anterior à versão 10.3.77, mantendo as correções de Coins, atividades e processamento da versão 10.3.76.
 
 ---
 

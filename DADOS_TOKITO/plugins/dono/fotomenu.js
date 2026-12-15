@@ -30,8 +30,6 @@
 
 const dylan = require('../../database/lib/comandos')
 const midiaCitada = require('../../sistemas/midia-citada')
-const original = require('../../sistemas/midia-menu-original')
-const modulos = require('../../sistemas/modulos')
 
 dylan.setCommand({
 nome: "fotomenu",
@@ -47,30 +45,32 @@ with (ctx) {
 {
 if (!SoDono)
 return reply(mess.onlyOwner())
-const { fontes, referencia, original: recebida } = midiaCitada.preparar(ctx)
-// Prioriza o original armazenado, quando disponível.
-const ordem = [recebida?.message, ...fontes].filter(Boolean)
-const docs = midiaCitada.candidatos(ordem, 'document')
-const documentos = docs.filter(m => /^(video\/mp4|image\/(png|jpeg))$/i.test(String(m.mimetype || '')))
-const videos = midiaCitada.candidatos(ordem, 'video')
-const imagens = midiaCitada.candidatos(ordem, 'image')
-const doc = documentos[0]
-const tipo = doc ? 'document' : videos.length ? 'video' : imagens.length ? 'image' : ''
-if (!tipo) return reply(mess.menuMediaRequired())
-const esperado = tipo === 'document' ? (String(doc.mimetype).toLowerCase().startsWith('video/') ? 'video' : 'image') : tipo
-const lista = tipo === 'document' ? documentos.filter(m => String(m.mimetype).toLowerCase().startsWith(esperado + '/')) : tipo === 'video' ? videos : imagens
-await reagir(from, '⏳').catch(() => {})
-try {
-  const buffer = await midiaCitada.baixar(ctx, tipo, lista, referencia)
-  const dir = path.join(__dirname, 'DADOS_TOKITO', 'INFO_DADOS', 'LOGOS')
-  const info = original.salvar(dir, buffer, esperado)
-  modulos.limparMidiaMenu()
-  await reagir(from, '✅').catch(() => {})
-  return reply(mess.menuMediaSaved(info.tipo))
-} catch (err) {
-  await reagir(from, '❌').catch(() => {})
-  return reply(mess.menuMediaFailed(err?.code === 'MENU_FORMATO'))
+const { fontes, referencia } = midiaCitada.preparar(ctx)
+const videos = midiaCitada.candidatos(fontes, 'video')
+const imagens = midiaCitada.candidatos(fontes, 'image')
+const video = videos[0]
+const imagem = imagens[0]
+const videoPath = path.join(__dirname, 'DADOS_TOKITO', 'INFO_DADOS', 'LOGOS', 'fotomenu.mp4')
+const imagemPath = path.join(__dirname, 'DADOS_TOKITO', 'INFO_DADOS', 'LOGOS', 'fotomenu.png')
+if (video) {
+await reagir(from, '⏳')
+const buffer = await midiaCitada.baixar(ctx, 'video', videos, referencia)
+if (fs.existsSync(imagemPath))
+fs.unlinkSync(imagemPath)
+fs.writeFileSync(videoPath, buffer)
+await reagir(from, '✅')
+return reply(mess.menuMediaSaved('video'))
 }
+if (imagem) {
+await reagir(from, '⏳')
+const buffer = await midiaCitada.baixar(ctx, 'image', imagens, referencia)
+if (fs.existsSync(videoPath))
+fs.unlinkSync(videoPath)
+fs.writeFileSync(imagemPath, buffer)
+await reagir(from, '✅')
+return reply(mess.menuMediaSaved('image'))
+}
+await reply(mess.menuMediaRequired())
 }
 }
 }

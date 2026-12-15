@@ -365,41 +365,67 @@ crypto
 .digest('hex')
 .slice(0, 16)
 
-// Uma mídia preparada pertence ao socket que realizou o upload.
-let cacheMidiaMenu = new WeakMap()
+const cacheMidiaMenu = (global.__TOKITO_MENU_MEDIA_CACHE__ ||= {
+chave: '',
+media: null,
+promise: null
+})
+
 const midiaMenu = async tokito => {
 if (!tokito?.waUploadToServer) return null
 const { prepareWAMessageMedia } = require('@stone-wpp/ofc')
-const { formato } = require('./midia-menu-original')
 const raiz = path.join(__dirname, '..')
 const video = path.join(raiz, 'INFO_DADOS', 'LOGOS', 'fotomenu.mp4')
 const imagem = path.join(raiz, 'INFO_DADOS', 'LOGOS', 'fotomenu.png')
 const arquivo = fs.existsSync(video) ? video : fs.existsSync(imagem) ? imagem : ''
 if (!arquivo) return null
 let stat
-try { stat = fs.statSync(arquivo) } catch { return null }
-const chave = [arquivo, stat.mtimeMs, stat.ctimeMs, stat.ino, stat.size].join(':')
-const anterior = cacheMidiaMenu.get(tokito)
-if (anterior?.chave === chave) return anterior.promise
-const item = { chave, promise: null }
-const tabela = cacheMidiaMenu
-item.promise = (async () => {
-  const buffer = await fs.promises.readFile(arquivo)
-  const info = formato(buffer)
-  // O arquivo completo é enviado à Stone, sem redimensionar, cortar ou recodificar.
-  const payload = arquivo === video
-    ? { video: buffer, mimetype: info?.mimetype || 'video/mp4', gifPlayback: true }
-    : { image: buffer, mimetype: info?.mimetype || 'image/png' }
-  return prepareWAMessageMedia(payload, { upload: tokito.waUploadToServer })
+try {
+stat = fs.statSync(arquivo)
+} catch {
+return null
+}
+const chave = `${arquivo}:${Number(stat.mtimeMs || 0)}:${Number(stat.size || 0)}`
+if (cacheMidiaMenu.chave === chave && cacheMidiaMenu.media) return cacheMidiaMenu.media
+if (cacheMidiaMenu.chave === chave && cacheMidiaMenu.promise) return cacheMidiaMenu.promise
+cacheMidiaMenu.chave = chave
+cacheMidiaMenu.promise = (async () => {
+const buffer = await fs.promises.readFile(arquivo)
+const media =
+arquivo === video
+? await prepareWAMessageMedia(
+  {
+  video: buffer,
+  gifPlayback: true
+  },
+  {
+  upload: tokito.waUploadToServer
+  }
+  )
+: await prepareWAMessageMedia(
+  {
+  image: buffer
+  },
+  {
+  upload: tokito.waUploadToServer
+  }
+  )
+cacheMidiaMenu.media = media
+cacheMidiaMenu.promise = null
+return media
 })().catch(error => {
-  if (tabela.get(tokito) === item) tabela.delete(tokito)
-  throw error
+cacheMidiaMenu.media = null
+cacheMidiaMenu.promise = null
+throw error
 })
-tabela.set(tokito, item)
-return item.promise
+return cacheMidiaMenu.promise
 }
 
-const limparMidiaMenu = () => { cacheMidiaMenu = new WeakMap() }
+const limparMidiaMenu = () => {
+cacheMidiaMenu.chave = ''
+cacheMidiaMenu.media = null
+cacheMidiaMenu.promise = null
+}
 
 const garantirFuncoes = ctx => {
 if (!ctx.dataGp?.[0]) return {}
