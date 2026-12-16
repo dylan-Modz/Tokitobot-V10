@@ -1,59 +1,106 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.78",
+  "version": "10.3.79",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-15T00:10:07.357Z",
+  "publishedAt": "2026-12-16T18:36:44.197Z",
   "changelog": [
-    "Restaurado o código do fotomenu da versão 10.3.76.",
-    "Correções de Coins, atividades e processamento preservadas.",
-    "Sem alterações nas sessões, mídias personalizadas ou Stone WPP."
+    "[Anti-Status] Detecção separada de menções ao grupo em status, incluindo o evento explícito de protocolo STATUS_MENTION_MESSAGE, sem punir publicações ou respostas citadas.",
+    "[Anti-Status GP] Novo comando antistatusgp 1/0 para groupStatusMessage e groupStatusMessageV2, disponível no menu e painel de ativações.",
+    "[Advertências] Contador compartilhado de três infrações, deduplicação e remoção automática com confirmação individual de sucesso da Stone WPP; aviso realista em caso de falha.",
+    "[Atualização] Stone WPP 1.1.2 mantida; atualização incremental. Detecção e remoção testadas com eventos simulados; confirmação em grupo real ainda necessária."
   ],
-  "delete": [
-    "DADOS_TOKITO/sistemas/midia-menu-original.js"
-  ],
+  "delete": [],
   "archiveSha256": "",
-  "type": "Correção",
-  "title": "Restauração do Fotomenu",
-  "notice": "Tokito Bot V10.3.78 disponível! Restaurado o fotomenu anterior, mantendo as correções de estabilidade.",
+  "type": "Atualização",
+  "title": "Anti-Status GP e correções de advertências",
+  "notice": "Tokito Bot V10.3.79 disponível! Novo Anti-Status GP, detecção de menções e confirmação de remoção automática.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/plugins/dono/fotomenu.js",
-      "gitSha": "0819700bba9a90fd155b432d6f09040bc530f407",
-      "size": 2490,
-      "sha256": ""
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/modulos.js",
-      "gitSha": "d98a35ce1d52c55991b8792805545e097392a6ca",
-      "size": 12718,
-      "sha256": ""
-    },
-    {
       "path": "DADOS_TOKITO/mensagens/mensagens.js",
-      "gitSha": "d80d8c7d626d122db73e0f6ded22ee8a24c9c27f",
-      "size": 233674,
+      "gitSha": "4bdf7c9485e5694742c83da290f3d8e4c577a9b3",
+      "size": 233979,
       "sha256": ""
     },
     {
-      "path": "DADOS_TOKITO/sistemas/midia-citada.js",
-      "gitSha": "a3716ed0de3f807119e477b275bcb7ae6e89ff73",
-      "size": 7863,
+      "path": "DADOS_TOKITO/mensagens/menus.js",
+      "gitSha": "b842329a438ac41c40606243f386b0a9cb00faa3",
+      "size": 82907,
       "sha256": ""
     },
     {
-      "path": "package.json",
-      "gitSha": "33fe53c2daa1715ab48e735bc59509e9da60f668",
-      "size": 1102,
+      "path": "DADOS_TOKITO/plugins/admin/antistatusgp.js",
+      "gitSha": "fd2797d7a6d98eab9e02b18f12f51280f735c398",
+      "size": 1652,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/ativar.js",
+      "gitSha": "7fc86849e85843c816bbb21789cefb974e93cd7f",
+      "size": 11112,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/filtros/antistatus.js",
+      "gitSha": "e3fb1d6891c4307cc4ae48101a448cbce2417cbb",
+      "size": 2113,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/filtros/antistatusgp.js",
+      "gitSha": "7da7156823b5ad4ed067dd33dc19b1dff4786866",
+      "size": 2117,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/funcoes.js",
+      "gitSha": "a6004160a1c55d99d5ffcb14eec3002ddd150ed5",
+      "size": 6305,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/grupos.js",
+      "gitSha": "119dbdf8089d972efbbd7e846fea78c2cd078647",
+      "size": 5217,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/mensagem-real.js",
+      "gitSha": "9faff4eabbf776aa74aad1cc7eafad22ca63e08d",
+      "size": 3168,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/punir.js",
+      "gitSha": "a033972783912e8019979dcc7d46f9ffc1240304",
+      "size": 1924,
+      "sha256": ""
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/status.js",
+      "gitSha": "8046340b3e8437d702a10b07fa5c8f9002cc368c",
+      "size": 2239,
       "sha256": ""
     },
     {
       "path": "README.md",
-      "gitSha": "4d4dbecc6198693dd81c06404b55870b24602e25",
-      "size": 11611,
+      "gitSha": "a2cfea8a22d6580ebe786963684b4de1ae00e718",
+      "size": 12359,
+      "sha256": ""
+    },
+    {
+      "path": "package.json",
+      "gitSha": "241af075d5e74d5502b33d9364e419269df9d4aa",
+      "size": 1102,
+      "sha256": ""
+    },
+    {
+      "path": "tokito.js",
+      "gitSha": "43e079f48948748095485235405611507cbd71ad",
+      "size": 55402,
       "sha256": ""
     }
   ],
@@ -5397,18 +5444,122 @@
       "required": false,
       "publishedAt": "2026-12-15T00:10:07.357Z",
       "publicVersion": "10.3.78"
+    },
+    {
+      "version": "10.3.79",
+      "fromVersion": "10.3.78",
+      "channel": "stable",
+      "type": "Atualização",
+      "title": "Anti-Status GP e correções de advertências",
+      "notice": "Tokito Bot V10.3.79 disponível! Novo Anti-Status GP, detecção de menções e confirmação de remoção automática.",
+      "changelog": [
+        "[Anti-Status] Detecção separada de menções ao grupo em status, incluindo o evento explícito de protocolo STATUS_MENTION_MESSAGE, sem punir publicações ou respostas citadas.",
+        "[Anti-Status GP] Novo comando antistatusgp 1/0 para groupStatusMessage e groupStatusMessageV2, disponível no menu e painel de ativações.",
+        "[Advertências] Contador compartilhado de três infrações, deduplicação e remoção automática com confirmação individual de sucesso da Stone WPP; aviso realista em caso de falha.",
+        "[Atualização] Stone WPP 1.1.2 mantida; atualização incremental. Detecção e remoção testadas com eventos simulados; confirmação em grupo real ainda necessária."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "gitSha": "4bdf7c9485e5694742c83da290f3d8e4c577a9b3",
+          "size": 233979,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "gitSha": "b842329a438ac41c40606243f386b0a9cb00faa3",
+          "size": 82907,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/antistatusgp.js",
+          "gitSha": "fd2797d7a6d98eab9e02b18f12f51280f735c398",
+          "size": 1652,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/ativar.js",
+          "gitSha": "7fc86849e85843c816bbb21789cefb974e93cd7f",
+          "size": 11112,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/filtros/antistatus.js",
+          "gitSha": "e3fb1d6891c4307cc4ae48101a448cbce2417cbb",
+          "size": 2113,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/filtros/antistatusgp.js",
+          "gitSha": "7da7156823b5ad4ed067dd33dc19b1dff4786866",
+          "size": 2117,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/funcoes.js",
+          "gitSha": "a6004160a1c55d99d5ffcb14eec3002ddd150ed5",
+          "size": 6305,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/grupos.js",
+          "gitSha": "119dbdf8089d972efbbd7e846fea78c2cd078647",
+          "size": 5217,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/mensagem-real.js",
+          "gitSha": "9faff4eabbf776aa74aad1cc7eafad22ca63e08d",
+          "size": 3168,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/punir.js",
+          "gitSha": "a033972783912e8019979dcc7d46f9ffc1240304",
+          "size": 1924,
+          "sha256": ""
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/status.js",
+          "gitSha": "8046340b3e8437d702a10b07fa5c8f9002cc368c",
+          "size": 2239,
+          "sha256": ""
+        },
+        {
+          "path": "README.md",
+          "gitSha": "a2cfea8a22d6580ebe786963684b4de1ae00e718",
+          "size": 12359,
+          "sha256": ""
+        },
+        {
+          "path": "package.json",
+          "gitSha": "241af075d5e74d5502b33d9364e419269df9d4aa",
+          "size": 1102,
+          "sha256": ""
+        },
+        {
+          "path": "tokito.js",
+          "gitSha": "43e079f48948748095485235405611507cbd71ad",
+          "size": 55402,
+          "sha256": ""
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-16T18:36:44.197Z",
+      "publicVersion": "10.3.79"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.77",
+  "fromVersion": "10.3.78",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.78",
+  "publicVersion": "10.3.79",
   "repair": false,
   "repairId": ""
 }

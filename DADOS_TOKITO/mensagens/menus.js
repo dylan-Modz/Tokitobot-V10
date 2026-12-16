@@ -351,6 +351,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antiaudio 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antispam 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antistatus 1/0
+┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antistatusgp 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antimarcacao 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}anticanal 1/0
 ┃ ┗☆∻∹⋰ ★∻∹⋰ ☆∻∹⋰ ★∻∹⋰┛

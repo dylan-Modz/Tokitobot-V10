@@ -48,6 +48,7 @@ const antispam = require('./filtros/antispam.js')
 const antiflood = require('./filtros/antiflood.js')
 const antifloodsticker = require('../plugins/admin/floodsticker.js')
 const antistatus = require('./filtros/antistatus.js')
+const antistatusgp = require('./filtros/antistatusgp.js')
 const antimarcacao = require('./filtros/antimarcacao.js')
 const anticanal = require('./filtros/anticanal.js')
 const jogos = require('../plugins/jogos/sistema.js')
@@ -102,13 +103,9 @@ jid: ctx.sender,
 motivo,
 autor: 'proteção automática'
 })
-let removido = false
-if (r.remove && ctx.isBotGroupAdmins) {
-try {
-await ctx.tokito.groupParticipantsUpdate(ctx.from, [ctx.sender], 'remove')
-removido = true
-} catch {}
-}
+const removido = r.remove && ctx.isBotGroupAdmins
+? await base.removerConfirmado(ctx.tokito, ctx.from, ctx.sender, ctx.info)
+: false
 await ctx.tokito
 .sendMessage(
 ctx.from,
@@ -125,6 +122,8 @@ mentionedJid: [ctx.sender]
 }
 return true
 }
+if (await rodar(antistatus, 'Menção do grupo em status bloqueada')) return true
+if (await rodar(antistatusgp, 'Publicação de status no grupo bloqueada')) return true
 if (await viewOncex9.verificar(ctx)) return true
 if (!config?.viewOncex9 && await rodar(antivisu, 'Envio de mídia de visualização única')) return true
 if (await rodar(antisticker, 'Envio de figurinha bloqueada')) return true
@@ -133,7 +132,6 @@ if (await rodar(antipay, 'Envio de mensagem de pagamento bloqueada')) return tru
 if (await parceria.verificar(ctx)) return true
 if (await rodar(antilink, 'Envio de link bloqueado')) return true
 if (await rodar(antibot, 'Detecção pelo sistema anti-bot')) return true
-if (await rodar(antistatus, 'Menção/divulgação por status bloqueada')) return true
 if (await rodar(antimarcacao, 'Marcação excessiva de membros')) return true
 if (await rodar(anticanal, 'Envio/divulgação de canal do WhatsApp')) return true
 if (await rodar(anticontato, 'Envio de contato bloqueado')) return true
@@ -169,6 +167,7 @@ antiaudio,
 antispam,
 antifloodsticker,
 antistatus,
+antistatusgp,
 antimarcacao,
 anticanal,
 jogos

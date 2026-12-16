@@ -552,6 +552,7 @@ const data_IDGP = isGroup
   antiaudio: false,
   antispam: false,
   antistatus: false,
+  antistatusgp: false,
   antimarcacao: false,
   antifake: false,
   antirroubo: false,

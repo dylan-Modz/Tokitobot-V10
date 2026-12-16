@@ -28,7 +28,7 @@
  * ============================================================
  */
 
-const base = require('../grupos.js')
+const { classificar } = require('../status.js')
 const toggle = require('../toggle.js')
 const punir = require('../punir.js')
 
@@ -37,15 +37,14 @@ const configurar = ctx => toggle({
 campo: 'antistatus',
 emoji: '📢',
 titulo: '𝙰𝙽𝚃𝙸-𝚂𝚃𝙰𝚃𝚄𝚂',
-descricao: 'ʀᴇᴍᴏᴠᴇ ǫᴜᴇᴍ ᴍᴇɴᴄɪᴏɴᴀʀ ᴏ ɢʀᴜᴘᴏ ᴇᴍ ᴜᴍ sᴛᴀᴛᴜs.'
+descricao: 'ᴀᴘʟɪᴄᴀ ᴀᴅᴠᴇʀᴛᴇ̂ɴᴄɪᴀ ᴘᴏʀ ᴍᴇɴᴄ̧ᴀ̃ᴏ ᴅᴏ ɢʀᴜᴘᴏ ᴇᴍ sᴛᴀᴛᴜs.'
 })
 
 const verificar = async (ctx) => {
-const { mensagem, isGroup, isGroupAdmins, isBotGroupAdmins, config } = ctx
-const msg = base.desenrolar(mensagem)
-if (!isGroup || !config?.antistatus || isGroupAdmins || !isBotGroupAdmins)
+const { mensagem, original, info, sender, isGroup, isGroupAdmins, isBotGroupAdmins, dono, config } = ctx
+if (!isGroup || !config?.antistatus || isGroupAdmins || dono || info?.key?.fromMe || !isBotGroupAdmins || !/^\d+@(s\.whatsapp\.net|lid)$/.test(String(sender || '')))
 return false
-if (!msg?.groupStatusMentionMessage)
+if (classificar(info?.message || original || mensagem) !== 'mencao')
 return false
 return punir(ctx, {
 emoji: '📢',

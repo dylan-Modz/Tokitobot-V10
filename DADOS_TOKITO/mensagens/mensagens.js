@@ -2097,6 +2097,7 @@ funcoes?.antidocumento,
 funcoes?.antiaudio,
 funcoes?.antispam,
 funcoes?.antistatus,
+funcoes?.antistatusgp,
 funcoes?.antimarcacao,
 funcoes?.antifake,
 funcoes?.antiddd?.ativo,
@@ -2133,6 +2134,7 @@ return `- ⚙️ \`𝚂𝚃𝙰𝚃𝚄𝚂 𝙳𝙰𝚂 𝙵𝚄𝙽𝙲̧𝙾�
 > ⚙️ ׄ ( ᴀɴᴛɪʙᴏᴛ: ${status(funcoes?.antibot)} )
 > ⚙️ ׄ ( ᴀɴᴛɪsᴘᴀᴍ: ${status(funcoes?.antispam)} )
 > ⚙️ ׄ ( ᴀɴᴛɪsᴛᴀᴛᴜs: ${status(funcoes?.antistatus)} )
+> ⚙️ ׄ ( ᴀɴᴛɪsᴛᴀᴛᴜs ɢᴘ: ${status(funcoes?.antistatusgp)} )
 > ⚙️ ׄ ( ᴀɴᴛɪᴍᴀʀᴄᴀᴄ̧ᴀ̃ᴏ: ${status(funcoes?.antimarcacao)} )
 > ⚙️ ׄ ( ᴀɴᴛɪ-ғᴀᴋᴇ: ${status(funcoes?.antifake)} )
 > ⚙️ ׄ ( ᴀɴᴛɪ-ᴅᴅᴅ: ${status(funcoes?.antiddd?.ativo)} )
@@ -3219,13 +3221,13 @@ return `- 🏠 \`𝙰𝙻𝚄𝙶𝚄𝙴𝙻 𝙴𝚇𝙿𝙸𝚁𝙰𝙳𝙾\`
 > 🏠 ׄ ( ᴇsᴛᴇ ɢʀᴜᴘᴏ ɴᴀ̃ᴏ ᴘᴏssᴜɪ ᴀʟᴜɢᴜᴇʟ ᴀᴛɪᴠᴏ. ᴘᴀʀᴀ ᴄᴏᴍᴘʀᴀʀ ᴜsᴇ ${prefix}alugarbot ɴᴏ ᴘʀɪᴠᴀᴅᴏ ᴅᴏ ʙᴏᴛ. )`
 }
 
-exports.protecaoAdv = (emoji, titulo, jid, qtd, motivo, removido = false) => {
+exports.protecaoAdv = (emoji, titulo, jid, qtd, motivo, removido = false, apagado = false) => {
 return `- ${emoji} \`${titulo}\`
 
 > 👤 ׄ ( ᴜsᴜᴀ́ʀɪᴏ: @${String(jid).split('@')[0]} )
 > ⚠️ ׄ ( ᴀᴅᴠ: ${qtd}/3 )
 > 📝 ׄ ( ᴍᴏᴛɪᴠᴏ: ${motivo} )
-> 🚫 ׄ ( sᴛᴀᴛᴜs: ${removido ? 'removido ao atingir 3 advertências' : 'mensagem apagada e advertência registrada'} )`
+> 🚫 ׄ ( sᴛᴀᴛᴜs: ${removido ? 'removido ao atingir 3 advertências' : qtd >= 3 ? 'limite atingido; remoção não confirmada' : apagado ? 'advertência registrada; exclusão solicitada' : 'advertência registrada; exclusão não confirmada'} )`
 }
 
 exports.advAutomaticaDetalhe = (jid, qtd, motivo, removido = false) => {
@@ -3234,7 +3236,7 @@ return `- ⚠️ \`𝙰𝙳𝚅 𝙰𝚄𝚃𝙾𝙼𝙰́𝚃𝙸𝙲𝙰\`
 > 👤 ׄ ( ᴜsᴜᴀ́ʀɪᴏ: @${String(jid).split('@')[0]} )
 > 📊 ׄ ( ᴀᴅᴠ: ${qtd}/3 )
 > 📝 ׄ ( ᴍᴏᴛɪᴠᴏ: ${motivo} )
-> 🚫 ׄ ( sᴛᴀᴛᴜs: ${removido ? 'removido ao atingir o limite' : 'advertência automática registrada'} )`
+> 🚫 ׄ ( sᴛᴀᴛᴜs: ${removido ? 'removido ao atingir o limite' : qtd >= 3 ? 'limite atingido; remoção não confirmada' : 'advertência automática registrada'} )`
 }
 exports.coinsSaldo = (jid, saldo) => {
 return `- 🪙 \`𝙽-𝙲𝙾𝙸𝙽𝚂\`

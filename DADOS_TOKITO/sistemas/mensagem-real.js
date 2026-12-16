@@ -1,4 +1,5 @@
 'use strict'
+const { classificar } = require('./status.js')
 const TIPOS = new Set(['conversation','extendedTextMessage','imageMessage','videoMessage','audioMessage','stickerMessage','documentMessage','contactMessage','contactsArrayMessage','locationMessage','liveLocationMessage','pollCreationMessage','pollCreationMessageV2','pollCreationMessageV3','buttonsResponseMessage','listResponseMessage','templateButtonReplyMessage','interactiveResponseMessage','interactiveMessage','buttonsMessage','listMessage','templateMessage','groupStatusMessage','groupStatusMessageV2','ptvMessage','eventMessage','productMessage','requestPaymentMessage','sendPaymentMessage','paymentInviteMessage'])
 const ENVELOPES = ['ephemeralMessage','viewOnceMessage','viewOnceMessageV2','viewOnceMessageV2Extension','documentWithCaptionMessage','deviceSentMessage']
 const desembrulhar = (msg = {}) => {
@@ -31,7 +32,7 @@ const criarFiltro = (limite = 20000, ttl = 300000) => {
   return (info, upsert, agora = Date.now()) => {
     if (ruido(info)) return false
     const m = desembrulhar(info?.message)
-    const normal = real(m) || Boolean(m.reactionMessage || m.pollUpdateMessage)
+    const normal = real(m) || Boolean(m.reactionMessage || m.pollUpdateMessage || classificar(info?.message))
     // Preserva revogação, edição e eventos de segurança sem payload.
     if (!normal) return true
     if (upsert?.type === 'append' && !recente(info, upsert, agora)) return false

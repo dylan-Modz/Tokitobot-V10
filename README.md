@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.78-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.79-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -34,6 +34,15 @@
 </p>
 
 </div>
+
+---
+
+## 🧊 NOVIDADES — V10.3.79
+
+- Anti-Status reconhece a menção explícita do grupo e a notificação de protocolo de menção em status, sem confundir publicações de status no grupo.
+- Novo `antistatusgp 1/0` bloqueia publicações `groupStatusMessage` e `groupStatusMessageV2` de membros, com advertências compartilhadas e tentativa de remoção ao atingir três.
+- Remoção automática só é anunciada após resposta de sucesso individual da Stone WPP; falhas e exclusões não confirmadas recebem mensagens distintas.
+- Stone WPP 1.1.2 mantida; atualização incremental sem substituir sessões ou configurações. Detecção e advertências validadas em simulação; exclusão de status depende de confirmação em sessão real.
 
 ---
 

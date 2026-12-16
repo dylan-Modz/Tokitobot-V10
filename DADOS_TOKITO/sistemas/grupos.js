@@ -103,6 +103,21 @@ return false
 }
 }
 
+// A Stone pode resolver a promessa mesmo com um erro individual do participante.
+const removerConfirmado = async (tokito, grupo, jid, info) => {
+  if (!String(grupo || '').endsWith('@g.us') || !/^\d+@(s\.whatsapp\.net|lid)$/.test(String(jid || '')))
+    return false
+  const aliases = new Set([jid, info?.key?.participant, info?.key?.participantAlt,
+    info?.key?.senderAlt, info?.participant, info?.participantAlt].filter(Boolean).map(normalizar))
+  try {
+    const resultado = await tokito.groupParticipantsUpdate(grupo, [jid], 'remove')
+    return Array.isArray(resultado) && resultado.length === 1 &&
+      String(resultado[0]?.status) === '200' && aliases.has(normalizar(resultado[0]?.jid))
+  } catch {
+    return false
+  }
+}
+
 const desenrolar = message => {
 let atual = message || {}
 for (let i = 0; i < 8; i++) {
@@ -160,6 +175,7 @@ normalizar,
 numero,
 esperar,
 apagar,
+removerConfirmado,
 desenrolar,
 texto,
 tipo
