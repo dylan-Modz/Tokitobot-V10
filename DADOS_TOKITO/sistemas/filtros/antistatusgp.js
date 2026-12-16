@@ -47,6 +47,7 @@ return false
 if (classificar(info?.message || original || mensagem) !== 'grupo')
 return false
 return punir(ctx, {
+statusGrupo: true,
 emoji: '📢',
 titulo: '𝙰𝙽𝚃𝙸-𝚂𝚃𝙰𝚃𝚄𝚂 𝙶𝙿',
 descricao: 'ᴘᴜʙʟɪᴄᴀʀ sᴛᴀᴛᴜs ɴᴏ ɢʀᴜᴘᴏ'

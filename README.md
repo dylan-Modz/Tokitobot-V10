@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.79-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.80-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -34,6 +34,14 @@
 </p>
 
 </div>
+
+---
+
+## 🧊 NOVIDADES — V10.3.80
+
+- Anti-Status GP solicita a exclusão para todos usando a revogação específica de status da Stone WPP 1.1.3.
+- Preserva a chave original da publicação e do autor, sem confundir menções de status pessoais com publicações no grupo.
+- Atualização da Stone pelo commit oficial no GitHub, com compatibilidade via relay para instalações 1.1.2. A confirmação visual depende de uma conexão real.
 
 ---
 

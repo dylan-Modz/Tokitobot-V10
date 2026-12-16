@@ -31,11 +31,12 @@
 const base = require('./grupos.js')
 const mess = require('../mensagens/mensagens.js')
 const adv = require('./advertencias.js')
+const { requestGroupStatusDelete } = require('./status.js')
 
-module.exports = async (ctx, { emoji, titulo, descricao }) => {
+module.exports = async (ctx, { emoji, titulo, descricao, statusGrupo = false }) => {
 const { tokito, info, from, sender, newsletter, selo, dataGp, setGp } = ctx
 await base.esperar(300)
-const apagado = await base.apagar(tokito, info)
+const apagado = statusGrupo ? await requestGroupStatusDelete(tokito, info) : await base.apagar(tokito, info)
 const r = adv.adicionar({
 dataGp,
 setGp,

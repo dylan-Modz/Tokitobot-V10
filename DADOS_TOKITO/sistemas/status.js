@@ -57,4 +57,26 @@ const classificar = mensagem => {
   return null
 }
 
-module.exports = { classificar }
+async function requestGroupStatusDelete(socket, info) {
+    const original = info?.key
+    const jid = original?.remoteJid
+    if (classificar(info?.message) !== 'grupo' ||
+        typeof jid !== 'string' || !jid.endsWith('@g.us') ||
+        typeof original.id !== 'string' || !original.id.trim() ||
+        original.fromMe !== false ||
+        !/^\d+(?::\d+)?@(lid|s\.whatsapp\.net)$/.test(String(original.participant || ''))) return false
+    try {
+        if (typeof socket.deleteGroupStatus === 'function') {
+            await socket.deleteGroupStatus(jid, original)
+        } else if (typeof socket.relayMessage === 'function') {
+            const key = { remoteJid: jid, id: original.id, fromMe: false, participant: original.participant }
+            await socket.relayMessage(jid, { protocolMessage: { type: 0, key } }, {
+                additionalAttributes: { edit: '8' },
+                additionalNodes: [{ tag: 'meta', attrs: { is_group_status: 'true', origin: 'group_status' } }]
+            })
+        } else return false
+        return true
+    } catch { return false }
+}
+
+module.exports = { classificar, requestGroupStatusDelete }
