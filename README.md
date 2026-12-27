@@ -1,43 +1,38 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/typing.svg" width="800" alt="Criado por Dylan Modz — Tokito Bot V10">
+<a href="https://tokito-apis.com.br/">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&amp;weight=700&amp;size=31&amp;pause=1000&amp;color=00BFFF&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=TOKITO+BOT+V10;CRIADO+POR+DYLAN+MODZ;BOT+PREMIUM" alt="TOKITO BOT V10 — CRIADO POR DYLAN MODZ" />
+</a>
 
-<h1 align="center">
-<p>
-<img src="./DADOS_TOKITO/INFO_DADOS/LOGOS/fotomenu.png" alt="Banner oficial Tokito Bot V10" width="800">
-</p>
-</h1>
+<br>
 
-**TOKITO BOT V10 — Bot para WhatsApp em Node.js**
+<a href="https://tokito-apis.com.br/">
+  <img src="./DADOS_TOKITO/INFO_DADOS/LOGOS/fotomenu.png" alt="Banner oficial Tokito Bot V10" width="800" />
+</a>
+
+<br><br>
+
+**TOKITO BOT V10 — Bot premium para WhatsApp em Node.js**
 
 *Figurinhas • Administração de grupos • Downloads • RPG • Automações*
 
 <br>
 
-<p align="center">
-  <img title="Versão do bot" src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/version.svg" alt="Tokito Bot V10.4.0">
-  <img title="Node.js: ^20.19.0 || >=22.12.0" src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/node.svg" alt="Node.js 20.19 ou superior na versão 20, ou 22.12 ou superior">
-  <a href="./DADOS_TOKITO/LICENSE">
-    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/license.svg" alt="Licença de uso gratuito e não comercial">
-  </a>
-  <img title="Autor" src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/author.svg" alt="Dylan Modz">
-</p>
+<a href="https://github.com/dylan-Modz/Tokitobot-V10"><img src="https://raw.githubusercontent.com/dylan-Modz/upload/29c94812b899f2dbfd23b6ca7cf76cf2fcc5ed0d/tokito-readme/version.svg" alt="Versão 10.4.0 do Tokito Bot" /></a>
+<img src="https://raw.githubusercontent.com/dylan-Modz/upload/29c94812b899f2dbfd23b6ca7cf76cf2fcc5ed0d/tokito-readme/node.svg" alt="Node.js 20.19 na linha 20 ou 22.12 e versões superiores" />
+<a href="./DADOS_TOKITO/LICENSE"><img src="https://raw.githubusercontent.com/dylan-Modz/upload/29c94812b899f2dbfd23b6ca7cf76cf2fcc5ed0d/tokito-readme/license.svg" alt="Licença de uso gratuito e não comercial" /></a>
+
+<br><br>
+
+<a href="https://tokito-apis.com.br/">
+  <img src="https://raw.githubusercontent.com/dylan-Modz/upload/29c94812b899f2dbfd23b6ca7cf76cf2fcc5ed0d/tokito-readme/official.svg" alt="ACESSAR TOKITO APIS" />
+</a>
 
 <br>
 
-<p align="center">
-  <a href="https://tokito-apis.com.br">
-    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/apis.svg">
-  </a>
+**[📖 Acessar o site oficial da Tokito APIs](https://tokito-apis.com.br/)**
 
-  <a href="https://whatsapp.com/channel/0029VbCAgovIyPtbjBhrIi3u">
-    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/channel.svg">
-  </a>
-
-  <a href="https://github.com/dylan-Modz/Tokitobot-V10">
-    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/github.svg">
-  </a>
-</p>
+<sub>[Canal oficial do Tokito Bot no WhatsApp](https://whatsapp.com/channel/0029VbCAgovIyPtbjBhrIi3u) • [Dylan Modz](https://github.com/dylan-Modz)</sub>
 
 </div>
 
