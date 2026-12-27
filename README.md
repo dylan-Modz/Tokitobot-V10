@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/readme/typing.svg" width="800" alt="Criado por Dylan Modz — Tokito Bot V10">
+<img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/typing.svg" width="800" alt="Criado por Dylan Modz — Tokito Bot V10">
 
 <h1 align="center">
 <p>
@@ -15,27 +15,27 @@
 <br>
 
 <p align="center">
-  <img title="Versão do bot" src="./assets/readme/version.svg" alt="Tokito Bot V10.4.0">
-  <img title="Node.js: ^20.19.0 || >=22.12.0" src="./assets/readme/node.svg" alt="Node.js 20.19 ou superior na versão 20, ou 22.12 ou superior">
+  <img title="Versão do bot" src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/version.svg" alt="Tokito Bot V10.4.0">
+  <img title="Node.js: ^20.19.0 || >=22.12.0" src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/node.svg" alt="Node.js 20.19 ou superior na versão 20, ou 22.12 ou superior">
   <a href="./DADOS_TOKITO/LICENSE">
-    <img src="./assets/readme/license.svg" alt="Licença de uso gratuito e não comercial">
+    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/license.svg" alt="Licença de uso gratuito e não comercial">
   </a>
-  <img title="Autor" src="./assets/readme/author.svg" alt="Dylan Modz">
+  <img title="Autor" src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/author.svg" alt="Dylan Modz">
 </p>
 
 <br>
 
 <p align="center">
   <a href="https://tokito-apis.com.br">
-    <img src="./assets/readme/apis.svg">
+    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/apis.svg">
   </a>
 
   <a href="https://whatsapp.com/channel/0029VbCAgovIyPtbjBhrIi3u">
-    <img src="./assets/readme/channel.svg">
+    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/channel.svg">
   </a>
 
   <a href="https://github.com/dylan-Modz/Tokitobot-V10">
-    <img src="./assets/readme/github.svg">
+    <img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/github.svg">
   </a>
 </p>
 
@@ -436,13 +436,13 @@ Desenvolvedor principal do TokitoBot-V10.
 
 <p>
 
-<img src="./assets/readme/javascript.svg">
+<img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/javascript.svg">
 
-<img src="./assets/readme/node-footer.svg">
+<img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/node-footer.svg">
 
-<img src="./assets/readme/stone.svg">
+<img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/stone.svg">
 
-<img src="./assets/readme/shell.svg">
+<img src="https://raw.githubusercontent.com/dylan-Modz/upload/ad09ea3f9ebe30aa8b4eb545213bf96c9a0b3aee/tokito-readme/shell.svg">
 
 </p>
 

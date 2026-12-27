@@ -11,7 +11,19 @@
     "Sticker Animado.test removido"
   ],
   "delete": [
-    "tests/sticker-animado.test.cjs"
+    "tests/sticker-animado.test.cjs",
+    "assets/readme/apis.svg",
+    "assets/readme/author.svg",
+    "assets/readme/channel.svg",
+    "assets/readme/github.svg",
+    "assets/readme/javascript.svg",
+    "assets/readme/license.svg",
+    "assets/readme/node-footer.svg",
+    "assets/readme/node.svg",
+    "assets/readme/shell.svg",
+    "assets/readme/stone.svg",
+    "assets/readme/typing.svg",
+    "assets/readme/version.svg"
   ],
   "archiveSha256": "",
   "type": "Melhoria",
@@ -28,81 +40,9 @@
     },
     {
       "path": "README.md",
-      "size": 8563,
-      "sha256": "d8b782baf7aec08c995d113229524feb8f6fa1511b0ef2b4bdc7d5c427933170",
-      "gitSha": "260c69a89d0a4fdab3dc8082295ee230fd0fcb16"
-    },
-    {
-      "path": "assets/readme/version.svg",
-      "size": 472,
-      "sha256": "2869dc5b64148654dfa7a8614538ef880635645b077e8df5f5dbc1fda6e5cfeb",
-      "gitSha": "fb47f7358453c8d35091c4955124d79ae3db7bee"
-    },
-    {
-      "path": "assets/readme/node.svg",
-      "size": 497,
-      "sha256": "b6ef498edd4de51cdad16bffcf4d213466b0acced83c1d0e4aa8ac3bf8cc8283",
-      "gitSha": "820cebd58c03aabaf62eddd4f199ed782086350e"
-    },
-    {
-      "path": "assets/readme/license.svg",
-      "size": 502,
-      "sha256": "6b8aa124f33796e69ebda039c77c3e39c5fba90840f41da076b5cf1c167af4ed",
-      "gitSha": "506082639dca55c4dc073192e7f4469392ebeb8c"
-    },
-    {
-      "path": "assets/readme/author.svg",
-      "size": 479,
-      "sha256": "68144490504a0f2d6bdb9da684aa1f59af4f798f468f6e3b1fc6ef6d8ec0a055",
-      "gitSha": "145b84dc416b792b4bca3409d27b9e000f1040e9"
-    },
-    {
-      "path": "assets/readme/apis.svg",
-      "size": 355,
-      "sha256": "3db855097c527ff82da22397de7bba90b733778e9698ae82641dffc37eb74b44",
-      "gitSha": "41b274ceb4a6b764f02e70b2e948c14a8bebd87c"
-    },
-    {
-      "path": "assets/readme/channel.svg",
-      "size": 337,
-      "sha256": "284305a2a02866c40c78b1dd5802baccd3dcef40049b111c1e1ad8e0d354390c",
-      "gitSha": "6b83b5daaa7c5babe440fe5c9c478c50722e14b4"
-    },
-    {
-      "path": "assets/readme/github.svg",
-      "size": 337,
-      "sha256": "96a10b6853157194f99eba8505d4951ed5dc4d7d13ad9230832e2d10341f745a",
-      "gitSha": "21b4c3401684acec451d5b7b08ee88dce46e8c79"
-    },
-    {
-      "path": "assets/readme/javascript.svg",
-      "size": 357,
-      "sha256": "19d166ed44aad87e85fa2c74eecc73bd559fdddb396bbc821ed3e003536851d9",
-      "gitSha": "5e72d138ac51601645e5125d17029f557cafbcc8"
-    },
-    {
-      "path": "assets/readme/node-footer.svg",
-      "size": 340,
-      "sha256": "20f034cf6642d1f124cca69152390609f36b8ac727a8d7d43e6d9dd2b1160cf3",
-      "gitSha": "dd910adefd0bc2d05a647ee8614a85888511f24f"
-    },
-    {
-      "path": "assets/readme/stone.svg",
-      "size": 354,
-      "sha256": "55d76c8c93571a712e58c2a363933459c978a8c6401c02870a668daebae22601",
-      "gitSha": "d9cf9d591ea6f2baefdde125d319e57422d0398c"
-    },
-    {
-      "path": "assets/readme/shell.svg",
-      "size": 334,
-      "sha256": "9fc7ed91f373ef741121262757e0feee31de5738bc5b21df66e88535c76be1be",
-      "gitSha": "384b34d6cb87b80246b51ea149efc70cb43b21c3"
-    },
-    {
-      "path": "assets/readme/typing.svg",
-      "size": 1186,
-      "sha256": "ad205bf10a734a71cabb2a41af7626ff89c2bf18378d984f41891fc0f45cd456",
-      "gitSha": "a91d73115480dab0416a64816bb9d295072a2ca2"
+      "size": 9655,
+      "sha256": "3027f05eda13c0cb65e363cb658ca18c7ea379f17d4b4acfef2d2ae1b9c20af2",
+      "gitSha": "4338f11fbad6a3d8620a96c59eb37927c32aff93"
     }
   ],
   "releases": [
@@ -5173,85 +5113,25 @@
         },
         {
           "path": "README.md",
-          "size": 8563,
-          "sha256": "d8b782baf7aec08c995d113229524feb8f6fa1511b0ef2b4bdc7d5c427933170",
-          "gitSha": "260c69a89d0a4fdab3dc8082295ee230fd0fcb16"
-        },
-        {
-          "path": "assets/readme/version.svg",
-          "size": 472,
-          "sha256": "2869dc5b64148654dfa7a8614538ef880635645b077e8df5f5dbc1fda6e5cfeb",
-          "gitSha": "fb47f7358453c8d35091c4955124d79ae3db7bee"
-        },
-        {
-          "path": "assets/readme/node.svg",
-          "size": 497,
-          "sha256": "b6ef498edd4de51cdad16bffcf4d213466b0acced83c1d0e4aa8ac3bf8cc8283",
-          "gitSha": "820cebd58c03aabaf62eddd4f199ed782086350e"
-        },
-        {
-          "path": "assets/readme/license.svg",
-          "size": 502,
-          "sha256": "6b8aa124f33796e69ebda039c77c3e39c5fba90840f41da076b5cf1c167af4ed",
-          "gitSha": "506082639dca55c4dc073192e7f4469392ebeb8c"
-        },
-        {
-          "path": "assets/readme/author.svg",
-          "size": 479,
-          "sha256": "68144490504a0f2d6bdb9da684aa1f59af4f798f468f6e3b1fc6ef6d8ec0a055",
-          "gitSha": "145b84dc416b792b4bca3409d27b9e000f1040e9"
-        },
-        {
-          "path": "assets/readme/apis.svg",
-          "size": 355,
-          "sha256": "3db855097c527ff82da22397de7bba90b733778e9698ae82641dffc37eb74b44",
-          "gitSha": "41b274ceb4a6b764f02e70b2e948c14a8bebd87c"
-        },
-        {
-          "path": "assets/readme/channel.svg",
-          "size": 337,
-          "sha256": "284305a2a02866c40c78b1dd5802baccd3dcef40049b111c1e1ad8e0d354390c",
-          "gitSha": "6b83b5daaa7c5babe440fe5c9c478c50722e14b4"
-        },
-        {
-          "path": "assets/readme/github.svg",
-          "size": 337,
-          "sha256": "96a10b6853157194f99eba8505d4951ed5dc4d7d13ad9230832e2d10341f745a",
-          "gitSha": "21b4c3401684acec451d5b7b08ee88dce46e8c79"
-        },
-        {
-          "path": "assets/readme/javascript.svg",
-          "size": 357,
-          "sha256": "19d166ed44aad87e85fa2c74eecc73bd559fdddb396bbc821ed3e003536851d9",
-          "gitSha": "5e72d138ac51601645e5125d17029f557cafbcc8"
-        },
-        {
-          "path": "assets/readme/node-footer.svg",
-          "size": 340,
-          "sha256": "20f034cf6642d1f124cca69152390609f36b8ac727a8d7d43e6d9dd2b1160cf3",
-          "gitSha": "dd910adefd0bc2d05a647ee8614a85888511f24f"
-        },
-        {
-          "path": "assets/readme/stone.svg",
-          "size": 354,
-          "sha256": "55d76c8c93571a712e58c2a363933459c978a8c6401c02870a668daebae22601",
-          "gitSha": "d9cf9d591ea6f2baefdde125d319e57422d0398c"
-        },
-        {
-          "path": "assets/readme/shell.svg",
-          "size": 334,
-          "sha256": "9fc7ed91f373ef741121262757e0feee31de5738bc5b21df66e88535c76be1be",
-          "gitSha": "384b34d6cb87b80246b51ea149efc70cb43b21c3"
-        },
-        {
-          "path": "assets/readme/typing.svg",
-          "size": 1186,
-          "sha256": "ad205bf10a734a71cabb2a41af7626ff89c2bf18378d984f41891fc0f45cd456",
-          "gitSha": "a91d73115480dab0416a64816bb9d295072a2ca2"
+          "size": 9655,
+          "sha256": "3027f05eda13c0cb65e363cb658ca18c7ea379f17d4b4acfef2d2ae1b9c20af2",
+          "gitSha": "4338f11fbad6a3d8620a96c59eb37927c32aff93"
         }
       ],
       "delete": [
-        "tests/sticker-animado.test.cjs"
+        "tests/sticker-animado.test.cjs",
+        "assets/readme/apis.svg",
+        "assets/readme/author.svg",
+        "assets/readme/channel.svg",
+        "assets/readme/github.svg",
+        "assets/readme/javascript.svg",
+        "assets/readme/license.svg",
+        "assets/readme/node-footer.svg",
+        "assets/readme/node.svg",
+        "assets/readme/shell.svg",
+        "assets/readme/stone.svg",
+        "assets/readme/typing.svg",
+        "assets/readme/version.svg"
       ],
       "required": false,
       "publishedAt": "2026-12-27T18:21:35.988Z"
