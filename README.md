@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.herokuapp.com/?font=mono&size=30&duration=2500&color=00BFFF&center=true&vCenter=true&lines=𝑻𝒐𝒌𝒊𝒕𝒐𝑩𝒐𝒕+🧊+V10;𝐂𝐑𝐈𝐀𝐃𝐎+𝐏𝐎𝐑+𝐃𝐘𝐋𝐀𝐍+𝐌𝐎𝐃𝐙;𝐁𝐎𝐓+𝐏𝐑𝐄𝐌𝐈𝐔𝐌;TOKITO+BOT+V10" alt="Typing SVG">
+<img src="./assets/readme/typing.svg" width="800" alt="Criado por Dylan Modz — Tokito Bot V10">
 
 <h1 align="center">
 <p>
@@ -15,27 +15,27 @@
 <br>
 
 <p align="center">
-  <img title="Versão do bot" src="https://img.shields.io/static/v1?label=VERS%C3%83O&message=10.4.0&color=00BFFF&style=for-the-badge&logo=github&logoColor=white" alt="Tokito Bot V10.4.0">
-  <img title="Node.js: ^20.19.0 || >=22.12.0" src="https://img.shields.io/static/v1?label=Node.js&message=20.19%2B%20%7C%2022.12%2B&color=339933&style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 20.19 ou superior na versão 20, ou 22.12 ou superior">
+  <img title="Versão do bot" src="./assets/readme/version.svg" alt="Tokito Bot V10.4.0">
+  <img title="Node.js: ^20.19.0 || >=22.12.0" src="./assets/readme/node.svg" alt="Node.js 20.19 ou superior na versão 20, ou 22.12 ou superior">
   <a href="./DADOS_TOKITO/LICENSE">
-    <img src="https://img.shields.io/static/v1?label=LICEN%C3%87A&message=N%C3%A3o%20comercial&color=00BFFF&style=for-the-badge" alt="Licença de uso gratuito e não comercial">
+    <img src="./assets/readme/license.svg" alt="Licença de uso gratuito e não comercial">
   </a>
-  <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white" alt="Dylan Modz">
+  <img title="Autor" src="./assets/readme/author.svg" alt="Dylan Modz">
 </p>
 
 <br>
 
 <p align="center">
   <a href="https://tokito-apis.com.br">
-    <img src="https://img.shields.io/badge/TOKITO%20APIS-111111?style=for-the-badge&logo=googlechrome&logoColor=white">
+    <img src="./assets/readme/apis.svg">
   </a>
 
   <a href="https://whatsapp.com/channel/0029VbCAgovIyPtbjBhrIi3u">
-    <img src="https://img.shields.io/badge/CANAL-00BFFF?style=for-the-badge&logo=whatsapp&logoColor=white">
+    <img src="./assets/readme/channel.svg">
   </a>
 
   <a href="https://github.com/dylan-Modz/Tokitobot-V10">
-    <img src="https://img.shields.io/badge/GITHUB-111111?style=for-the-badge&logo=github&logoColor=white">
+    <img src="./assets/readme/github.svg">
   </a>
 </p>
 
@@ -436,13 +436,13 @@ Desenvolvedor principal do TokitoBot-V10.
 
 <p>
 
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+<img src="./assets/readme/javascript.svg">
 
-<img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white">
+<img src="./assets/readme/node-footer.svg">
 
-<img src="https://img.shields.io/badge/Stone WPP-00BFFF?style=flat-square&logo=whatsapp&logoColor=white">
+<img src="./assets/readme/stone.svg">
 
-<img src="https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white">
+<img src="./assets/readme/shell.svg">
 
 </p>
 

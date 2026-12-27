@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="62" viewBox="0 0 800 62" role="img" aria-label="Criado por Dylan Modz — Tokito Bot V10">
+<title>Criado por Dylan Modz — Tokito Bot V10</title>
+<defs><clipPath id="reveal"><rect x="80" y="0" width="640" height="62"><animate attributeName="width" values="0;640;640;640" keyTimes="0;.42;.94;1" dur="4s" repeatCount="indefinite"/></rect></clipPath></defs>
+<g font-family="DejaVu Sans Mono,Consolas,monospace" font-weight="700" font-size="32" text-anchor="middle" fill="#00BFFF" clip-path="url(#reveal)">
+<text x="400" y="43" opacity="1">CRIADO POR DYLAN MODZ<animate attributeName="opacity" values="1;0;0;1" keyTimes="0;0.3333333333;0.6666666667;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+<text x="400" y="43" opacity="0">TOKITO BOT V10<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.3333333333;0.6666666667;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+<text x="400" y="43" opacity="0">BOT PREMIUM<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.3333333333;0.6666666667;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+</g>
+</svg>
