@@ -180,24 +180,28 @@ return true
 })
 const prontas = []
 const hashes = new Set()
-for (let i = 0; i < pins.length; i++) {
-if (prontas.length >= MAX_FIGURINHAS)
-break
+for (let inicio = 0; inicio < pins.length && prontas.length < MAX_FIGURINHAS; inicio += 3) {
+const resultados = await Promise.all(pins.slice(inicio, inicio + 3).map(async (pin, indice) => {
 try {
-const original = await baixarImagem(pins[i].image, {
+const original = await baixarImagem(pin.image, {
 accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
 referer: 'https://www.pinterest.com/',
 'user-agent': headers['user-agent']
 })
-const webp = await prepararImagem(original)
+return await prepararImagem(original)
+}
+catch (error) {
+console.log(`[PACKFIG IMAGEM ${inicio + indice + 1}]`, error?.message || error)
+return null
+}
+}))
+for (const webp of resultados) {
+if (!webp || prontas.length >= MAX_FIGURINHAS) continue
 const hash = Crypto.createHash('sha256').update(webp).digest('base64url')
 if (hashes.has(hash))
 continue
 hashes.add(hash)
 prontas.push(webp)
-}
-catch (error) {
-console.log(`[PACKFIG IMAGEM ${i + 1}]`, error?.message || error)
 }
 }
 if (!prontas.length)

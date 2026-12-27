@@ -30,6 +30,7 @@
 
 const modulos = require('../../sistemas/modulos')
 const { midias } = require('../../sistemas/fila-automatica')
+const { MAX_ANIMATED_STICKER_DURATION } = require('../../sistemas/sticker-animado')
 
 module.exports = {
 prioridade: 70,
@@ -42,7 +43,7 @@ const m = {
 image: ctx.mensagem?.imageMessage || null,
 video: ctx.mensagem?.videoMessage || null
 }
-if (!m.image && !(m.video && Number(m.video.seconds || 0) < 11)) return false
+if (!m.image && !(m.video && Number(m.video.seconds || 0) <= MAX_ANIMATED_STICKER_DURATION)) return false
 const db = modulos.takes()
 const meta = db[ctx.normalizar(ctx.sender)] || {
 packname: `🧊 ${ctx.NomeDoBot}`,
@@ -53,13 +54,13 @@ try {
 if (m.image) {
 const b = await ctx.getFileBuffer(m.image, 'image')
 const a = await ctx.sendImageAsSticker2(ctx.tokito, ctx.from, b, ctx.selo, meta)
-ctx.DLT_FL(a)
+if (a) await ctx.DLT_FL(a)
 return true
 }
-if (m.video && Number(m.video.seconds || 0) < 11) {
+if (m.video && Number(m.video.seconds || 0) <= MAX_ANIMATED_STICKER_DURATION) {
 const b = await ctx.getFileBuffer(m.video, 'video')
 const a = await ctx.sendVideoAsSticker2(ctx.tokito, ctx.from, b, ctx.selo, meta)
-ctx.DLT_FL(a)
+if (a) await ctx.DLT_FL(a)
 return true
 }
 }

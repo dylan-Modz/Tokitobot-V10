@@ -30,13 +30,14 @@
 
 const dylan = require('../../database/lib/comandos')
 const midiaCitada = require('../../sistemas/midia-citada')
+const { MAX_ANIMATED_STICKER_DURATION } = require('../../sistemas/sticker-animado')
 
 dylan.setCommand({
   nome: 's',
   comandos: ['s', 'sticker', 'figurinha', 'fig'],
   categoria: 'figurinhas',
   info: {
-    descricao: 'Cria figurinha a partir de imagem ou vídeo.',
+    descricao: 'Cria figurinha a partir de imagem ou vídeo de até 60 segundos.',
     uso: 's',
     categoria: 'figurinhas'
   },
@@ -54,17 +55,17 @@ dylan.setCommand({
         emoji: '🧊',
         titulo: 'FIGURINHA',
         uso: `${ctx.prefix}${ctx.command} respondendo uma imagem ou vídeo`,
-        descricao: 'Marque uma imagem ou vídeo de até 9,9 segundos.'
+        descricao: 'Marque uma imagem ou vídeo/GIF de até 60 segundos.'
       }))
     }
 
     const video = videos[0]
-    if (!imagens.length && Number(video?.seconds || 0) >= 10) {
+    if (!imagens.length && Number(video?.seconds || 0) > MAX_ANIMATED_STICKER_DURATION) {
       return ctx.reply(ctx.mess.padraoUso({
         emoji: '🧊',
         titulo: 'FIGURINHA',
         uso: `${ctx.prefix}${ctx.command} respondendo um vídeo curto`,
-        descricao: 'Vídeos precisam ter menos de 10 segundos.'
+        descricao: 'Vídeos podem ter até 60 segundos.'
       }))
     }
 
@@ -89,7 +90,11 @@ dylan.setCommand({
         ? 'O WhatsApp não entregou essa mídia ao bot (sem chave de arquivo). Peça para reenviar a imagem ou vídeo normalmente, sem visualização única.'
         : error?.code === 'SEM_CAMINHO'
         ? 'O WhatsApp não disponibilizou o arquivo da mensagem citada.'
-        : 'Não foi possível baixar ou converter essa mídia em figurinha.'
+        : error?.code === 'STICKER_QUEUE_FULL'
+        ? 'A fila de figurinhas está ocupada. Tente novamente em instantes.'
+        : error?.code === 'STICKER_SOURCE_SIZE'
+        ? 'O vídeo precisa ter até 64 MB.'
+        : 'Não foi possível baixar ou converter essa mídia em figurinha. Vídeos longos precisam caber no limite de 500 KB.'
       return ctx.reply(ctx.mess.padraoErro({ titulo: 'ERRO NA FIGURINHA', descricao }))
     } finally {
       if (arquivo) {

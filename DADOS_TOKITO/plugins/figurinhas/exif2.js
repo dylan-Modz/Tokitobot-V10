@@ -33,6 +33,7 @@ const path = require('path')
 const os = require('os')
 const Crypto = require('crypto')
 const { execFile } = require('child_process')
+const { converterVideoTokito, DEFAULT_ANIMATED_STICKER_BYTES } = require('../../sistemas/sticker-animado')
 
 const temporario = ext => {
 return path.join(
@@ -105,112 +106,44 @@ return fs.readFileSync(media)
 return Buffer.alloc(0)
 }
 
-async function converterWebp2(media, tipo = 'image', opcoes = {}) {
-const entrada = temporario(
-tipo === 'video'
-? '.mp4'
-: '.jpg'
-)
-
-const saida = temporario(
-'.webp'
-)
-
-const buffer = mediaBuffer(
-media
-)
-
-if (!buffer.length) {
-throw new Error(
-'Mídia vazia ou inválida.'
-)
+const filaImagem = []
+let imagensAtivas = 0
+function rodarImagens() {
+while (imagensAtivas < 2 && filaImagem.length) {
+const tarefa = filaImagem.shift()
+imagensAtivas++
+Promise.resolve().then(tarefa.run).then(tarefa.resolve, tarefa.reject).finally(() => {
+imagensAtivas--
+rodarImagens()
+})
+}
+}
+function converterWebp2(media, tipo = 'image', opcoes = {}) {
+if (filaImagem.length >= 12) return Promise.reject(Object.assign(new Error('Fila de figurinhas ocupada.'), { code: 'STICKER_QUEUE_FULL' }))
+return new Promise((resolve, reject) => {
+filaImagem.push({ resolve, reject, run: () => converterImagem(media, opcoes) })
+rodarImagens()
+})
 }
 
+async function converterImagem(media, opcoes = {}) {
+const entrada = temporario('.jpg')
+const saida = temporario('.webp')
+const buffer = mediaBuffer(media)
+if (!buffer.length || buffer.length > 15 * 1024 * 1024) throw new Error('Imagem vazia ou acima de 15 MB.')
 try {
 await fs.promises.writeFile(entrada, buffer)
-const filtro = tipo === 'video'
-? 'fps=10,scale=512:512'
-: 'scale=512:512'
-
-const args = tipo === 'video'
-? [
-'-y',
-
-'-i',
-entrada,
-
-'-t',
-'9.5',
-
-'-vf',
-filtro,
-
-'-vcodec',
-'libwebp',
-
-'-lossless',
-'0',
-
-'-compression_level',
-'6',
-
-'-q:v',
-'40',
-
-'-loop',
-'0',
-
-'-preset',
-'default',
-
-'-an',
-
-saida
-]
-: [
-'-y',
-
-'-i',
-entrada,
-
-'-vf',
-filtro,
-
-'-frames:v',
-'1',
-
-'-vcodec',
-'libwebp',
-
-'-lossless',
-'0',
-
-'-compression_level',
-'6',
-
-'-q:v',
-'80',
-
-'-preset',
-'picture',
-
-'-an',
-
-saida
-]
-
-await executarFFmpeg(args, opcoes.leve === true)
-
-if (
-!fs.existsSync(saida) ||
-!fs.statSync(saida).size
-) {
-throw new Error(
-'O FFmpeg não gerou o arquivo WebP.'
-)
+for (const qualidade of [90, 80, 68, 55, 40, 25]) {
+await executarFFmpeg([
+'-hide_banner', '-loglevel', 'error', '-y', '-protocol_whitelist', 'file', '-i', entrada,
+'-vf', 'scale=512:512:force_original_aspect_ratio=decrease:flags=lanczos,format=yuva420p,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=black@0', '-frames:v', '1',
+'-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '4',
+'-q:v', String(qualidade), '-preset', 'picture', '-an', saida
+], true)
+const bytes = await fs.promises.readFile(saida)
+if (bytes.length && bytes.length <= (opcoes.maxBytes ?? 100 * 1024 - 2048)) return bytes
 }
-
-return await fs.promises.readFile(saida)
+throw new Error('Não foi possível gerar uma imagem WebP dentro do limite de tamanho.')
 }
 finally {
 await Promise.all([entrada, saida].map(file => fs.promises.rm(file, { force: true }).catch(() => {})))
@@ -605,7 +538,17 @@ return converterWebp2(media, 'image', opcoes)
 }
 
 async function videoToWebp2(media, opcoes = {}) {
-return converterWebp2(media, 'video', opcoes)
+return converterVideoTokito(mediaBuffer(media), opcoes)
+}
+
+async function writeVideoStickerFile(media, metadata) {
+const reserva = metadata ? criarChunk('EXIF', criarExif(metadata)).length : 0
+const convertido = await videoToWebp2(media, { maxBytes: DEFAULT_ANIMATED_STICKER_BYTES - reserva })
+const bytes = metadata ? adicionarExif(convertido, metadata) : convertido
+if (bytes.length > DEFAULT_ANIMATED_STICKER_BYTES) throw new Error('A figurinha ultrapassou 500 KB.')
+const saida = temporario('.webp')
+await fs.promises.writeFile(saida, bytes)
+return saida
 }
 
 async function escreverExif2(
@@ -613,10 +556,8 @@ media,
 metadata,
 tipo
 ) {
-const convertido =
-tipo === 'video'
-? await videoToWebp2(media)
-: await imageToWebp2(media)
+if (tipo === 'video') return writeVideoStickerFile(media, metadata)
+const convertido = await imageToWebp2(media, { maxBytes: 100 * 1024 - criarChunk('EXIF', criarExif(metadata)).length - 18 })
 
 const saida = temporario(
 '.webp'
@@ -694,10 +635,7 @@ dados
 else if (
 mimetype.includes('video')
 ) {
-convertido =
-await videoToWebp2(
-dados
-)
+return writeVideoStickerFile(dados, metadata)
 }
 
 else {
@@ -726,5 +664,6 @@ imageToWebp2,
 videoToWebp2,
 writeExifImg2,
 writeExifVid2,
+writeVideoStickerFile,
 writeExif2
 }

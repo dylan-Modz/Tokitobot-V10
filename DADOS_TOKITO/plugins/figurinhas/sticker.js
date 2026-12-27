@@ -30,7 +30,7 @@
 
 const fs = require('fs')
 const axios = require('axios')
-const { imageToWebp2: imageToWebp, videoToWebp2: videoToWebp, writeExifImg2: writeExifImg, writeExifVid2: writeExifVid } = require('./exif2.js')
+const { imageToWebp2: imageToWebp, writeExifImg2: writeExifImg, writeVideoStickerFile } = require('./exif2.js')
 
 const obterBuffer = async (media) => {
 if (Buffer.isBuffer(media))
@@ -60,19 +60,27 @@ throw new Error('Imagem vazia ou inválida.')
 const arquivo = options?.packname || options?.author
 ? await writeExifImg(buff, options)
 : await imageToWebp(buff)
-await conn.sendMessage(jid, { sticker: { url: arquivo } }, { quoted })
-return arquivo
+try {
+await conn.sendMessage(jid, { sticker: Buffer.isBuffer(arquivo) ? arquivo : { url: arquivo } }, { quoted })
+return Buffer.isBuffer(arquivo) ? undefined : arquivo
+} catch (error) {
+if (typeof arquivo === 'string') await fs.promises.rm(arquivo, { force: true }).catch(() => {})
+throw error
+}
 }
 
 const sendVideoAsSticker = async (conn, jid, media, quoted, options = {}) => {
 const buff = await obterBuffer(media)
 if (!buff.length)
 throw new Error('Vídeo vazio ou inválido.')
-const arquivo = options?.packname || options?.author
-? await writeExifVid(buff, options)
-: await videoToWebp(buff)
-await conn.sendMessage(jid, { sticker: { url: arquivo } }, { quoted })
+const arquivo = await writeVideoStickerFile(buff, options?.packname || options?.author ? options : undefined)
+try {
+await conn.sendMessage(jid, { sticker: { url: arquivo }, isAnimated: true, mimetype: 'image/webp' }, { quoted })
 return arquivo
+} catch (error) {
+await fs.promises.rm(arquivo, { force: true }).catch(() => {})
+throw error
+}
 }
 
 module.exports = {

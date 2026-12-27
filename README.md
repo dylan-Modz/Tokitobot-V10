@@ -16,7 +16,7 @@
 
 <p align="center">
 <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.3.80-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+<img title="Versão" src="https://img.shields.io/badge/Versão-10.4.0-00BFFF?style=for-the-badge&logo=github&logoColor=white">
 </p>
 
 <p align="center">
@@ -34,6 +34,16 @@
 </p>
 
 </div>
+
+---
+
+## 🧊 NOVIDADES — V10.4.0
+
+- [Figurinhas] Conversão local de vídeos/GIF de até 60 segundos em WebP animado 512 × 512, sem o corte antigo de 9,5 segundos.
+- [AutoSticker] Imagens preservam proporção e transparência, com compressão adaptativa e processamento limitado.
+- [Pacotes] Busca em lotes de até três imagens, conversão única por imagem e montagem protegida contra concorrência.
+- [Figurinhas] Compressão adaptativa, limite de 500 KB com marca EXIF, fila limitada e limpeza de arquivos temporários.
+- [Compatibilidade] Comandos e AutoSticker atualizados; conexão Stone WPP 1.1.3, sessões e demais recursos preservados. Reprodução de animações longas depende do cliente WhatsApp.
 
 ---
 

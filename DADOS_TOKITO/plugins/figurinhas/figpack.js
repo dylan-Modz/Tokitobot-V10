@@ -51,6 +51,7 @@ os.tmpdir(),
 const limpar = sessao => {
 if (!sessao)
 return
+sessao.cancelada = true
 if (sessao.timer)
 clearTimeout(sessao.timer)
 try {
@@ -74,6 +75,7 @@ return midiaCitada.candidatos(fontes, 'image')[0] || null
 }
 
 const adicionarImagem = async (ctx, sessao, imagem) => {
+if (sessao.cancelada) return false
 if (!imagem || sessao.arquivos.length >= MAX_FIGURINHAS)
 return false
 
@@ -83,6 +85,7 @@ if (!original?.length)
 return false
 
 const webp = await prepararImagem(original)
+if (sessao.cancelada || sessao.arquivos.length >= MAX_FIGURINHAS) return false
 const hash = Crypto.createHash('sha256').update(webp).digest('base64url')
 
 if (sessao.hashes.has(hash))
@@ -96,6 +99,14 @@ sessao.pasta,
 fs.writeFileSync(arquivo, webp)
 sessao.arquivos.push(arquivo)
 return true
+}
+
+const enfileirarImagem = (ctx, sessao, imagem) => {
+if (sessao.cancelada || sessao.gerando || sessao.arquivos.length + sessao.pendentes >= MAX_FIGURINHAS) return Promise.resolve(false)
+sessao.pendentes++
+const tarefa = sessao.fila.then(() => adicionarImagem(ctx, sessao, imagem))
+sessao.fila = tarefa.catch(() => {}).finally(() => { sessao.pendentes-- })
+return tarefa
 }
 
 const enviarStatus = async (ctx, sessao, textoExtra = '') => {
@@ -160,6 +171,7 @@ if (acao === 'criar' || acao === 'novo') {
 if (!nome)
 return ctx.reply(`- ❌ \`𝙽𝙾𝙼𝙴 𝙳𝙾 𝙿𝙰𝙲𝙺\`\n\n> *ᴜsᴇ: ${ctx.prefix}figpack criar Meu Pack*`)
 const antiga = sessoes.get(id)
+if (antiga?.gerando) return ctx.reply('O pack está sendo enviado. Aguarde a conclusão.')
 if (antiga)
 limpar(antiga)
 const pasta = pastaSessao()
@@ -171,14 +183,18 @@ arquivos: [],
 hashes: new Set(),
 criadoEm: Date.now(),
 prefix: ctx.prefix,
-timer: null
+timer: null,
+fila: Promise.resolve(),
+pendentes: 0,
+gerando: false,
+cancelada: false
 }
 sessoes.set(id, sessao)
 
 const inicial = imagemMensagem(ctx) || imagemMarcada(ctx)
 if (inicial) {
 try {
-await adicionarImagem(ctx, sessao, inicial)
+await enfileirarImagem(ctx, sessao, inicial)
 }
 catch (error) {
 console.log('[FIGPACK IMAGEM INICIAL]', error?.message || error)
@@ -205,6 +221,7 @@ if (acao === 'cancelar' || acao === 'apagar') {
 const sessao = sessoes.get(id)
 if (!sessao)
 return ctx.reply(`- ⚠️ \`𝙽𝙰𝙳𝙰 𝙿𝙰𝚁𝙰 𝙲𝙰𝙽𝙲𝙴𝙻𝙰𝚁\``)
+if (sessao.gerando) return ctx.reply('O pack está sendo enviado. Aguarde a conclusão.')
 limpar(sessao)
 sessoes.delete(id)
 return ctx.reply(`- 🗑️ \`𝙵𝙸𝙶𝙿𝙰𝙲𝙺 𝙲𝙰𝙽𝙲𝙴𝙻𝙰𝙳𝙾\`\n\n> *ᴀ ᴍᴏɴᴛᴀɢᴇᴍ ғᴏɪ ᴅᴇsᴄᴀʀᴛᴀᴅᴀ.*`)
@@ -214,8 +231,13 @@ if (acao === 'gerar' || acao === 'pronto' || acao === 'concluir') {
 const sessao = sessoes.get(id)
 if (!sessao)
 return ctx.reply(`- ⚠️ \`𝙽𝙴𝙽𝙷𝚄𝙼 𝙵𝙸𝙶𝙿𝙰𝙲𝙺 𝙰𝙱𝙴𝚁𝚃𝙾\`\n\n> *ᴜsᴇ ${ctx.prefix}figpack criar Nome do Pack.*`)
-if (!sessao.arquivos.length)
+if (sessao.gerando) return ctx.reply('O pack já está sendo gerado.')
+sessao.gerando = true
+await sessao.fila
+if (!sessao.arquivos.length) {
+sessao.gerando = false
 return ctx.reply(`- ❌ \`𝙵𝙸𝙶𝙿𝙰𝙲𝙺 𝚅𝙰𝚉𝙸𝙾\`\n\n> *ᴇɴᴠɪᴇ ᴘᴇʟᴏ ᴍᴇɴᴏs ᴜᴍᴀ ɪᴍᴀɢᴇᴍ ᴀɴᴛᴇs ᴅᴇ ɢᴇʀᴀʀ.*`)
+}
 try {
 await ctx.reagir(ctx.from, '📦').catch(() => {})
 const buffers = sessao.arquivos.map(arquivo => fs.readFileSync(arquivo))
@@ -231,6 +253,7 @@ return ctx.reply(
 )
 }
 catch (error) {
+sessao.gerando = false
 console.log('[FIGPACK GERAR]', error?.stack || error?.message || error)
 return ctx.reply(`- ❌ \`𝙴𝚁𝚁𝙾 𝙽𝙾 𝙵𝙸𝙶𝙿𝙰𝙲𝙺\`\n\n> *ɴᴀ̃ᴏ ғᴏɪ ᴘᴏssɪ́ᴠᴇʟ ɢᴇʀᴀʀ ᴏ ᴘᴀᴄᴋ. ᴀs ɪᴍᴀɢᴇɴs ғɪᴄᴀʀᴀᴍ sᴀʟᴠᴀs ɴᴀ sᴇssᴀ̃ᴏ ᴘᴀʀᴀ ᴠᴏᴄᴇ̂ ᴛᴇɴᴛᴀʀ ɴᴏᴠᴀᴍᴇɴᴛᴇ.*`)
 }
@@ -245,6 +268,7 @@ const id = chave(ctx)
 const sessao = sessoes.get(id)
 if (!sessao)
 return false
+if (sessao.gerando) return false
 if (Date.now() - sessao.criadoEm > 60 * 60 * 1000) {
 limpar(sessao)
 sessoes.delete(id)
@@ -256,7 +280,7 @@ const imagem = imagemMensagem(ctx)
 if (!imagem)
 return false
 try {
-const adicionou = await adicionarImagem(ctx, sessao, imagem)
+const adicionou = await enfileirarImagem(ctx, sessao, imagem)
 if (adicionou)
 agendarStatus(ctx, id, sessao)
 return true

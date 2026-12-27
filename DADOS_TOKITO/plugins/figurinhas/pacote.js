@@ -4,10 +4,10 @@ const path = require('path')
 const os = require('os')
 const Crypto = require('crypto')
 const { execFile } = require('child_process')
-const { writeExif2 } = require('./exif2')
+const { writeExifImg2 } = require('./exif2')
 
 const MAX_FIGURINHAS = 30
-const MAX_STICKER_BYTES = 1024 * 1024
+const MAX_STICKER_BYTES = 100 * 1024
 const META = {
 packId: 'TOKITO-APIS',
 packname: 'Channel - Tokito Apis',
@@ -29,7 +29,7 @@ catch {}
 }
 
 const executarFFmpeg = args => new Promise((resolve, reject) => {
-execFile('ffmpeg', args, { maxBuffer: 50 * 1024 * 1024 }, (erro, stdout, stderr) => {
+execFile(process.env.FFMPEG_PATH || 'ffmpeg', ['-nostdin', '-threads', '1', '-filter_threads', '1', ...args.slice(0, -1), '-threads', '1', args.at(-1)], { maxBuffer: 1024 * 1024, timeout: 30000, killSignal: 'SIGKILL' }, (erro, stdout, stderr) => {
 if (erro)
 return reject(new Error(String(stderr || erro.message || erro)))
 resolve(stdout)
@@ -47,57 +47,18 @@ maxBodyLength: 15 * 1024 * 1024
 return Buffer.from(response.data)
 }
 
-async function imagemParaWebp(buffer) {
-const entrada = temporario('.img')
-const saida = temporario('.webp')
-fs.writeFileSync(entrada, buffer)
+async function prepararImagem(buffer) {
+let arquivo
 try {
-await executarFFmpeg([
-'-y',
-'-i', entrada,
-'-vf', 'scale=512:512:force_original_aspect_ratio=increase,crop=512:512',
-'-frames:v', '1',
-'-vcodec', 'libwebp',
-'-lossless', '0',
-'-compression_level', '6',
-'-q:v', '86',
-'-preset', 'picture',
-'-an',
-saida
-])
-if (!fs.existsSync(saida) || !fs.statSync(saida).size)
-throw new Error('O FFmpeg não gerou o WebP.')
-return fs.readFileSync(saida)
-}
-finally {
-apagar(entrada)
-apagar(saida)
-}
-}
-
-async function colocarMetadata(buffer) {
-let arquivo = null
-try {
-arquivo = await writeExif2({
-data: buffer,
-mimetype: 'image/webp'
-}, META)
-const final = fs.readFileSync(arquivo)
-if (!final.length)
-throw new Error('A figurinha ficou vazia após aplicar os metadados.')
+arquivo = await writeExifImg2(buffer, META)
+const final = await fs.promises.readFile(arquivo)
+if (!final.length || final.length > MAX_STICKER_BYTES)
+throw new Error('Figurinha vazia ou maior que 100 KB.')
 return final
 }
 finally {
 apagar(arquivo)
 }
-}
-
-async function prepararImagem(buffer) {
-const webp = await imagemParaWebp(buffer)
-const final = await colocarMetadata(webp)
-if (final.length > MAX_STICKER_BYTES)
-throw new Error('Figurinha maior que 1 MB após conversão.')
-return final
 }
 
 async function criarThumbnail(buffer) {

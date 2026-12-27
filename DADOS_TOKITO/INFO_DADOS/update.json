@@ -1,52 +1,95 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.3.80",
+  "version": "10.4.0",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-16T20:25:05.941Z",
+  "publishedAt": "2026-12-27T18:05:48.314Z",
   "changelog": [
-    "[Anti-Status GP] Revogação específica de groupStatusMessage e groupStatusMessageV2 com os metadados de status do grupo e a chave original recebida.",
-    "[Anti-Status] A exclusão da notificação de menção continua independente; as advertências e a remoção de membros são preservadas.",
-    "[Stone WPP] 1.1.3 integrada pelo commit oficial no GitHub, com fallback compatível com instalações 1.1.2. Testes simulados passaram; a confirmação visual depende de conexão real."
+    "[Figurinhas] Conversão local de vídeo/GIF de até 60 segundos, WebP animado em 512 × 512 e tamanho máximo de 500 KB, com compressão adaptativa.",
+    "[AutoSticker] Conversão de imagens preserva proporção e transparência, controla qualidade e corrige o envio de WebP.",
+    "[Pacotes] Processamento de buscas em lotes de três, conversão única por imagem, limite de tamanho e proteção da montagem contra concorrência. Mantido o limite de 30 por pacote nativo.",
+    "[Estabilidade] Filas limitadas, timeouts de conversão e limpeza dos arquivos temporários. Conexão Stone WPP mantida; a reprodução no WhatsApp ainda depende de teste com sessão real."
   ],
   "delete": [],
   "archiveSha256": "",
-  "type": "Correção",
-  "title": "Exclusão de status do grupo",
-  "notice": "Tokito Bot V10.3.80 disponível! Anti-Status GP com revogação específica para todos.",
+  "type": "Atualização",
+  "title": "Figurinhas e AutoSticker",
+  "notice": "Tokito Bot V10.4.0 disponível! Nova conversão de figurinhas, melhorias no AutoSticker e packs.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/sistemas/filtros/antistatusgp.js",
-      "gitSha": "e7a7b05e2f32b13daf69327f82db8f97c8e1d811",
-      "size": 2136,
-      "sha256": ""
+      "path": "DADOS_TOKITO/sistemas/sticker-animado.js",
+      "size": 9945,
+      "sha256": "9e1d4590c35607ac4294f55b9203996895a7781fb6371c1c98a1829100d28304",
+      "gitSha": "4c3d75e9dcb91f0b3ddc41e5b2d501923238cd12"
     },
     {
-      "path": "DADOS_TOKITO/sistemas/punir.js",
-      "gitSha": "c9e240bd4f9b0037c95837ea6563d2d3f11a05f7",
-      "size": 2066,
-      "sha256": ""
+      "path": "DADOS_TOKITO/plugins/figurinhas/exif2.js",
+      "size": 9725,
+      "sha256": "0ff9e45ecf9d05913ef2b6682543600ebc92c71d0d7f023741934efb7a6e2c87",
+      "gitSha": "df3b79e5ee0e9cdac7e1b6bdcac7850269ab25e9"
     },
     {
-      "path": "DADOS_TOKITO/sistemas/status.js",
-      "gitSha": "b0e1dd1c16f4897810fe170d73f514c5abce03a9",
-      "size": 3353,
-      "sha256": ""
+      "path": "DADOS_TOKITO/plugins/figurinhas/exif.js",
+      "size": 3540,
+      "sha256": "68b9317882aa1e1ad0d8c66b7a6328b7ece1ba04deac93b378c9483352fdb106",
+      "gitSha": "851b4b4508e3a638f8c3401249e92edbfef411b4"
     },
     {
-      "path": "README.md",
-      "gitSha": "d32ab6ca7098e84c627938f78bd5af8f6cd5b829",
-      "size": 12801,
-      "sha256": ""
+      "path": "DADOS_TOKITO/plugins/figurinhas/s.js",
+      "size": 4122,
+      "sha256": "fb20ee658b73c01cc3f7b01336f01f960218ea50996d73dbec775adca1956734",
+      "gitSha": "e2b874ecc47604da9d74abb82f031d8cbaaca122"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/eventos/autosticker.js",
+      "size": 2422,
+      "sha256": "c1d28d750607f8ad28c38ce4069380a52a2ca856886b9406541550710d798f4d",
+      "gitSha": "0b6afbb735928383f96c1f963ea01faabd966676"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/figurinhas/sticker.js",
+      "size": 2974,
+      "sha256": "595dfbc91e2fb771a9c85f5e56b537114141c2a38ebddfe5b8057227b866f33c",
+      "gitSha": "d007af641f341707a45872e815db1ae130691836"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/figurinhas/sticker2.js",
+      "size": 2961,
+      "sha256": "8467d38a15a78fe7ee936913c4b0debb993f743900fbe9de5b1ef16632783731",
+      "gitSha": "ffab7eb8873f31adf21e1f35457d2fb66067b834"
     },
     {
       "path": "package.json",
-      "gitSha": "15b6b9d2ac420f7fa1dcc4d016686dd1e9c15dcc",
-      "size": 1169,
-      "sha256": ""
+      "size": 1168,
+      "sha256": "3b06b89d600a42cff3dee89e62a86e68b502fc2695a7d0a41b11c8d9e3958bac",
+      "gitSha": "c4da30e3b47ae4b45ede7adf6c31743a6bba913a"
+    },
+    {
+      "path": "README.md",
+      "size": 13515,
+      "sha256": "4080f5393985bcd3b3a545ad02bef9245219d5a2cde7445466295013921c7557",
+      "gitSha": "e79537f73638f4f9fae8accd264e2be68fc0de75"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/figurinhas/pacote.js",
+      "size": 9361,
+      "sha256": "597255c4599736e26c016d9b99c2ec84d4835afb8fbfc4d5a224d68047257e52",
+      "gitSha": "a99e71a768cfb9781a01372e7e76f97a969d708e"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/figurinhas/packfig.js",
+      "size": 6249,
+      "sha256": "c868d44096de72152d3d75485447a343787616fec23409948e435d430a2701e9",
+      "gitSha": "756ab14da79201c20e18a4e9c70a8fcf43abe8db"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/figurinhas/figpack.js",
+      "size": 10055,
+      "sha256": "30cd9cd592d862b0c7b078804a6abc07cad932915e6663f647b053c61e49bd28",
+      "gitSha": "9f96f1a2b4875cb6abd0e69ea6278fe5faf9bfa1"
     }
   ],
   "releases": [
@@ -5542,18 +5585,110 @@
       "required": false,
       "publishedAt": "2026-12-16T20:25:05.941Z",
       "publicVersion": "10.3.80"
+    },
+    {
+      "version": "10.4.0",
+      "publicVersion": "10.4.0",
+      "fromVersion": "10.3.80",
+      "channel": "stable",
+      "type": "Atualização",
+      "title": "Figurinhas e AutoSticker",
+      "notice": "Tokito Bot V10.4.0 disponível! Nova conversão de figurinhas, melhorias no AutoSticker e packs.",
+      "changelog": [
+        "[Figurinhas] Conversão local de vídeo/GIF de até 60 segundos, WebP animado em 512 × 512 e tamanho máximo de 500 KB, com compressão adaptativa.",
+        "[AutoSticker] Conversão de imagens preserva proporção e transparência, controla qualidade e corrige o envio de WebP.",
+        "[Pacotes] Processamento de buscas em lotes de três, conversão única por imagem, limite de tamanho e proteção da montagem contra concorrência. Mantido o limite de 30 por pacote nativo.",
+        "[Estabilidade] Filas limitadas, timeouts de conversão e limpeza dos arquivos temporários. Conexão Stone WPP mantida; a reprodução no WhatsApp ainda depende de teste com sessão real."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/sistemas/sticker-animado.js",
+          "size": 9945,
+          "sha256": "9e1d4590c35607ac4294f55b9203996895a7781fb6371c1c98a1829100d28304",
+          "gitSha": "4c3d75e9dcb91f0b3ddc41e5b2d501923238cd12"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/exif2.js",
+          "size": 9725,
+          "sha256": "0ff9e45ecf9d05913ef2b6682543600ebc92c71d0d7f023741934efb7a6e2c87",
+          "gitSha": "df3b79e5ee0e9cdac7e1b6bdcac7850269ab25e9"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/exif.js",
+          "size": 3540,
+          "sha256": "68b9317882aa1e1ad0d8c66b7a6328b7ece1ba04deac93b378c9483352fdb106",
+          "gitSha": "851b4b4508e3a638f8c3401249e92edbfef411b4"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/s.js",
+          "size": 4122,
+          "sha256": "fb20ee658b73c01cc3f7b01336f01f960218ea50996d73dbec775adca1956734",
+          "gitSha": "e2b874ecc47604da9d74abb82f031d8cbaaca122"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/eventos/autosticker.js",
+          "size": 2422,
+          "sha256": "c1d28d750607f8ad28c38ce4069380a52a2ca856886b9406541550710d798f4d",
+          "gitSha": "0b6afbb735928383f96c1f963ea01faabd966676"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/sticker.js",
+          "size": 2974,
+          "sha256": "595dfbc91e2fb771a9c85f5e56b537114141c2a38ebddfe5b8057227b866f33c",
+          "gitSha": "d007af641f341707a45872e815db1ae130691836"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/sticker2.js",
+          "size": 2961,
+          "sha256": "8467d38a15a78fe7ee936913c4b0debb993f743900fbe9de5b1ef16632783731",
+          "gitSha": "ffab7eb8873f31adf21e1f35457d2fb66067b834"
+        },
+        {
+          "path": "package.json",
+          "size": 1168,
+          "sha256": "3b06b89d600a42cff3dee89e62a86e68b502fc2695a7d0a41b11c8d9e3958bac",
+          "gitSha": "c4da30e3b47ae4b45ede7adf6c31743a6bba913a"
+        },
+        {
+          "path": "README.md",
+          "size": 13515,
+          "sha256": "4080f5393985bcd3b3a545ad02bef9245219d5a2cde7445466295013921c7557",
+          "gitSha": "e79537f73638f4f9fae8accd264e2be68fc0de75"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/pacote.js",
+          "size": 9361,
+          "sha256": "597255c4599736e26c016d9b99c2ec84d4835afb8fbfc4d5a224d68047257e52",
+          "gitSha": "a99e71a768cfb9781a01372e7e76f97a969d708e"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/packfig.js",
+          "size": 6249,
+          "sha256": "c868d44096de72152d3d75485447a343787616fec23409948e435d430a2701e9",
+          "gitSha": "756ab14da79201c20e18a4e9c70a8fcf43abe8db"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/figurinhas/figpack.js",
+          "size": 10055,
+          "sha256": "30cd9cd592d862b0c7b078804a6abc07cad932915e6663f647b053c61e49bd28",
+          "gitSha": "9f96f1a2b4875cb6abd0e69ea6278fe5faf9bfa1"
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-27T18:05:48.314Z"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.79",
+  "fromVersion": "10.3.80",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.3.80",
+  "publicVersion": "10.4.0",
   "repair": false,
   "repairId": ""
 }

@@ -31,7 +31,6 @@
 const fs = require('fs')
 const { tmpdir } = require('os')
 const Crypto = require('crypto')
-const ff = require('fluent-ffmpeg')
 const webp = require('node-webpmux')
 const path = require('path')
 
@@ -53,118 +52,11 @@ catch {
 }
 
 async function imageToWebp(media) {
-const tmpFileOut = temporario('.webp')
-const tmpFileIn = temporario('.jpg')
-
-fs.writeFileSync(tmpFileIn, media)
-
-try {
-await new Promise((resolve, reject) => {
-ff(tmpFileIn)
-.on('error', reject)
-.on('end', () => resolve(true))
-.addOutputOptions([
-'-vcodec',
-'libwebp',
-
-'-vf',
-'scale=512:512',
-
-'-frames:v',
-'1',
-
-'-lossless',
-'0',
-
-'-compression_level',
-'6',
-
-'-q:v',
-'80',
-
-'-preset',
-'picture',
-
-'-an'
-])
-.toFormat('webp')
-.save(tmpFileOut)
-})
-
-if (
-!fs.existsSync(tmpFileOut) ||
-!fs.statSync(tmpFileOut).size
-) {
-throw new Error(
-'O FFmpeg não gerou a figurinha.'
-)
-}
-
-return fs.readFileSync(tmpFileOut)
-}
-finally {
-apagar(tmpFileIn)
-apagar(tmpFileOut)
-}
+return require('./exif2').imageToWebp2(media)
 }
 
 async function videoToWebp(media) {
-const tmpFileOut = temporario('.webp')
-const tmpFileIn = temporario('.mp4')
-
-fs.writeFileSync(tmpFileIn, media)
-
-try {
-await new Promise((resolve, reject) => {
-ff(tmpFileIn)
-.on('error', reject)
-.on('end', () => resolve(true))
-.addOutputOptions([
-'-vcodec',
-'libwebp',
-
-'-vf',
-'fps=10,scale=512:512',
-
-'-t',
-'9.5',
-
-'-lossless',
-'0',
-
-'-compression_level',
-'6',
-
-'-q:v',
-'40',
-
-'-loop',
-'0',
-
-'-preset',
-'default',
-
-'-an'
-])
-.toFormat('webp')
-.save(tmpFileOut)
-})
-
-if (
-!fs.existsSync(tmpFileOut) ||
-!fs.statSync(tmpFileOut).size
-) {
-throw new Error(
-'O FFmpeg não gerou a figurinha animada.'
-)
-}
-
-return fs.readFileSync(tmpFileOut)
-}
-finally {
-apagar(tmpFileIn)
-apagar(tmpFileOut)
-}
+return require('./exif2').videoToWebp2(media)
 }
 
 const criarExif = metadata => {
@@ -278,14 +170,7 @@ metadata
 }
 
 async function writeExifVid(media, metadata = {}) {
-const wMedia = await videoToWebp(
-media
-)
-
-return adicionarExifWebp(
-wMedia,
-metadata
-)
+return require('./exif2').writeExifVid2(media, metadata)
 }
 
 async function writeExif(media, metadata = {}) {
@@ -312,9 +197,7 @@ media.data
 else if (
 mimetype.includes('video')
 ) {
-wMedia = await videoToWebp(
-media.data
-)
+return require('./exif2').writeExifVid2(media.data, metadata)
 }
 
 else {

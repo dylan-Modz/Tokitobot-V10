@@ -30,11 +30,13 @@
 
 const fs = require('fs')
 const axios = require('axios')
-const { imageToWebp2, videoToWebp2, writeExifImg2, writeExifVid2 } = require('./exif2.js')
+const { imageToWebp2, writeExifImg2, writeVideoStickerFile } = require('./exif2.js')
 
 const obterBuffer = async (media) => {
 if (Buffer.isBuffer(media))
 return media
+if (media instanceof Uint8Array)
+return Buffer.from(media)
 if (typeof media !== 'string')
 return Buffer.alloc(0)
 if (/^data:.*?\/.*?;base64,/i.test(media))
@@ -58,19 +60,27 @@ throw new Error('Imagem vazia ou inválida.')
 const arquivo = options?.packname || options?.author
 ? await writeExifImg2(buff, options)
 : await imageToWebp2(buff)
-await tokito.sendMessage(jid, { sticker: { url: arquivo } }, { quoted })
-return arquivo
+try {
+await tokito.sendMessage(jid, { sticker: Buffer.isBuffer(arquivo) ? arquivo : { url: arquivo } }, { quoted })
+return Buffer.isBuffer(arquivo) ? undefined : arquivo
+} catch (error) {
+if (typeof arquivo === 'string') await fs.promises.rm(arquivo, { force: true }).catch(() => {})
+throw error
+}
 }
 
 const sendVideoAsSticker2 = async (tokito, jid, media, quoted, options = {}) => {
 const buff = await obterBuffer(media)
 if (!buff.length)
 throw new Error('Vídeo vazio ou inválido.')
-const arquivo = options?.packname || options?.author
-? await writeExifVid2(buff, options)
-: await videoToWebp2(buff)
-await tokito.sendMessage(jid, { sticker: { url: arquivo } }, { quoted })
+const arquivo = await writeVideoStickerFile(buff, options?.packname || options?.author ? options : undefined)
+try {
+await tokito.sendMessage(jid, { sticker: { url: arquivo }, isAnimated: true, mimetype: 'image/webp' }, { quoted })
 return arquivo
+} catch (error) {
+await fs.promises.rm(arquivo, { force: true }).catch(() => {})
+throw error
+}
 }
 
 module.exports = {
