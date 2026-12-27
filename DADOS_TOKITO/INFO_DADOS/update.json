@@ -19,7 +19,14 @@
   "notice": "A versão 10.4.1 já está disponível para atualização.",
   "required": false,
   "minimumVersion": "10.0.0",
-  "files": [],
+  "files": [
+    {
+      "path": "README.md",
+      "size": 9059,
+      "sha256": "ddcb02f111ed59387911669d9ebed564e68d400a83934a5febaf38bca85f4b03",
+      "gitSha": "3b033752e19da5a53ee12f5ee955041815071a85"
+    }
+  ],
   "releases": [
     {
       "version": "10.2.84",
@@ -5079,7 +5086,14 @@
       "changelog": [
         "Sticker Animado.test removido"
       ],
-      "files": [],
+      "files": [
+        {
+          "path": "README.md",
+          "size": 9059,
+          "sha256": "ddcb02f111ed59387911669d9ebed564e68d400a83934a5febaf38bca85f4b03",
+          "gitSha": "3b033752e19da5a53ee12f5ee955041815071a85"
+        }
+      ],
       "delete": [
         "tests/sticker-animado.test.cjs"
       ],
