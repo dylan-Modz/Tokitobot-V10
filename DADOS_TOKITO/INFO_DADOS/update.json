@@ -22,9 +22,15 @@
   "files": [
     {
       "path": "README.md",
-      "size": 9059,
-      "sha256": "ddcb02f111ed59387911669d9ebed564e68d400a83934a5febaf38bca85f4b03",
-      "gitSha": "3b033752e19da5a53ee12f5ee955041815071a85"
+      "size": 9635,
+      "sha256": "3742f2fb22070bc34a2b5d76098312effaa236668f00abfd6956f42ad9e8e6e0",
+      "gitSha": "5d44942ab8c9340d06e6253a9525a70c572bd3d7"
+    },
+    {
+      "path": "DADOS_TOKITO/INFO_DADOS/LOGOS/fotomenu.png",
+      "size": 1464285,
+      "sha256": "68b3400c31edd6547524510780c2e1d888029258a342a71682688f3ca8b989b1",
+      "gitSha": "d4ad8cec9198554fd85e97b9287bf3c07f5c3852"
     }
   ],
   "releases": [
@@ -5089,9 +5095,15 @@
       "files": [
         {
           "path": "README.md",
-          "size": 9059,
-          "sha256": "ddcb02f111ed59387911669d9ebed564e68d400a83934a5febaf38bca85f4b03",
-          "gitSha": "3b033752e19da5a53ee12f5ee955041815071a85"
+          "size": 9635,
+          "sha256": "3742f2fb22070bc34a2b5d76098312effaa236668f00abfd6956f42ad9e8e6e0",
+          "gitSha": "5d44942ab8c9340d06e6253a9525a70c572bd3d7"
+        },
+        {
+          "path": "DADOS_TOKITO/INFO_DADOS/LOGOS/fotomenu.png",
+          "size": 1464285,
+          "sha256": "68b3400c31edd6547524510780c2e1d888029258a342a71682688f3ca8b989b1",
+          "gitSha": "d4ad8cec9198554fd85e97b9287bf3c07f5c3852"
         }
       ],
       "delete": [

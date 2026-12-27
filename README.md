@@ -4,20 +4,26 @@
 
 <h1 align="center">
 <p>
-<img src="https://raw.githubusercontent.com/vitincruz68-oss/uploads/main/4760kv.jpeg" alt="TOKITOBOT-V10" width="720">
+<img src="./DADOS_TOKITO/INFO_DADOS/LOGOS/fotomenu.png" alt="Banner oficial Tokito Bot V10" width="800">
 </p>
 </h1>
 
-<p align="center">
-<a href="#">
-  <img title="VERSÃO MAIS RECENTE" src="https://img.shields.io/badge/VERSÃO•MAIS•RECENTE-00BFFF?style=for-the-badge">
-</a>
-</p>
+**TOKITO BOT V10 — Bot para WhatsApp em Node.js**
+
+*Figurinhas • Administração de grupos • Downloads • RPG • Automações*
+
+<br>
 
 <p align="center">
-<img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white">
-<img title="Versão" src="https://img.shields.io/badge/Versão-10.4.0-00BFFF?style=for-the-badge&logo=github&logoColor=white">
+  <img title="Versão do bot" src="https://img.shields.io/static/v1?label=VERS%C3%83O&message=10.4.0&color=00BFFF&style=for-the-badge&logo=github&logoColor=white" alt="Tokito Bot V10.4.0">
+  <img title="Node.js: ^20.19.0 || >=22.12.0" src="https://img.shields.io/static/v1?label=Node.js&message=20.19%2B%20%7C%2022.12%2B&color=339933&style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 20.19 ou superior na versão 20, ou 22.12 ou superior">
+  <a href="./DADOS_TOKITO/LICENSE">
+    <img src="https://img.shields.io/static/v1?label=LICEN%C3%87A&message=N%C3%A3o%20comercial&color=00BFFF&style=for-the-badge" alt="Licença de uso gratuito e não comercial">
+  </a>
+  <img title="Autor" src="https://img.shields.io/badge/Autor-Dylan%20Modz-00BFFF?style=for-the-badge&logo=github&logoColor=white" alt="Dylan Modz">
 </p>
+
+<br>
 
 <p align="center">
   <a href="https://tokito-apis.com.br">
@@ -344,7 +350,7 @@ https://whatsapp.com/channel/0029VbCAgovIyPtbjBhrIi3u
 
 | Requisito | Recomendado |
 | :--- | :--- |
-| Node.js | 20 ou superior |
+| Node.js | 20.19.x ou superior na linha 20, ou 22.12.0 ou superior |
 | RAM | 500 MB ou mais |
 | Armazenamento | 1 GB ou mais |
 | FFmpeg | Instalado |
