@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://tokito-apis.com.br/">
-  <img src="https://raw.githubusercontent.com/dylan-Modz/upload/aeb693682a8e60eb33c1a577c9354224bb65ee72/tokito-readme/typing.svg" width="760" alt="TOKITO BOT V10 — CRIADO POR DYLAN MODZ" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&amp;weight=700&amp;size=31&amp;pause=1000&amp;color=00BFFF&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=TOKITO+BOT+V10;CRIADO+POR+DYLAN+MODZ;BOT+PREMIUM" alt="TOKITO BOT V10 — CRIADO POR DYLAN MODZ" />
 </a>
 
 <br>
