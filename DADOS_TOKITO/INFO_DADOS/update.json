@@ -40,9 +40,9 @@
     },
     {
       "path": "README.md",
-      "size": 9476,
-      "sha256": "8a9c3aec5a502dc7188bc63956531314d9cb4d71e36e56005904731254a20342",
-      "gitSha": "1df7786a8853ab80676011c5cd14e1e2cd957126"
+      "size": 9386,
+      "sha256": "1e010473b8734243cfb00904d5dbec3f3716a2d91886211bd5b12a2fc469307e",
+      "gitSha": "c125c53e331a0f1cb826a2c591747a716723f962"
     }
   ],
   "releases": [
@@ -5113,9 +5113,9 @@
         },
         {
           "path": "README.md",
-          "size": 9476,
-          "sha256": "8a9c3aec5a502dc7188bc63956531314d9cb4d71e36e56005904731254a20342",
-          "gitSha": "1df7786a8853ab80676011c5cd14e1e2cd957126"
+          "size": 9386,
+          "sha256": "1e010473b8734243cfb00904d5dbec3f3716a2d91886211bd5b12a2fc469307e",
+          "gitSha": "c125c53e331a0f1cb826a2c591747a716723f962"
         }
       ],
       "delete": [
