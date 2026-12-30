@@ -1,90 +1,74 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.4.1",
+  "version": "10.5.0",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-27T18:21:35.988Z",
+  "publishedAt": "2026-12-30T23:10:48.000Z",
   "changelog": [
-    "[Melhoria] chore: remove temporary sticker test file",
-    "A versão 10.4.1 já está disponível para atualização.",
-    "Sticker Animado.test removido"
+    "[Anti-Pornô] Nova proteção para grupos: analisa fotos, vídeos, GIFs e figurinhas, apaga o conteúdo impróprio e remove quem enviou. Ative com antiporn 1 e desative com antiporn 0.",
+    "[Flood] Quando uma mídia é confirmada, as outras que a pessoa mandou nos últimos 5 minutos também são apagadas.",
+    "[API] Usa a rota NSFW +18 da Tokito APIs com o token já configurado no bot. Cada mídia nova conta uma requisição do plano.",
+    "[Importante] O bot precisa ser administrador. Administradores não são removidos. A análise é automática e pode errar."
   ],
-  "delete": [
-    "tests/sticker-animado.test.cjs",
-    "assets/readme/apis.svg",
-    "assets/readme/author.svg",
-    "assets/readme/channel.svg",
-    "assets/readme/github.svg",
-    "assets/readme/javascript.svg",
-    "assets/readme/license.svg",
-    "assets/readme/node-footer.svg",
-    "assets/readme/node.svg",
-    "assets/readme/shell.svg",
-    "assets/readme/stone.svg",
-    "assets/readme/typing.svg",
-    "assets/readme/version.svg"
-  ],
+  "delete": [],
   "archiveSha256": "",
-  "type": "Melhoria",
-  "title": "chore: remove temporary sticker test file",
-  "notice": "A versão 10.4.1 já está disponível para atualização.",
+  "type": "Novidade",
+  "title": "Anti-Pornô para grupos",
+  "notice": "Tokito Bot V10.5.0 disponível! Chegou o Anti-Pornô: ative no seu grupo com antiporn 1.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/INFO_DADOS/LOGOS/fotomenu.png",
-      "size": 1464285,
-      "sha256": "68b3400c31edd6547524510780c2e1d888029258a342a71682688f3ca8b989b1",
-      "gitSha": "d4ad8cec9198554fd85e97b9287bf3c07f5c3852"
+      "path": "DADOS_TOKITO/mensagens/mensagens.js",
+      "size": 234070,
+      "sha256": "372e246689b89c9963ad87565641906fcaf7414eb86fe32c9bb2c61e8d010778",
+      "gitSha": "da9b224997a8a27ab115c8c70d7fe34a1644b488"
     },
     {
-      "path": "README.md",
-      "size": 9476,
-      "sha256": "8a9c3aec5a502dc7188bc63956531314d9cb4d71e36e56005904731254a20342",
-      "gitSha": "1df7786a8853ab80676011c5cd14e1e2cd957126"
+      "path": "DADOS_TOKITO/mensagens/menus.js",
+      "size": 82956,
+      "sha256": "b9be5f7e1e41837d3cc815a09650cc49d8bd15c7b399e305d825d8a09fba37d3",
+      "gitSha": "0e9b23b70673f36716d5614746d9af832c5a048e"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/antiporn.js",
+      "size": 1663,
+      "sha256": "5c112f7f16b83df4928548a3dfab7c9858b58d35077243e033d6747c66f89023",
+      "gitSha": "a8378d0a256b3364747ee84fae3f4ed7e8f726cb"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/ativar.js",
+      "size": 11171,
+      "sha256": "779689dbf9eb9b34dd2ca88b52fe5092c73bae68263341d4ddd04837ebebeca8",
+      "gitSha": "fa18cbec03b5243f58ae41ebb7a700523ac9f758"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/filtros/antiporn.js",
+      "size": 9790,
+      "sha256": "2ad90935921da60ea4038e9155fc9dffbda3c5204df0fb28951e032a31a46f6c",
+      "gitSha": "d380f24e70668e01f29f2245a0142f8179533d01"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/funcoes.js",
+      "size": 6488,
+      "sha256": "53d5a596646acdd9c430cdfa7398f194750cad1e90ec67fe6559f831ede49582",
+      "gitSha": "5900b19ed9aec159b552c557663d7fd7dc046d00"
+    },
+    {
+      "path": "package.json",
+      "size": 1168,
+      "sha256": "fc17b37bbf3a778848ec0bae5547b2cfe9ea99d8563adcf97e5945357e75ff64",
+      "gitSha": "08c6f72a59661079d2b166e6b49149570f4da8f9"
+    },
+    {
+      "path": "tokito.js",
+      "size": 55421,
+      "sha256": "8762a18ac2092ec1186e5a599f9a48e84032328eda7e57aa08fa479d485359ab",
+      "gitSha": "1c932edae3406943504a3c12193f732a23345c3f"
     }
   ],
   "releases": [
-    {
-      "version": "10.2.84",
-      "fromVersion": "10.2.83",
-      "channel": "stable",
-      "type": "Correção",
-      "title": "fix(adv): enforce member/admin/owner hierarchy with live group roles and regression tests (V10.2.84)",
-      "notice": "A versão 10.2.84 já está disponível para atualização.",
-      "changelog": [
-        "Adv atualizado",
-        "Hierarquia atualizado",
-        "Package atualizado",
-        "Adv.test atualizado"
-      ],
-      "files": [
-        {
-          "path": "DADOS_TOKITO/plugins/admin/adv.js",
-          "sha256": "b0a2f000a1e7a6b2e1685346a51e7f44cb4b1329abd4051da656ea7620a6ffe0",
-          "size": 3634
-        },
-        {
-          "path": "DADOS_TOKITO/sistemas/hierarquia.js",
-          "sha256": "668ee18c5f603fb22fd14cb6562a48f577a8f2fe802ef08e5fbbdc855289e430",
-          "size": 3304
-        },
-        {
-          "path": "package.json",
-          "sha256": "0681db010fec9a8637fd84534e0bacceff7bd1e64c716e36c071716010de9caa",
-          "size": 1211
-        },
-        {
-          "path": "tests/adv.test.js",
-          "sha256": "2cdced3718cd25a793595e72487a982fb0f826f9e1d4089ddc24276e029a353e",
-          "size": 2853
-        }
-      ],
-      "delete": [],
-      "required": false,
-      "publishedAt": "2026-11-04T23:10:18.534Z"
-    },
     {
       "version": "10.2.85",
       "fromVersion": "10.2.84",
@@ -5135,18 +5119,86 @@
       ],
       "required": false,
       "publishedAt": "2026-12-27T18:21:35.988Z"
+    },
+    {
+      "version": "10.5.0",
+      "publicVersion": "10.5.0",
+      "fromVersion": "10.4.1",
+      "channel": "stable",
+      "type": "Novidade",
+      "title": "Anti-Pornô para grupos",
+      "notice": "Tokito Bot V10.5.0 disponível! Chegou o Anti-Pornô: ative no seu grupo com antiporn 1.",
+      "changelog": [
+        "[Anti-Pornô] Nova proteção para grupos: analisa fotos, vídeos, GIFs e figurinhas, apaga o conteúdo impróprio e remove quem enviou. Ative com antiporn 1 e desative com antiporn 0.",
+        "[Flood] Quando uma mídia é confirmada, as outras que a pessoa mandou nos últimos 5 minutos também são apagadas.",
+        "[API] Usa a rota NSFW +18 da Tokito APIs com o token já configurado no bot. Cada mídia nova conta uma requisição do plano.",
+        "[Importante] O bot precisa ser administrador. Administradores não são removidos. A análise é automática e pode errar."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/mensagens/mensagens.js",
+          "size": 234070,
+          "sha256": "372e246689b89c9963ad87565641906fcaf7414eb86fe32c9bb2c61e8d010778",
+          "gitSha": "da9b224997a8a27ab115c8c70d7fe34a1644b488"
+        },
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "size": 82956,
+          "sha256": "b9be5f7e1e41837d3cc815a09650cc49d8bd15c7b399e305d825d8a09fba37d3",
+          "gitSha": "0e9b23b70673f36716d5614746d9af832c5a048e"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/antiporn.js",
+          "size": 1663,
+          "sha256": "5c112f7f16b83df4928548a3dfab7c9858b58d35077243e033d6747c66f89023",
+          "gitSha": "a8378d0a256b3364747ee84fae3f4ed7e8f726cb"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/ativar.js",
+          "size": 11171,
+          "sha256": "779689dbf9eb9b34dd2ca88b52fe5092c73bae68263341d4ddd04837ebebeca8",
+          "gitSha": "fa18cbec03b5243f58ae41ebb7a700523ac9f758"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/filtros/antiporn.js",
+          "size": 9790,
+          "sha256": "2ad90935921da60ea4038e9155fc9dffbda3c5204df0fb28951e032a31a46f6c",
+          "gitSha": "d380f24e70668e01f29f2245a0142f8179533d01"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/funcoes.js",
+          "size": 6488,
+          "sha256": "53d5a596646acdd9c430cdfa7398f194750cad1e90ec67fe6559f831ede49582",
+          "gitSha": "5900b19ed9aec159b552c557663d7fd7dc046d00"
+        },
+        {
+          "path": "package.json",
+          "size": 1168,
+          "sha256": "fc17b37bbf3a778848ec0bae5547b2cfe9ea99d8563adcf97e5945357e75ff64",
+          "gitSha": "08c6f72a59661079d2b166e6b49149570f4da8f9"
+        },
+        {
+          "path": "tokito.js",
+          "size": 55421,
+          "sha256": "8762a18ac2092ec1186e5a599f9a48e84032328eda7e57aa08fa479d485359ab",
+          "gitSha": "1c932edae3406943504a3c12193f732a23345c3f"
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-30T23:10:48.000Z"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.3.80",
+  "fromVersion": "10.4.1",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.4.0",
+  "publicVersion": "10.5.0",
   "repair": false,
   "repairId": ""
 }
