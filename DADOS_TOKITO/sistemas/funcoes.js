@@ -37,6 +37,7 @@ const antipay = require('../plugins/admin/antipay.js')
 const antibot = require('./filtros/antibot.js')
 const antivideo = require('./filtros/antivideo.js')
 const antifoto = require('./filtros/antifoto.js')
+const antiporn = require('./filtros/antiporn.js')
 const antivisu = require('./filtros/antivisu.js')
 const viewOncex9 = require('./filtros/viewoncex9.js')
 const antisticker = require('./filtros/antisticker.js')
@@ -89,6 +90,8 @@ const ctx = {
 ...contexto,
 config
 }
+// Antes das outras proteções, para também ver mídia com legenda de comando. Não segura o bot.
+antiporn.observar(ctx)
 const qtdAdv = () => Number(ctx?.dataGp?.[0]?.advertencias?.[base.normalizar(ctx.sender)]?.quantidade || 0)
 const rodar = async (mod, motivo, oficial = true) => {
 const antes = qtdAdv()
@@ -157,6 +160,7 @@ antipay,
 antibot,
 antivideo,
 antifoto,
+antiporn,
 antivisu,
 viewOncex9,
 antisticker,

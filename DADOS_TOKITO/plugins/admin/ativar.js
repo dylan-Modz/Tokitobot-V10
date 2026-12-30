@@ -78,6 +78,7 @@ const itens = [
 
 ['antivideo', 'Anti Vídeo', 'midias'],
 ['antifoto', 'Anti Foto', 'midias'],
+['antiporn', 'Anti Pornô', 'midias'],
 ['antivisu', 'Anti Visualização Única', 'midias'],
 ['viewOncex9', 'ViewOnce X9 • Somente visualização única', 'midias'],
 ['antisticker', 'Anti Sticker', 'midias'],
@@ -130,6 +131,7 @@ const emojiFuncao = {
 'x9': '👀',
 'antivideo': '🎥',
 'antifoto': '🖼️',
+'antiporn': '🔞',
 'antivisu': '👁️',
 'viewOncex9': '🔐',
 'antisticker': '🧩',

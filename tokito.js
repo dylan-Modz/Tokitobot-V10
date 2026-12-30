@@ -543,6 +543,7 @@ const data_IDGP = isGroup
   antibot: false,
   antivideo: false,
   antifoto: false,
+  antiporn: false,
   antivisu: false,
   antisticker: false,
   antifloodsticker: false,

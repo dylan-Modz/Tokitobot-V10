@@ -340,6 +340,7 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antibot 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antivideo 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antifoto 1/0
+┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antiporn 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antivisu 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antisticker 1/0
 ┃࣪ ╎—̳͟͞͞ 🚫 ${prefix}antiflood 1/0
