@@ -228,6 +228,9 @@ return `╭─ ͡┄┄───────ׅ─ׅ─ׅ──ׂ─ׅ───�
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}grupo a/f
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}fechargp 22:00
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}abrirgp 07:00
+┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}temagp tema
+┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}temagp regras tema
+┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}temagp voltar
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}horariogp
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}add 5511999999999
 ┃࣪ ╎—̳͟͞͞ 🛡️ ${prefix}addai

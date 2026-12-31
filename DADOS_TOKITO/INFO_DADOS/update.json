@@ -1,51 +1,53 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.5.2",
+  "version": "10.6.0",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-31T15:38:49.715Z",
+  "publishedAt": "2026-12-31T15:40:33.000Z",
   "changelog": [
-    "[Novidade] Links Img atualizado",
-    "A versão 10.5.2 já está disponível para atualização.",
-    "Links Img atualizado"
+    "[Tema do grupo] Novo comando: temagp anime troca o nome e a descrição do grupo de acordo com o tema.",
+    "[Regras] Use temagp regras anime para colocar as regras na descrição.",
+    "[Desfazer] temagp voltar traz de volta o nome e a descrição anteriores.",
+    "[Limpeza] Remove arquivos que foram enviados por engano para a pasta inicial do bot."
   ],
-  "delete": [],
+  "delete": [
+    "links_img.json",
+    "links_level"
+  ],
   "archiveSha256": "",
   "type": "Novidade",
-  "title": "Links Img atualizado",
-  "notice": "A versão 10.5.2 já está disponível para atualização.",
+  "title": "Tema do grupo",
+  "notice": "Tokito Bot V10.6.0 disponível! Troque o nome e a descrição do grupo pelo tema com temagp.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "links_img.json",
-      "sha256": "4b7c8be60896b382b0af2514a7b1241152f69d81f79cb7a5021bdf77e656fe26",
-      "size": 5275
+      "path": "DADOS_TOKITO/mensagens/menus.js",
+      "size": 83118,
+      "sha256": "1cd9d42f9be92a0b494e2161ae45f3e20ed914c1d6343e5f3c97776f7e624efe",
+      "gitSha": "0c9a13de78ea485844a2d7d85c662fef942e5f60"
+    },
+    {
+      "path": "DADOS_TOKITO/plugins/admin/temagp.js",
+      "size": 3896,
+      "sha256": "7667db1fec1145c2685815bf6637ce784de5fc78fa5211f059e9a96fe0255115",
+      "gitSha": "eaba0ef9abc216be61bebda979ef669b9e549b43"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/temagp.js",
+      "size": 13741,
+      "sha256": "570fb76c9fd9d4e8fbd6f3e89f389c67130ca82fb06009afde678a62a710fb25",
+      "gitSha": "58e9c32842f8f164fbf0a8cb9ed8c5d904a32670"
+    },
+    {
+      "path": "package.json",
+      "size": 1168,
+      "sha256": "5038609ac751e0fc17bbfde2a3840515517e9f24998eba7a39889de3efb3cf10",
+      "gitSha": "030a355ec0dce4d6cb11d14780243ba55ff0555d"
     }
   ],
   "releases": [
-    {
-      "version": "10.2.87",
-      "fromVersion": "10.2.86",
-      "channel": "stable",
-      "type": "Correção",
-      "title": "fix(ping): usar imagem padrão existente no repositório do bot",
-      "notice": "A versão 10.2.87 já está disponível para atualização.",
-      "changelog": [
-        "Ping atualizado"
-      ],
-      "files": [
-        {
-          "path": "DADOS_TOKITO/plugins/info/ping.js",
-          "sha256": "d1e2af6aa1d13767be8841fbe0d913493520ab17600ec99a00b973d3afca8613",
-          "size": 4637
-        }
-      ],
-      "delete": [],
-      "required": false,
-      "publishedAt": "2026-11-07T13:41:59.736Z"
-    },
     {
       "version": "10.2.88",
       "fromVersion": "10.2.87",
@@ -4843,18 +4845,65 @@
       "delete": [],
       "required": false,
       "publishedAt": "2026-12-31T15:38:49.714Z"
+    },
+    {
+      "version": "10.6.0",
+      "publicVersion": "10.6.0",
+      "fromVersion": "10.5.2",
+      "channel": "stable",
+      "type": "Novidade",
+      "title": "Tema do grupo",
+      "notice": "Tokito Bot V10.6.0 disponível! Troque o nome e a descrição do grupo pelo tema com temagp.",
+      "changelog": [
+        "[Tema do grupo] Novo comando: temagp anime troca o nome e a descrição do grupo de acordo com o tema.",
+        "[Regras] Use temagp regras anime para colocar as regras na descrição.",
+        "[Desfazer] temagp voltar traz de volta o nome e a descrição anteriores.",
+        "[Limpeza] Remove arquivos que foram enviados por engano para a pasta inicial do bot."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/mensagens/menus.js",
+          "size": 83118,
+          "sha256": "1cd9d42f9be92a0b494e2161ae45f3e20ed914c1d6343e5f3c97776f7e624efe",
+          "gitSha": "0c9a13de78ea485844a2d7d85c662fef942e5f60"
+        },
+        {
+          "path": "DADOS_TOKITO/plugins/admin/temagp.js",
+          "size": 3896,
+          "sha256": "7667db1fec1145c2685815bf6637ce784de5fc78fa5211f059e9a96fe0255115",
+          "gitSha": "eaba0ef9abc216be61bebda979ef669b9e549b43"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/temagp.js",
+          "size": 13741,
+          "sha256": "570fb76c9fd9d4e8fbd6f3e89f389c67130ca82fb06009afde678a62a710fb25",
+          "gitSha": "58e9c32842f8f164fbf0a8cb9ed8c5d904a32670"
+        },
+        {
+          "path": "package.json",
+          "size": 1168,
+          "sha256": "5038609ac751e0fc17bbfde2a3840515517e9f24998eba7a39889de3efb3cf10",
+          "gitSha": "030a355ec0dce4d6cb11d14780243ba55ff0555d"
+        }
+      ],
+      "delete": [
+        "links_img.json",
+        "links_level"
+      ],
+      "required": false,
+      "publishedAt": "2026-12-31T15:40:33.000Z"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.4.1",
+  "fromVersion": "10.5.2",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.5.0",
+  "publicVersion": "10.6.0",
   "repair": false,
   "repairId": ""
 }
