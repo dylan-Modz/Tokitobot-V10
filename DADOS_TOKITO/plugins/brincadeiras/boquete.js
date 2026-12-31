@@ -36,6 +36,6 @@ dylan.setCommand(criar({
 comandos: ['boquete', 'bqt', 'oral', 'garganta', 'profunda'],
 img: 'boquete',
 emoji: '😳',
-caption: ({ numero, autor }) => `@${autor} usou a brincadeira em @${numero}.`
+caption: ({ numero, autor }) => `@${autor} deu uma boquete em @${numero}.`
 })
 )
