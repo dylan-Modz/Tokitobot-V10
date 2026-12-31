@@ -4,9 +4,10 @@
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-31T15:49:53.000Z",
+  "publishedAt": "2026-12-31T15:52:14.000Z",
   "changelog": [
-    "[Brincadeiras] Vídeo novo em uma das brincadeiras. Quem já colocou um vídeo próprio continua com o seu."
+    "[Brincadeiras] Vídeo novo em uma das brincadeiras. Quem já colocou um vídeo próprio continua com o seu.",
+    "[Links] As fotos e vídeos oficiais dos comandos agora chegam pela atualização, sem apagar os que você personalizou."
   ],
   "delete": [],
   "archiveSha256": "",
@@ -17,16 +18,22 @@
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/plugins/brincadeiras/acao.js",
-      "size": 3332,
-      "sha256": "86274c7356bd5812784ba4e23e298e0cb0c1f2d8a67ad81b1ce3f8d322ac62fe",
-      "gitSha": "d1eb24586ed1d4a3968a84b9e7740ffc8096e8ec"
+      "path": "DADOS_TOKITO/assets/links/links_img.json",
+      "size": 5534,
+      "sha256": "e61a1205bac4cd68ef4d0aefe85e7d51dc50dcd9d23670c5fa20fa4d208dcbff",
+      "gitSha": "0bdf172f364fb06b0d52849aa1c372d7fbe76426"
     },
     {
-      "path": "DADOS_TOKITO/plugins/brincadeiras/boquete.js",
-      "size": 1528,
-      "sha256": "7fa2875ed458f78624df5b3710e52eadfb84f427ea8a4b0b04192abcb77e31e6",
-      "gitSha": "c48425865f8de983501277c67a4ed3947d31c386"
+      "path": "DADOS_TOKITO/connect.js",
+      "size": 58302,
+      "sha256": "71680d039cd870383830c3b28137cd7ef6262112332571fd2381e4291137a148",
+      "gitSha": "a0ab3f1f1de49d3c36f6a067a4a2f74fcda0c331"
+    },
+    {
+      "path": "DADOS_TOKITO/sistemas/links-padrao.js",
+      "size": 3329,
+      "sha256": "9c314ab11a6539949502c922393c21bb7e1289e4087c22bcca8c2245878d1b55",
+      "gitSha": "333b6fc56b78bfad51a63a6f028f4e7c3cb2ce48"
     },
     {
       "path": "package.json",
@@ -4869,20 +4876,27 @@
       "title": "Vídeo novo na brincadeira",
       "notice": "Tokito Bot V10.6.1 disponível! Vídeo novo em uma das brincadeiras.",
       "changelog": [
-        "[Brincadeiras] Vídeo novo em uma das brincadeiras. Quem já colocou um vídeo próprio continua com o seu."
+        "[Brincadeiras] Vídeo novo em uma das brincadeiras. Quem já colocou um vídeo próprio continua com o seu.",
+        "[Links] As fotos e vídeos oficiais dos comandos agora chegam pela atualização, sem apagar os que você personalizou."
       ],
       "files": [
         {
-          "path": "DADOS_TOKITO/plugins/brincadeiras/acao.js",
-          "size": 3332,
-          "sha256": "86274c7356bd5812784ba4e23e298e0cb0c1f2d8a67ad81b1ce3f8d322ac62fe",
-          "gitSha": "d1eb24586ed1d4a3968a84b9e7740ffc8096e8ec"
+          "path": "DADOS_TOKITO/assets/links/links_img.json",
+          "size": 5534,
+          "sha256": "e61a1205bac4cd68ef4d0aefe85e7d51dc50dcd9d23670c5fa20fa4d208dcbff",
+          "gitSha": "0bdf172f364fb06b0d52849aa1c372d7fbe76426"
         },
         {
-          "path": "DADOS_TOKITO/plugins/brincadeiras/boquete.js",
-          "size": 1528,
-          "sha256": "7fa2875ed458f78624df5b3710e52eadfb84f427ea8a4b0b04192abcb77e31e6",
-          "gitSha": "c48425865f8de983501277c67a4ed3947d31c386"
+          "path": "DADOS_TOKITO/connect.js",
+          "size": 58302,
+          "sha256": "71680d039cd870383830c3b28137cd7ef6262112332571fd2381e4291137a148",
+          "gitSha": "a0ab3f1f1de49d3c36f6a067a4a2f74fcda0c331"
+        },
+        {
+          "path": "DADOS_TOKITO/sistemas/links-padrao.js",
+          "size": 3329,
+          "sha256": "9c314ab11a6539949502c922393c21bb7e1289e4087c22bcca8c2245878d1b55",
+          "gitSha": "333b6fc56b78bfad51a63a6f028f4e7c3cb2ce48"
         },
         {
           "path": "package.json",
@@ -4893,7 +4907,7 @@
       ],
       "delete": [],
       "required": false,
-      "publishedAt": "2026-12-31T15:49:53.000Z"
+      "publishedAt": "2026-12-31T15:52:14.000Z"
     }
   ],
   "mode": "incremental",
