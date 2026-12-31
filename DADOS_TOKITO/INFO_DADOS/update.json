@@ -1,51 +1,30 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.5.1",
+  "version": "10.5.2",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-31T15:38:25.391Z",
+  "publishedAt": "2026-12-31T15:38:49.715Z",
   "changelog": [
     "[Novidade] Links Img atualizado",
-    "A versão 10.5.1 já está disponível para atualização.",
+    "A versão 10.5.2 já está disponível para atualização.",
     "Links Img atualizado"
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Novidade",
   "title": "Links Img atualizado",
-  "notice": "A versão 10.5.1 já está disponível para atualização.",
+  "notice": "A versão 10.5.2 já está disponível para atualização.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "links_level",
+      "path": "links_img.json",
       "sha256": "4b7c8be60896b382b0af2514a7b1241152f69d81f79cb7a5021bdf77e656fe26",
       "size": 5275
     }
   ],
   "releases": [
-    {
-      "version": "10.2.86",
-      "fromVersion": "10.2.85",
-      "channel": "stable",
-      "type": "Correção",
-      "title": "fix(fundoping): salvar fundos permanentes via Tokito APIs em vez de links temporários",
-      "notice": "A versão 10.2.86 já está disponível para atualização.",
-      "changelog": [
-        "Fundoping atualizado"
-      ],
-      "files": [
-        {
-          "path": "DADOS_TOKITO/plugins/dono/fundoping.js",
-          "sha256": "0b47a17ad25693901012e2cbdfb9cbcf6ed7e03885b40c31c7ddf345d1c2c9aa",
-          "size": 3438
-        }
-      ],
-      "delete": [],
-      "required": false,
-      "publishedAt": "2026-11-07T13:41:00.665Z"
-    },
     {
       "version": "10.2.87",
       "fromVersion": "10.2.86",
@@ -4843,6 +4822,27 @@
       "delete": [],
       "required": false,
       "publishedAt": "2026-12-31T15:38:25.391Z"
+    },
+    {
+      "version": "10.5.2",
+      "fromVersion": "10.5.1",
+      "channel": "stable",
+      "type": "Novidade",
+      "title": "Links Img atualizado",
+      "notice": "A versão 10.5.2 já está disponível para atualização.",
+      "changelog": [
+        "Links Img atualizado"
+      ],
+      "files": [
+        {
+          "path": "links_img.json",
+          "sha256": "4b7c8be60896b382b0af2514a7b1241152f69d81f79cb7a5021bdf77e656fe26",
+          "size": 5275
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-31T15:38:49.714Z"
     }
   ],
   "mode": "incremental",
