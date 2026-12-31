@@ -1,82 +1,30 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.6.1",
+  "version": "10.6.2",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-31T15:52:14.000Z",
+  "publishedAt": "2026-12-31T15:57:11.205Z",
   "changelog": [
-    "[Brincadeiras] Vídeo novo em uma das brincadeiras. Quem já colocou um vídeo próprio continua com o seu.",
-    "[Links] As fotos e vídeos oficiais dos comandos agora chegam pela atualização, sem apagar os que você personalizou."
+    "[Melhoria] Links Img atualizado",
+    "A versão 10.6.2 já está disponível para atualização.",
+    "Links Img atualizado"
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Melhoria",
-  "title": "Vídeo novo na brincadeira",
-  "notice": "Tokito Bot V10.6.1 disponível! Vídeo novo em uma das brincadeiras.",
+  "title": "Links Img atualizado",
+  "notice": "A versão 10.6.2 já está disponível para atualização.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
       "path": "DADOS_TOKITO/assets/links/links_img.json",
-      "size": 5534,
-      "sha256": "e61a1205bac4cd68ef4d0aefe85e7d51dc50dcd9d23670c5fa20fa4d208dcbff",
-      "gitSha": "0bdf172f364fb06b0d52849aa1c372d7fbe76426"
-    },
-    {
-      "path": "DADOS_TOKITO/connect.js",
-      "size": 58302,
-      "sha256": "71680d039cd870383830c3b28137cd7ef6262112332571fd2381e4291137a148",
-      "gitSha": "a0ab3f1f1de49d3c36f6a067a4a2f74fcda0c331"
-    },
-    {
-      "path": "DADOS_TOKITO/sistemas/links-padrao.js",
-      "size": 3329,
-      "sha256": "9c314ab11a6539949502c922393c21bb7e1289e4087c22bcca8c2245878d1b55",
-      "gitSha": "333b6fc56b78bfad51a63a6f028f4e7c3cb2ce48"
-    },
-    {
-      "path": "package.json",
-      "size": 1168,
-      "sha256": "46adff7c6a2abf32a4d713eb8500ad286cb2422449b98f3feaec9bb1841d18a1",
-      "gitSha": "50a1d8a884086598147daf1254c654229116c4ac"
+      "sha256": "1505b1027a16169300c8e4f37227520f94bcea10e31d4dd535d6d18efb33900a",
+      "size": 5625
     }
   ],
   "releases": [
-    {
-      "version": "10.2.89",
-      "fromVersion": "10.2.88",
-      "channel": "stable",
-      "type": "Melhoria",
-      "title": "docs: atualizar badge da versao 10.2.86",
-      "notice": "A versão 10.2.89 já está disponível para atualização.",
-      "changelog": [
-        "Menus atualizado",
-        "Tiktok Gif atualizado",
-        "README atualizado",
-        "Package atualizado"
-      ],
-      "files": [
-        {
-          "path": "DADOS_TOKITO/mensagens/menus.js",
-          "sha256": "767fa9ca857b39e1e817a8341954d07650065d919d32f06b50f895a72b4869b8",
-          "size": 78959
-        },
-        {
-          "path": "DADOS_TOKITO/plugins/downloads/tiktok_gif.js",
-          "sha256": "7d50201faed484a151e04b569179fb488cb334f307df0fc2e2d41b524ee67751",
-          "size": 4678
-        },
-        {
-          "path": "package.json",
-          "sha256": "6c7dfa7e5a6c60dc77cfa184c8f2da0142dfd1b3405926004cb1464a5fce40d0",
-          "size": 1211
-        }
-      ],
-      "delete": [],
-      "required": false,
-      "publishedAt": "2026-11-08T00:39:31.020Z"
-    },
     {
       "version": "10.2.90",
       "fromVersion": "10.2.89",
@@ -4908,6 +4856,27 @@
       "delete": [],
       "required": false,
       "publishedAt": "2026-12-31T15:52:14.000Z"
+    },
+    {
+      "version": "10.6.2",
+      "fromVersion": "10.6.1",
+      "channel": "stable",
+      "type": "Melhoria",
+      "title": "Links Img atualizado",
+      "notice": "A versão 10.6.2 já está disponível para atualização.",
+      "changelog": [
+        "Links Img atualizado"
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/assets/links/links_img.json",
+          "sha256": "1505b1027a16169300c8e4f37227520f94bcea10e31d4dd535d6d18efb33900a",
+          "size": 5625
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2026-12-31T15:57:11.205Z"
     }
   ],
   "mode": "incremental",
