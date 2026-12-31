@@ -76,7 +76,10 @@ linhas: [
 { rotulo: '🎭 𝙰𝙲̧𝙰̃𝙾', valor: textoAcao }
 ]
 })
-const media = String(links[cfg.img] || '').trim()
+const salvo = String(links[cfg.img] || '').trim()
+// A pasta LOGOS não recebe update. O link novo vem do comando, mas só troca o
+// padrão antigo: se o dono colocou um vídeo dele, o dele continua valendo.
+const media = cfg.link && (!salvo || salvo === cfg.linkAntigo) ? cfg.link : salvo
 const mentions = [sender, alvo]
 const base = { mentions, contextInfo: canalInfo(mentions) }
 if (media) {

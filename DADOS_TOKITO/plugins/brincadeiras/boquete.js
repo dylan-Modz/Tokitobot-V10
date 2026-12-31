@@ -35,6 +35,8 @@ const dylan = require('../../database/lib/comandos')
 dylan.setCommand(criar({
 comandos: ['boquete', 'bqt', 'oral', 'garganta', 'profunda'],
 img: 'boquete',
+link: 'https://raw.githubusercontent.com/dylan-Modz/upload/main/midias/videos/l4xzh.mp4',
+linkAntigo: 'https://files.catbox.moe/4hvf79.mp4',
 emoji: '😳',
 caption: ({ numero, autor }) => `@${autor} usou a brincadeira em @${numero}.`
 })
