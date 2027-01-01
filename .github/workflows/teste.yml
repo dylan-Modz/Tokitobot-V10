@@ -1,0 +1,14 @@
+name: teste
+on: { push: { branches: [feature/links-pelo-painel] } }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { npm_config_allow_git: root }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 3 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: bash teste.sh
