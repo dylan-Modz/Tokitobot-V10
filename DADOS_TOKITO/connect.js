@@ -28,6 +28,8 @@
  * ============================================================
  */
 
+// Precisa rodar antes de qualquer arquivo que carregue a Stone.
+require('./database/lib/deps.js').garantirStone()
 // Precisa rodar antes dos plugins, que leem os links ao carregar.
 require('./sistemas/links-padrao.js').aplicar()
 const { default: socket, useMultiFileAuthState, DisconnectReason, fetchLatestStoneWPPVersion, fetchLatestWaWebVersion, makeCacheableSignalKeyStore, delay, proto, prepareWAMessageMedia, generateWAMessageFromContent, Browsers } = require('@stone-wpp/ofc')

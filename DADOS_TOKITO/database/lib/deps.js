@@ -22,6 +22,43 @@ const lerPackage = () => {
   }
 }
 
+// A Stone vem do GitHub por commit. Sem esta conferência, o !update troca o
+// package.json mas continua usando a Stone que já estava instalada.
+const STONE = {
+  commit: 'cc372c845a2cd9e9e2ed2cc074c00c3970633e09',
+  versao: '1.1.6',
+  arquivo: path.join('lib', 'VoIP', 'calls.js')
+}
+
+const stoneDesatualizada = () => {
+  const esperada = String(lerPackage().dependencies?.['@stone-wpp/ofc'] || '')
+  if (!esperada.endsWith('#' + STONE.commit)) return false
+
+  try {
+    const pasta = path.join(raiz, 'node_modules', '@stone-wpp', 'ofc')
+    const instalada = JSON.parse(fs.readFileSync(path.join(pasta, 'package.json'), 'utf8'))
+    return instalada.version !== STONE.versao || !fs.existsSync(path.join(pasta, STONE.arquivo))
+  } catch {
+    return true
+  }
+}
+
+// Se a internet cair no meio da troca, o bot liga com a Stone antiga
+// em vez de ficar parado, e tenta de novo no próximo início.
+const seguirComStoneAntiga = (ausentes) => {
+  if (!ausentes.length || ausentes.some(nome => nome !== '@stone-wpp/ofc')) return false
+  if (!stoneDesatualizada()) return false
+
+  try {
+    require.resolve('@stone-wpp/ofc', { paths: [raiz] })
+  } catch {
+    return false
+  }
+
+  console.log('\x1b[43;30;1m AVISO - TOKITO \x1b[0m - Não consegui atualizar a Stone agora. Vou ligar com a versão instalada e tento de novo no próximo início.')
+  return true
+}
+
 const armazenamentoCompartilhadoAndroid = () => {
   const cwd = raiz.replace(/\\/g, '/')
 
@@ -82,6 +119,10 @@ const faltando = () => {
     } catch {
       ausentes.push('@stone-wpp/ofc')
     }
+  }
+
+  if (stoneDesatualizada() && !ausentes.includes('@stone-wpp/ofc')) {
+    ausentes.push('@stone-wpp/ofc')
   }
 
   // Reinstala a biblioteca quando a versao local ainda nao possui
@@ -160,7 +201,7 @@ const instalar = (opcoes = {}) => {
     )
 
     return {
-      ok: false,
+      ok: seguirComStoneAntiga(faltando()),
       installed: false,
       missing: ausentes
     }
@@ -168,7 +209,7 @@ const instalar = (opcoes = {}) => {
 
   if (run.status !== 0) {
     return {
-      ok: false,
+      ok: seguirComStoneAntiga(faltando()),
       installed: false,
       missing: ausentes
     }
@@ -177,9 +218,18 @@ const instalar = (opcoes = {}) => {
   const restantes = faltando()
 
   return {
-    ok: restantes.length === 0,
+    ok: restantes.length === 0 || seguirComStoneAntiga(restantes),
     installed: true,
     missing: restantes
+  }
+}
+
+// O reinício do !update sobe direto a conexão, sem passar pela verificação geral.
+const garantirStone = () => {
+  try {
+    if (stoneDesatualizada()) instalar()
+  } catch (error) {
+    console.error(`\x1b[41;97;1m ERRO - TOKITO \x1b[0m - Falha ao conferir a Stone: ${error?.message || error}`)
   }
 }
 
@@ -221,5 +271,6 @@ if (require.main === module) {
 
 module.exports = {
   faltando,
-  instalar
+  instalar,
+  garantirStone
 }

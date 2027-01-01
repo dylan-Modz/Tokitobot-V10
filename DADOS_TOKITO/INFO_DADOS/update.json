@@ -1,73 +1,42 @@
 {
   "bot": "Tokito Bot V10",
-  "version": "10.6.3",
+  "version": "10.6.4",
   "channel": "stable",
   "repository": "dylan-Modz/Tokitobot-V10",
   "ref": "main",
-  "publishedAt": "2026-12-31T16:05:32.142Z",
+  "publishedAt": "2027-01-01T17:06:20.000Z",
   "changelog": [
-    "[Melhoria] Brincadeira Boquete atualizada",
-    "A versão 10.6.3 já está disponível para atualização.",
-    "Brincadeira Boquete atualizada"
+    "[Stone WPP] Atualizada para a 1.1.6, com melhorias de conexão e memória.",
+    "[Atualização] Depois do update, o primeiro início demora um pouco mais, porque o bot baixa a Stone nova. Se a internet falhar, ele liga com a versão que já tinha e tenta de novo depois."
   ],
   "delete": [],
   "archiveSha256": "",
   "type": "Melhoria",
-  "title": "Brincadeira Boquete atualizada",
-  "notice": "A versão 10.6.3 já está disponível para atualização.",
+  "title": "Stone WPP 1.1.6",
+  "notice": "Tokito Bot V10.6.4 disponível! Stone WPP atualizada para a 1.1.6.",
   "required": false,
   "minimumVersion": "10.0.0",
   "files": [
     {
-      "path": "DADOS_TOKITO/plugins/brincadeiras/boquete.js",
-      "sha256": "46928bf59b01375be3456d2d78ee31e3b2f77316b9a5bb692dc4105c5238e42b",
-      "size": 1384
+      "path": "DADOS_TOKITO/connect.js",
+      "size": 58417,
+      "sha256": "efadcb897496e8d7cabc9f7b11598afe95dc847381d05f153f3cc0d207d8c223",
+      "gitSha": "e81237721d0a9ebd605c07e47f668b4a1fea8020"
+    },
+    {
+      "path": "DADOS_TOKITO/database/lib/deps.js",
+      "size": 7692,
+      "sha256": "2e660e6aca4f9ea85330f78ad4548d067b1f1727aa15879af7b4edcd64328513",
+      "gitSha": "c98cc7580770861243c823df94165da691db503b"
+    },
+    {
+      "path": "package.json",
+      "size": 1168,
+      "sha256": "9fabfc89ab0eed085551940d15bba533f0903a5c366ef800484bf628c4cfe5ac",
+      "gitSha": "cff0030b90b3f852a5241d366f60477b84762f36"
     }
   ],
   "releases": [
-    {
-      "version": "10.2.91",
-      "fromVersion": "10.2.90",
-      "channel": "stable",
-      "type": "Correção",
-      "title": "TikTok GIF — atualização 10.2.91 sem README",
-      "notice": "Versão 10.2.91 disponível para atualização.",
-      "changelog": [
-        "Novo comando tiktok-gif e scraper oficial para as Live Photos animadas.",
-        "Exibe o total e envia os GIFs do TikTok individualmente no WhatsApp.",
-        "Atualiza os menus de downloads e a versão do bot.",
-        "README.md removido de todas as operações de atualização."
-      ],
-      "files": [
-        {
-          "path": "DADOS_TOKITO/scrapers/downloads/tiktok_gif.js",
-          "sha256": "2d760708f9044a321871b59040d5448579093211dccf339a63a0317b9abe1df6",
-          "gitSha": "b8a7eff647c0ff308300c9fefff4511e83daed96",
-          "size": 3336
-        },
-        {
-          "path": "DADOS_TOKITO/plugins/downloads/tiktok_gif.js",
-          "sha256": "7d50201faed484a151e04b569179fb488cb334f307df0fc2e2d41b524ee67751",
-          "gitSha": "b0e8931c3c52d6e025c40f01b3e934a4be55461f",
-          "size": 4678
-        },
-        {
-          "path": "DADOS_TOKITO/mensagens/menus.js",
-          "sha256": "767fa9ca857b39e1e817a8341954d07650065d919d32f06b50f895a72b4869b8",
-          "gitSha": "1caefb4dfaf42619ed0b85629b7ee8f0adf13ee9",
-          "size": 78959
-        },
-        {
-          "path": "package.json",
-          "sha256": "bb98bd3b96475c15c7e5cecdca012dd58780f39a5bf3c7cf06ed1940adebf8fa",
-          "gitSha": "17cf0efcbd666f6092b443098644f749a9a75431",
-          "size": 1211
-        }
-      ],
-      "delete": [],
-      "required": false,
-      "publishedAt": "2026-11-08T00:47:01.412Z"
-    },
     {
       "version": "10.2.92",
       "fromVersion": "10.2.91",
@@ -4855,18 +4824,54 @@
       "delete": [],
       "required": false,
       "publishedAt": "2026-12-31T16:05:32.142Z"
+    },
+    {
+      "version": "10.6.4",
+      "publicVersion": "10.6.4",
+      "fromVersion": "10.6.3",
+      "channel": "stable",
+      "type": "Melhoria",
+      "title": "Stone WPP 1.1.6",
+      "notice": "Tokito Bot V10.6.4 disponível! Stone WPP atualizada para a 1.1.6.",
+      "changelog": [
+        "[Stone WPP] Atualizada para a 1.1.6, com melhorias de conexão e memória.",
+        "[Atualização] Depois do update, o primeiro início demora um pouco mais, porque o bot baixa a Stone nova. Se a internet falhar, ele liga com a versão que já tinha e tenta de novo depois."
+      ],
+      "files": [
+        {
+          "path": "DADOS_TOKITO/connect.js",
+          "size": 58417,
+          "sha256": "efadcb897496e8d7cabc9f7b11598afe95dc847381d05f153f3cc0d207d8c223",
+          "gitSha": "e81237721d0a9ebd605c07e47f668b4a1fea8020"
+        },
+        {
+          "path": "DADOS_TOKITO/database/lib/deps.js",
+          "size": 7692,
+          "sha256": "2e660e6aca4f9ea85330f78ad4548d067b1f1727aa15879af7b4edcd64328513",
+          "gitSha": "c98cc7580770861243c823df94165da691db503b"
+        },
+        {
+          "path": "package.json",
+          "size": 1168,
+          "sha256": "9fabfc89ab0eed085551940d15bba533f0903a5c366ef800484bf628c4cfe5ac",
+          "gitSha": "cff0030b90b3f852a5241d366f60477b84762f36"
+        }
+      ],
+      "delete": [],
+      "required": false,
+      "publishedAt": "2027-01-01T17:06:20.000Z"
     }
   ],
   "mode": "incremental",
   "notify": true,
   "incremental": true,
-  "fromVersion": "10.6.0",
+  "fromVersion": "10.6.3",
   "migration": {
     "id": "tokito-v10-recovery-20261009",
     "required": true,
     "marker": "DADOS_TOKITO/INFO_DADOS/update-structure.json"
   },
-  "publicVersion": "10.6.1",
+  "publicVersion": "10.6.4",
   "repair": false,
   "repairId": ""
 }
